@@ -118,3 +118,8 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - Galerie : sélection de 48 visuels par défaut (`best: true` dans `app/designs.js`), catégories et « Tout » conservés ; 3 visuels retirés de la liste (texte provisoire ou texte de modèle), fichiers conservés dans le dossier `public`.
 - Pages projet : bandeau à la couleur du projet ; études de cas O'Braisé, P'KOS, congrès JID et ONG AICHA avec images ; projets `pkos` et `jid` ajoutés.
 - Contact : appel et carte de contact (vCard).
+
+## v10.1 (2026-11-28) : titre, CV et chiffres
+- Titre « Designer & créateur de produits digitaux » (accueil FR/EN, métadonnées, image de partage, carte de contact).
+- CV public `/cv/cv-cisse-vamourou.pdf` (sans naissance, nationalité, situation ni référence) ; bouton dans Contact. Le contrôle automatique ne lit pas les PDF : relire le texte source à chaque nouvelle version.
+- ONG AICHA : trois chiffres déjà publics, attribués à l'ONG. Affiches MTN : « Exercice de sélection · MTN Academy ».

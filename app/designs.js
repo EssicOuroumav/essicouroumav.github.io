@@ -25,11 +25,11 @@ export const designCategories = [
     label: { fr: "Entreprises", en: "Corporate" },
     desc: { fr: "Élections du personnel, événements et promotions.", en: "Staff elections, events and promotions." },
     items: [
-      { src: "/images/design/entreprises/18.webp", w: 1062, h: 1400, f: "portrait", k: "flyer", client: "MTN", title: { fr: "Puce 4G/5G, variante", en: "4G/5G SIM, variant" } },
+      { src: "/images/design/entreprises/18.webp", w: 1062, h: 1400, f: "portrait", k: "flyer", client: { fr: "Exercice de sélection · MTN Academy", en: "Selection exercise · MTN Academy" }, title: { fr: "Puce 4G/5G, variante", en: "4G/5G SIM, variant" } },
       { best: true, src: "/images/design/entreprises/12.webp", w: 1120, h: 1400, f: "portrait", k: "flyer", client: "YADEC", title: { fr: "Masterclass : affiche", en: "Masterclass: poster" } },
       { src: "/images/design/entreprises/02.webp", w: 933, h: 1400, f: "a4", k: "mockup", client: "SAGEPCI", title: { fr: "Panneau des candidats", en: "Candidates board" } },
       { src: "/images/design/entreprises/04.webp", w: 933, h: 1400, f: "a4", k: "mockup", client: "SAGEPCI", title: { fr: "Panneau des candidats, vertical", en: "Candidates board, vertical" } },
-      { src: "/images/design/entreprises/17.webp", w: 1254, h: 1254, f: "square", k: "flyer", client: "MTN", title: { fr: "Puce 4G/5G à 200 FCFA", en: "4G/5G SIM at 200 FCFA" } },
+      { src: "/images/design/entreprises/17.webp", w: 1254, h: 1254, f: "square", k: "flyer", client: { fr: "Exercice de sélection · MTN Academy", en: "Selection exercise · MTN Academy" }, title: { fr: "Puce 4G/5G à 200 FCFA", en: "4G/5G SIM at 200 FCFA" } },
       { best: true, src: "/images/design/entreprises/09.webp", w: 1254, h: 1254, f: "square", k: "flyer", client: "SAGEPCI", title: { fr: "Votez le SAGEPCI : affiche", en: "Vote SAGEPCI: poster" } },
       { best: true, src: "/images/design/entreprises/14.webp", w: 1400, h: 933, f: "landscape", k: "banner", client: "SAGEPCI", title: { fr: "Bâche des délégués", en: "Delegates banner" } },
       { best: true, src: "/images/design/entreprises/16.webp", w: 1400, h: 933, f: "landscape", k: "mockup", client: "SAGEPCI", title: { fr: "Dépliant de campagne", en: "Campaign leaflet" } },

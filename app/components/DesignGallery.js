@@ -11,9 +11,11 @@ const total = designCategories.reduce((n, c) => n + c.items.length, 0);
 const FAMILY = { portrait: "portrait", a4: "portrait", story: "portrait", square: "square", landscape: "landscape", wide: "landscape", tall: "tall" };
 const FORMATS = ["portrait", "square", "landscape", "tall"];
 
+const name = (c) => (typeof c === "string" ? c : c.fr);
+
 // Regroupe les visuels d'une catégorie par famille de format, puis par client.
 const byFormat = (items) =>
-  FORMATS.map((f) => [f, items.filter((it) => FAMILY[it.f] === f).sort((a, b) => a.client.localeCompare(b.client))]).filter(([, list]) => list.length);
+  FORMATS.map((f) => [f, items.filter((it) => FAMILY[it.f] === f).sort((a, b) => name(a.client).localeCompare(name(b.client)))]).filter(([, list]) => list.length);
 
 // Galerie « Design graphique » : une section par catégorie, puis un bloc par format,
 // chaque visuel avec son titre, son client et sa nature. Vue agrandie au clic.
@@ -60,7 +62,7 @@ export default function DesignGallery() {
   }, [open, close, step]);
 
   const cur = open >= 0 ? flat[open] : null;
-  const label = (it) => `${tr(it.title)} · ${it.client}`;
+  const label = (it) => `${tr(it.title)} · ${tr(it.client)}`;
 
   return (
     <section className="sec projects-page">
@@ -112,7 +114,7 @@ export default function DesignGallery() {
                       <span className="dg-info">
                         <b>{tr(it.title)}</b>
                         <span className="dg-meta">
-                          <span>{it.client}</span>
+                          <span>{tr(it.client)}</span>
                           <span className="dg-kind">{t.designKinds[it.k]}</span>
                         </span>
                       </span>
@@ -132,7 +134,7 @@ export default function DesignGallery() {
             <figcaption>
               <b>{tr(cur.title)}</b>
               <span>
-                {cur.client} · {t.designKinds[cur.k]} · {t.designFormats[FAMILY[cur.f]]}
+                {tr(cur.client)} · {t.designKinds[cur.k]} · {t.designFormats[FAMILY[cur.f]]}
               </span>
               <span className="mono">
                 {open + 1} / {flat.length}

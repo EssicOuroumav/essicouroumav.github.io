@@ -90,6 +90,20 @@ export default function ProjectDetail({ slug }) {
               </li>
             ))}
           </ol>
+          {study.impact && (
+            <div className="pd-impact">
+              <h3>{t.impactTitle}</h3>
+              <ul>
+                {study.impact.map((x) => (
+                  <li key={x.n}>
+                    <b>{x.n}</b>
+                    <span>{tr(x.l)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p>{t.impactNote}</p>
+            </div>
+          )}
           {study.gallery && (
             <>
               <h3 className="pd-feat-title">{t.caseGallery}</h3>

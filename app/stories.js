@@ -185,6 +185,11 @@ export const caseStudies = {
       { fr: "Vidéos et supports imprimés", en: "Videos and print" },
       { fr: "Site en trois langues", en: "Three-language website" },
     ],
+    impact: [
+      { n: "710", l: { fr: "familles et personnes aidées pendant le Ramadan 2025", en: "families and people helped during Ramadan 2025" } },
+      { n: "160", l: { fr: "enfants équipés pour la rentrée 2025", en: "children equipped for the 2025 school year" } },
+      { n: "500+", l: { fr: "femmes dépistées à Grand-Bassam en 2023", en: "women screened in Grand-Bassam in 2023" } },
+    ],
     gallery: ["/images/design/carrousels/01.webp", "/images/design/carrousels/08.webp", "/images/design/carrousels/02.webp", "/images/design/carrousels/03.webp", "/images/design/organisations/06.webp", "/images/design/photocalls/02.webp"],
   },
 };

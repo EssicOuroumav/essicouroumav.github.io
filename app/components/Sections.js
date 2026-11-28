@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight, Mail, Phone, UserPlus } from "lucide-react";
+import { ArrowRight, Download, Mail, Phone, UserPlus } from "lucide-react";
 
 // Où mène chaque carte Compétences.
 const skillHref = { graphic: "/design-graphique/", uiux: "/projets/#uiux", web: "/projets/#web", motion: "/projets/#motion" };
@@ -164,6 +164,9 @@ export function Contact() {
           </a>
           <a className="btn glass" href={withBase(profile.vcard)} download>
             <UserPlus size={18} aria-hidden="true" /> {t.saveContact}
+          </a>
+          <a className="btn glass" href={withBase(profile.cv)} download>
+            <Download size={18} aria-hidden="true" /> {t.cv}
           </a>
         </div>
       </div>

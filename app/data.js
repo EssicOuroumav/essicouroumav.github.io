@@ -8,6 +8,7 @@ export const profile = {
   email: "vamourou.ciisse@gmail.com",
   whatsapp: "https://wa.me/2250777543648",
   tel: "tel:+2250777543648",
+  cv: "/cv/cv-cisse-vamourou.pdf",
   vcard: "/contact/cisse-vamourou.vcf",
   whatsappLabel: "+225 07 77 54 36 48",
   civart: "https://linktr.ee/civart.ci",
