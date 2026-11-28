@@ -7,6 +7,8 @@ export const profile = {
   name: "Cisse Vamourou",
   email: "vamourou.ciisse@gmail.com",
   whatsapp: "https://wa.me/2250777543648",
+  tel: "tel:+2250777543648",
+  vcard: "/contact/cisse-vamourou.vcf",
   whatsappLabel: "+225 07 77 54 36 48",
   civart: "https://linktr.ee/civart.ci",
   behance: "https://www.behance.net/essicouroumav",
@@ -28,7 +30,7 @@ export const services = [
       fr: "Affiches, flyers, carrousels et supports print qui captent l'attention et respectent votre identité.",
       en: "Posters, flyers, carousels and print materials that grab attention and stay true to your identity.",
     },
-    image: "/images/projects/print-medical.jpg",
+    image: "/images/projects/skill-design.jpg",
   },
   {
     key: "uiux",
@@ -37,7 +39,7 @@ export const services = [
       fr: "Des interfaces claires et évolutives pour applications mobiles, tableaux de bord et sites web, conçues sur Figma.",
       en: "Clear, scalable interfaces for mobile apps, dashboards and websites, designed in Figma.",
     },
-    image: "/images/projects/essic-fitness.jpg",
+    image: "/images/projects/coupure-af.jpg",
   },
   {
     key: "web",
@@ -46,7 +48,7 @@ export const services = [
       fr: "Sites et applications web rapides, du design au déploiement, développés avec l'IA (Claude Code).",
       en: "Fast websites and web apps, from design to deployment, built with AI (Claude Code).",
     },
-    image: "/images/projects/markodience.jpg",
+    image: "/images/projects/markodience-site.jpg",
   },
   {
     key: "motion",
@@ -64,7 +66,7 @@ export const services = [
       fr: "Ligne éditoriale, publications, animation de communauté et suivi des performances (Meta Business Suite).",
       en: "Editorial planning, publishing, community management and performance tracking (Meta Business Suite).",
     },
-    image: "/images/projects/ong-aicha.jpg",
+    image: "/images/projects/skill-social.jpg",
   },
 ];
 
@@ -360,6 +362,34 @@ export const projects = [
     links: { behance: "https://www.behance.net/gallery/240455241/EKM-Senteurs-de-Luxe" },
   },
   {
+    key: "pkos",
+    title: "P'KOS Sandwich",
+    client: "Restaurant",
+    category: "branding",
+    visual: "image",
+    image: "/images/projects/pkos.jpg",
+    tags: ["Identité visuelle", "Logo", "Textile"],
+    desc: {
+      fr: "Identité visuelle d'une sandwicherie : logo à mascotte, emballages, tenues, stand et affiche de lancement.",
+      en: "Visual identity for a sandwich shop: mascot logo, packaging, uniforms, stand and launch poster.",
+    },
+    links: {},
+  },
+  {
+    key: "jid",
+    title: { fr: "Congrès JID 2025", en: "JID 2025 congress" },
+    client: { fr: "Congrès de dermatologie", en: "Dermatology congress" },
+    category: "print",
+    visual: "image",
+    image: "/images/projects/jid.jpg",
+    tags: ["Affiches", "Programme", "Photocall"],
+    desc: {
+      fr: "Communication visuelle d'un congrès de dermatologie : affiches des ateliers, programme, photocall et remerciements.",
+      en: "Visual communication for a dermatology congress: workshop posters, programme, photo wall and thank-you visual.",
+    },
+    links: {},
+  },
+  {
     key: "print-medical",
     title: { fr: "Formations médicales", en: "Medical training" },
     client: "Santé",
@@ -482,20 +512,6 @@ export const stories = {
     result: {
       fr: "Un diagnostic immédiat, sans connexion, avec des maquettes Figma qui guident l'utilisateur pas à pas.",
       en: "An instant diagnosis, offline, with Figma designs that guide the user step by step.",
-    },
-  },
-  "ong-aicha": {
-    challenge: {
-      fr: "L'ONG AICHA devait présenter ses actions à des publics différents et recevoir des dons en ligne en toute confiance.",
-      en: "ONG AICHA needed to present its work to different audiences and receive online donations with confidence.",
-    },
-    response: {
-      fr: "Un site en trois langues (français, anglais, arabe) avec dons en ligne, parrainage et un espace d'administration pour mettre à jour les contenus sans développeur.",
-      en: "A website in three languages (French, English, Arabic) with online donations, sponsorship and an admin area to update content without a developer.",
-    },
-    result: {
-      fr: "Un site en ligne, rapide sur mobile, avec des contenus modifiables par l'équipe de l'ONG.",
-      en: "A live website, fast on mobile, with content the NGO team can edit.",
     },
   },
   "novembre-bleu": {

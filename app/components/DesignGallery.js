@@ -5,6 +5,7 @@ import { designCategories } from "../designs";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 
+const best = { key: "best", items: designCategories.flatMap((c) => c.items.filter((it) => it.best)) };
 const total = designCategories.reduce((n, c) => n + c.items.length, 0);
 // Quatre familles de formats : chaque grille a une proportion unique, les visuels y sont centrés.
 const FAMILY = { portrait: "portrait", a4: "portrait", story: "portrait", square: "square", landscape: "landscape", wide: "landscape", tall: "tall" };
@@ -19,7 +20,7 @@ const byFormat = (items) =>
 // Aucun lien externe : les visuels sont servis par le site lui-même.
 export default function DesignGallery() {
   const { t, tr } = useLang();
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState("best");
   const [open, setOpen] = useState(-1);
 
   useEffect(() => {
@@ -32,7 +33,10 @@ export default function DesignGallery() {
     return () => window.removeEventListener("hashchange", fromHash);
   }, []);
 
-  const cats = filter === "all" ? designCategories : designCategories.filter((c) => c.key === filter);
+  const cats = useMemo(() => {
+    if (filter === "best") return [{ ...best, label: t.designBest, desc: t.designBestDesc }];
+    return filter === "all" ? designCategories : designCategories.filter((c) => c.key === filter);
+  }, [filter, t]);
   // Ordre d'affichage à plat (catégorie, puis format) pour naviguer dans la vue agrandie.
   const flat = useMemo(() => cats.flatMap((c) => byFormat(c.items).flatMap(([, list]) => list)), [cats]);
   const indexOf = new Map(flat.map((it, i) => [it.src, i]));
@@ -69,14 +73,17 @@ export default function DesignGallery() {
         <p className="sec-intro">{t.designIntro}</p>
       </div>
       <div className="filters dg-filters" role="group" aria-label={t.designFilters}>
-        <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
-          {t.designAll} <span className="mono">{total}</span>
+        <button type="button" aria-pressed={filter === "best"} onClick={() => setFilter("best")}>
+          {t.designBest} <span className="mono">{best.items.length}</span>
         </button>
         {designCategories.map((c) => (
           <button key={c.key} type="button" aria-pressed={filter === c.key} onClick={() => setFilter(c.key)}>
             {tr(c.label)} <span className="mono">{c.items.length}</span>
           </button>
         ))}
+        <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
+          {t.designAll} <span className="mono">{total}</span>
+        </button>
       </div>
 
       {cats.map((c) => (

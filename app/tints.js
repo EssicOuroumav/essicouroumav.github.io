@@ -30,6 +30,8 @@ export const tints = {
   "versatile-branding": "#681271",
   "beauty-shop": "#2b4259",
   "ekm": "#592b3a",
+  "pkos": "#6b1416",
+  "jid": "#0f4f48",
   "print-medical": "#2b5938",
   "covers": "#613423"
 };

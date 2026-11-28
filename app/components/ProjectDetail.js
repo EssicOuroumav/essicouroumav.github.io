@@ -2,10 +2,13 @@
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { projects, stories } from "../data";
 import { caseStudies } from "../stories";
+import { designCategories } from "../designs";
 import { tints } from "../tints";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { GlassCard, ProjectVisual, projectLinks } from "./ProjectCard";
+
+const designItems = new Map(designCategories.flatMap((c) => c.items).map((it) => [it.src, it]));
 
 // Page détail d'un projet : en-tête, grand visuel, outils, liens, récit (défi / réponse / résultat)
 // quand il existe, puis trois autres projets de la même catégorie.
@@ -20,6 +23,7 @@ export default function ProjectDetail({ slug }) {
 
   return (
     <article className="sec pd">
+      <header className="pd-hero" style={{ "--tint": tints[p.key] || p.tint || "#3b2463" }}>
       <a className="pd-back" href={withBase("/projets/")}>
         <ArrowLeft size={16} aria-hidden="true" /> {t.backProjects}
       </a>
@@ -30,6 +34,7 @@ export default function ProjectDetail({ slug }) {
       <h1 className="pd-title">{title}</h1>
       {study && <p className="pd-tagline">{tr(study.tagline)}</p>}
       <p className="pd-lead">{tr(p.desc)}</p>
+      </header>
 
       <div className="pd-grid">
         <div className="pd-media" style={{ "--tint": tints[p.key] || p.tint || "#3b2463" }}>
@@ -41,8 +46,8 @@ export default function ProjectDetail({ slug }) {
               {[
                 [t.factRole, tr(study.facts.role)],
                 [t.factYear, study.facts.year],
-                [t.factStatus, tr(study.facts.status)],
-              ].map(([k, v]) => (
+                [t.factStatus, study.facts.status && tr(study.facts.status)],
+              ].filter(([, v]) => v).map(([k, v]) => (
                 <div key={k}>
                   <dt>{k}</dt>
                   <dd>{v}</dd>
@@ -56,7 +61,7 @@ export default function ProjectDetail({ slug }) {
               <li key={tag}>{tag}</li>
             ))}
           </ul>
-          <h2>{t.projectLinks}</h2>
+          {(links.length > 0 || !study?.gallery) && <h2>{t.projectLinks}</h2>}
           {links.length ? (
             <div className="pd-links">
               {links.map((l) => (
@@ -67,7 +72,7 @@ export default function ProjectDetail({ slug }) {
               ))}
             </div>
           ) : (
-            <p className="pd-soon">{t.soon}</p>
+            !study?.gallery && <p className="pd-soon">{t.soon}</p>
           )}
         </aside>
       </div>
@@ -85,7 +90,23 @@ export default function ProjectDetail({ slug }) {
               </li>
             ))}
           </ol>
-          <h3 className="pd-feat-title">{t.caseFeatures}</h3>
+          {study.gallery && (
+            <>
+              <h3 className="pd-feat-title">{t.caseGallery}</h3>
+              <ul className="pd-pics">
+                {study.gallery.map((src) => {
+                  const it = designItems.get(src);
+                  return (
+                    <li key={src}>
+                      <img src={withBase(src)} alt={tr(it.title)} width={it.w} height={it.h} loading="lazy" />
+                      <span>{tr(it.title)}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
+          <h3 className="pd-feat-title">{study.gallery ? t.caseDelivered : t.caseFeatures}</h3>
           <ul className="pd-feats">
             {study.features.map((f) => (
               <li key={f.fr}>

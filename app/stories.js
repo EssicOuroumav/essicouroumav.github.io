@@ -123,4 +123,68 @@ export const caseStudies = {
       { fr: "Français et anglais, consultation hors connexion", en: "French and English, offline viewing" },
     ],
   },
+  "obraise": {
+    tagline: { fr: "Le feu, la marmite, le goût.", en: "Fire, pot, flavour." },
+    facts: { role: { fr: "Identité visuelle et design graphique", en: "Visual identity and graphic design" } },
+    chapters: [
+      { h: { fr: "Un logo qui sent la braise.", en: "A logo that smells of embers." }, p: { fr: "Le « O » du nom devient une marmite fumante, avec la flamme au centre. On comprend la cuisine avant même de lire « braisé ».", en: "The “O” in the name becomes a steaming pot with a flame at its centre. You understand the cooking before even reading the word." } },
+      { h: { fr: "Des couleurs de cuisson.", en: "Cooking colours." }, p: { fr: "Rouge incandescent, orange vif, or lumineux, puis un noir profond et un blanc cassé : la palette suit la braise et fait ressortir les plats.", en: "Glowing red, bright orange and luminous gold, with deep black and off-white: the palette follows the embers and makes the dishes stand out." } },
+      { h: { fr: "Une marque qui tient partout.", en: "A brand that works everywhere." }, p: { fr: "Le menu existe en version claire et en version sombre. La même identité se décline sur un dépliant trois volets, une carte des boissons, des sous-verres, des serviettes et un kakémono.", en: "The menu comes in a light and a dark version. The same identity extends to a tri-fold leaflet, a drinks menu, coasters, napkins and a roll-up." } },
+    ],
+    features: [
+      { fr: "Logo et palette", en: "Logo and palette" },
+      { fr: "Menus clair et sombre", en: "Light and dark menus" },
+      { fr: "Dépliant et carte des boissons", en: "Leaflet and drinks menu" },
+      { fr: "Kakémono et affiches", en: "Roll-up and posters" },
+    ],
+    gallery: ["/images/design/logos/26.webp", "/images/design/logos/21.webp", "/images/design/logos/22.webp", "/images/design/logos/23.webp", "/images/design/logos/20.webp", "/images/design/restauration/01.webp"],
+  },
+  "pkos": {
+    tagline: { fr: "Bon, frais, généreux.", en: "Good, fresh, generous." },
+    facts: { role: { fr: "Identité visuelle et design graphique", en: "Visual identity and graphic design" } },
+    chapters: [
+      { h: { fr: "Une mascotte que l'on retient.", en: "A mascot people remember." }, p: { fr: "Un coq, pouce levé, qui tient son sandwich : le logo dit le produit et la bonne humeur en une seule image.", en: "A rooster, thumb up, holding its sandwich: the logo shows the product and the cheerful mood in a single image." } },
+      { h: { fr: "Deux couleurs, partout.", en: "Two colours, everywhere." }, p: { fr: "Le rouge bordeaux et le jaune doré passent du logo aux gobelets, aux tenues de l'équipe et au stand de vente.", en: "Burgundy red and golden yellow run from the logo to the cups, the team uniforms and the sales stand." } },
+      { h: { fr: "Un lancement lisible.", en: "A clear launch." }, p: { fr: "L'affiche d'ouverture met un sandwich en vedette, affiche les prix en grand et présente les cinq variétés d'un seul coup d'œil.", en: "The opening poster features one sandwich, shows the prices large and presents the five varieties at a glance." } },
+    ],
+    features: [
+      { fr: "Logo à mascotte", en: "Mascot logo" },
+      { fr: "Gobelets et tenues", en: "Cups and uniforms" },
+      { fr: "Stand de vente", en: "Sales stand" },
+      { fr: "Affiche de lancement", en: "Launch poster" },
+    ],
+    gallery: ["/images/design/logos/32.webp", "/images/design/logos/33.webp", "/images/design/logos/29.webp", "/images/design/logos/28.webp", "/images/design/restauration/02.webp"],
+  },
+  "jid": {
+    tagline: { fr: "Un congrès, une seule image, plusieurs publics.", en: "One congress, one look, several audiences." },
+    facts: { role: { fr: "Design graphique", en: "Graphic design" }, year: "2025" },
+    chapters: [
+      { h: { fr: "Beaucoup d'informations, peu de temps.", en: "A lot of information, little time." }, p: { fr: "Chaque affiche d'atelier doit dire le thème, le public visé, l'animateur, la date, le lieu et le tarif. Le titre et la date dominent, le reste se lit ensuite par blocs.", en: "Each workshop poster must give the topic, audience, speaker, date, venue and fee. Title and date dominate; the rest reads in blocks." } },
+      { h: { fr: "Une famille reconnaissable.", en: "A recognisable family." }, p: { fr: "La basilique de Yamoussoukro en tête, le vert et le bordeaux, la même loupe : forum, chirurgie et dermoscopie se distinguent sans quitter la charte.", en: "The Yamoussoukro basilica at the top, green and burgundy, the same magnifying glass: forum, surgery and dermoscopy differ without leaving the visual system." } },
+      { h: { fr: "De l'annonce au merci.", en: "From announcement to thank-you." }, p: { fr: "La même identité accompagne le programme, le photocall et le visuel de remerciement aux participants.", en: "The same identity carries through to the programme, the photo wall and the thank-you visual for participants." } },
+    ],
+    features: [
+      { fr: "Affiches des ateliers", en: "Workshop posters" },
+      { fr: "Programme", en: "Programme" },
+      { fr: "Photocall", en: "Photo wall" },
+      { fr: "Visuel de remerciement", en: "Thank-you visual" },
+    ],
+    gallery: ["/images/design/medical/05.webp", "/images/design/medical/09.webp", "/images/design/medical/04.webp", "/images/design/medical/08.webp", "/images/design/medical/03.webp", "/images/design/photocalls/01.webp"],
+  },
+  "ong-aicha": {
+    tagline: { fr: "Informer, rassurer, donner envie d'agir.", en: "Inform, reassure, inspire action." },
+    facts: { role: { fr: "Design graphique, site et réseaux sociaux (bénévolat)", en: "Graphic design, website and social media (volunteer)" }, year: "2021 – 2026", status: { fr: "En ligne", en: "Live" } },
+    chapters: [
+      { h: { fr: "Des causes différentes, une seule voix.", en: "Different causes, one voice." }, p: { fr: "Santé, école, Ramadan, dons : l'ONG parle à des publics variés. Chaque campagne a sa couleur, rose pour Octobre Rose, bleu pour Novembre Bleu, vert pour la rentrée, avec le même logo et le même ton.", en: "Health, school, Ramadan, donations: the NGO speaks to varied audiences. Each campaign has its colour, pink for Pink October, blue for Blue November, green for back to school, with the same logo and tone." } },
+      { h: { fr: "Expliquer en quelques images.", en: "Explaining in a few images." }, p: { fr: "Les carrousels avancent étape par étape : un constat, une solution, un impact, puis une façon simple d'aider.", en: "The carousels move step by step: the situation, a solution, the impact, then a simple way to help." } },
+      { h: { fr: "Un site pour donner en confiance.", en: "A website to give with confidence." }, p: { fr: "Le site existe en français, anglais et arabe, avec dons en ligne et parrainage. Un espace d'administration permet de modifier les contenus sans développeur.", en: "The website exists in French, English and Arabic, with online donations and sponsorship. An admin area allows content updates without a developer." } },
+    ],
+    features: [
+      { fr: "Campagnes de sensibilisation", en: "Awareness campaigns" },
+      { fr: "Carrousels pour les réseaux", en: "Social media carousels" },
+      { fr: "Vidéos et supports imprimés", en: "Videos and print" },
+      { fr: "Site en trois langues", en: "Three-language website" },
+    ],
+    gallery: ["/images/design/carrousels/01.webp", "/images/design/carrousels/08.webp", "/images/design/carrousels/02.webp", "/images/design/carrousels/03.webp", "/images/design/organisations/06.webp", "/images/design/photocalls/02.webp"],
+  },
 };

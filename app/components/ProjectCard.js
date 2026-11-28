@@ -2,6 +2,7 @@
 import { ArrowRight, ArrowUpRight, Globe, MessageCircle, PlayCircle } from "lucide-react";
 import { tints } from "../tints";
 import { profile } from "../data";
+import { caseStudies } from "../stories";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { BrandIcon, LoopVideo } from "./ui";
@@ -97,7 +98,7 @@ export function GlassCard({ p, active = false }) {
               <span className="sr-only"> : {title} {t.newTab}</span>
             </a>
           ) : (
-            <span className="pcard-btn ghost is-muted">{t.soon}</span>
+            !caseStudies[p.key]?.gallery && <span className="pcard-btn ghost is-muted">{t.soon}</span>
           )}
         </div>
       </div>

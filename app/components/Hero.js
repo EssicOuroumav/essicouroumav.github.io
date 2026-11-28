@@ -138,7 +138,7 @@ export default function Hero() {
             <img src={withBase(spotlight.image)} alt="" width="1600" height="1200" />
             <h2>{tr(spotlight.title)}</h2>
             <p className="nx-spot-sub">{tr(spotlight.client)}</p>
-            <a className="nx-spot-btn" href={withBase("/projets/")} data-cursor="view">
+            <a className="nx-spot-btn" href={withBase(`/projets/${spotlight.key}/`)} data-cursor="view">
               {t.open} <ArrowRight size={14} aria-hidden="true" />
             </a>
           </article>

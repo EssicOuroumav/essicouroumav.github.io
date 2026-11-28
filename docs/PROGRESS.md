@@ -112,3 +112,9 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 ## v9.3 (2026-11-28) : récits de projets
 - Markodience, GESCOM et AquaPay : accroche, fiche (rôle, année, statut), récit en quatre chapitres et fonctions (`app/stories.js`). Les quatre autres récits gardent la forme défi / réponse / résultat.
 - Faits tirés de la documentation des projets ; aucun partenaire ni donnée interne cités.
+
+## v10 (2026-11-28) : message, études de cas design et tri
+- Accueil : « Je crée la marque et le produit qui va avec » ; projet à la une relié à sa page ; images des compétences refaites.
+- Galerie : sélection de 48 visuels par défaut (`best: true` dans `app/designs.js`), catégories et « Tout » conservés ; 3 visuels retirés de la liste (texte provisoire ou texte de modèle), fichiers conservés dans le dossier `public`.
+- Pages projet : bandeau à la couleur du projet ; études de cas O'Braisé, P'KOS, congrès JID et ONG AICHA avec images ; projets `pkos` et `jid` ajoutés.
+- Contact : appel et carte de contact (vCard).
