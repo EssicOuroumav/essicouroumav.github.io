@@ -1815,49 +1815,6 @@ main {
   object-fit: contain;
 }
 
-.archive {
-  margin-top: 80px;
-}
-
-.archive h2 {
-  margin: 0;
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-.archive > p {
-  margin: 6px 0 20px;
-  color: var(--muted);
-}
-
-.archive ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.archive a {
-  display: grid;
-  grid-template-columns: 2fr 1.4fr 1fr auto;
-  align-items: center;
-  gap: 16px;
-  padding: 15px 4px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.archive a b {
-  font-size: 17px;
-  color: var(--ink);
-}
-
-.archive a:hover b {
-  color: var(--accent-text);
-}
-
 .brief {
   display: grid;
   gap: 22px;
@@ -1942,14 +1899,6 @@ main {
 @media (max-width: 640px) {
   .proofs a {
     padding: 16px;
-  }
-
-  .archive a {
-    grid-template-columns: 1fr auto;
-  }
-
-  .archive a span {
-    display: none;
   }
 
   .cards-grid .pcard-desc,

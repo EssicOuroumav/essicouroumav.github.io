@@ -11,6 +11,9 @@ const host = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 export const detailHref = (p) => withBase(`/projets/${p.key}/`);
 
+// Un projet publié sur Behance y mène directement (nouvel onglet) ; les autres ont leur page ici.
+export const projectTarget = (p) => (p.links.behance ? { href: p.links.behance, target: "_blank", rel: "noopener noreferrer" } : { href: detailHref(p) });
+
 // Visuel d'un projet selon son type (capture dans un navigateur, image, logo de marque ou vidéo).
 export function ProjectVisual({ p, title, hoverTarget, eager = false }) {
   if (p.visual === "video") {
@@ -68,10 +71,12 @@ export function GlassCard({ p, active = false }) {
   const { t, tr } = useLang();
   const title = tr(p.title);
   const links = projectLinks(p, t, title);
-  const main = links[0];
+  const ext = Boolean(p.links.behance);
+  const to = projectTarget(p);
+  const main = links.find((l) => l.href !== p.links.behance);
   return (
     <article className={active ? "pcard is-active" : "pcard"} style={{ "--tint": tints[p.key] || p.tint || "#3b2463" }}>
-      <a className="pcard-media" href={detailHref(p)} data-cursor="view" aria-label={`${t.viewDetails} : ${title}`}>
+      <a className="pcard-media" {...to} data-cursor="view" aria-label={`${ext ? t.viewBehance : t.viewDetails} : ${title}${ext ? ` ${t.newTab}` : ""}`}>
         <ProjectVisual p={p} title={title} hoverTarget=".pcard" />
       </a>
       <div className="pcard-body">
@@ -80,7 +85,10 @@ export function GlassCard({ p, active = false }) {
           <span>{tr(p.client)}</span>
         </p>
         <h3>
-          <a href={detailHref(p)}>{title}</a>
+          <a {...to}>
+            {title}
+            {ext && <span className="sr-only"> {t.newTab}</span>}
+          </a>
         </h3>
         <p className="pcard-desc">{tr(p.desc)}</p>
         <ul className="pcard-tags">
@@ -89,8 +97,9 @@ export function GlassCard({ p, active = false }) {
           ))}
         </ul>
         <div className="pcard-actions">
-          <a className="pcard-btn" href={detailHref(p)}>
-            {t.viewDetails} <ArrowRight size={16} aria-hidden="true" />
+          <a className="pcard-btn" {...to}>
+            {ext ? t.viewBehance : t.viewDetails} {ext ? <ArrowUpRight size={16} aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}
+            {ext && <span className="sr-only"> {t.newTab}</span>}
           </a>
           {main ? (
             <a className="pcard-btn ghost" href={main.href} target="_blank" rel="noopener noreferrer">
@@ -98,7 +107,7 @@ export function GlassCard({ p, active = false }) {
               <span className="sr-only"> : {title} {t.newTab}</span>
             </a>
           ) : (
-            !caseStudies[p.key]?.gallery && <span className="pcard-btn ghost is-muted">{t.soon}</span>
+            !ext && !caseStudies[p.key]?.gallery && <span className="pcard-btn ghost is-muted">{t.soon}</span>
           )}
         </div>
       </div>

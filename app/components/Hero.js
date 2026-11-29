@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { profile, projects } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
+import { projectTarget } from "./ProjectCard";
 
 const spotlight = projects.find((p) => p.key === "obraise") || projects[0];
 
@@ -101,8 +102,8 @@ export default function Hero() {
             <img src={withBase(spotlight.image)} alt="" width="1600" height="1200" />
             <h2>{tr(spotlight.title)}</h2>
             <p className="nx-spot-sub">{tr(spotlight.client)}</p>
-            <a className="nx-spot-btn" href={withBase(`/projets/${spotlight.key}/`)} data-cursor="view">
-              {t.open} <ArrowRight size={14} aria-hidden="true" />
+            <a className="nx-spot-btn" {...projectTarget(spotlight)} data-cursor="view">
+              {spotlight.links.behance ? t.viewBehance : t.open} <ArrowRight size={14} aria-hidden="true" />
             </a>
           </article>
         </div>

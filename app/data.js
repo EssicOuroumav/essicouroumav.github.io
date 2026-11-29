@@ -222,15 +222,15 @@ export const projects = [
   {
     key: "verdi",
     title: "VERDI",
-    client: "Mode",
+    client: { fr: "Restaurant-café", en: "Café-restaurant" },
     category: "branding",
     visual: "image",
     featured: true,
     image: "/images/projects/verdi.jpg",
     tags: ["Brand guidelines", "Identité"],
     desc: {
-      fr: "Charte graphique et identité visuelle complète de la marque VERDI.",
-      en: "Brand guidelines and complete visual identity for the VERDI brand.",
+      fr: "Charte graphique et identité visuelle de VERDI, restaurant-café végétarien : logo, couleurs, typographies, icônes et mises en situation.",
+      en: "Brand guidelines and visual identity for VERDI, a vegetarian café-restaurant: logo, colours, typography, icons and mockups.",
     },
     links: { behance: "https://www.behance.net/gallery/240415357/VERDI-Brand-Guidelines-Visual-Identity" },
   },

@@ -268,17 +268,18 @@ export const caseStudies = {
     ],
   },
   "verdi": {
-    tagline: { fr: "Un nom qui se porte.", en: "A name you wear." },
-    facts: { role: { fr: "Identité visuelle", en: "Visual identity" } },
+    tagline: { fr: "Frais, naturel, local.", en: "Fresh, natural, local." },
+    facts: { role: { fr: "Identité visuelle", en: "Visual identity" }, year: "2026" },
     chapters: [
-      { h: { fr: "Le nom devient l'image.", en: "The name becomes the image." }, p: { fr: "Pour une marque de mode, le nom doit se lire de loin. Les grandes lettres à empattements suffisent : pas besoin d'un symbole de plus.", en: "For a fashion brand, the name must read from afar. Large serif letters are enough: no need for another symbol." } },
-      { h: { fr: "Un vert sobre.", en: "A quiet green." }, p: { fr: "Le vert olive et le blanc gardent la marque calme et reconnaissable, jusque sur la broderie d'une casquette.", en: "Olive green and white keep the brand calm and recognisable, even embroidered on a cap." } },
+      { h: { fr: "Un nom qui dit le vert.", en: "A name that says green." }, p: { fr: "« Verdi » évoque le vert en italien. Pour ce restaurant-café végétarien, la couleur porte donc l'idée avant même le menu.", en: "“Verdi” evokes green in Italian. For this vegetarian café-restaurant, the colour carries the idea before the menu does." } },
+      { h: { fr: "Une tasse sur le « i ».", en: "A cup on the “i”." }, p: { fr: "Le logo reste typographique et fort. Une petite tasse de café remplace le point : on comprend le lieu sans alourdir le nom.", en: "The logo stays typographic and strong. A small coffee cup replaces the dot: you understand the place without weighing down the name." } },
+      { h: { fr: "Une règle pour chaque usage.", en: "A rule for every use." }, p: { fr: "La charte fixe la construction du logo, ses versions, la palette et les typographies, puis montre la marque sur une devanture, des tabliers, un gobelet et des textiles.", en: "The guidelines set the logo construction, versions, palette and typography, then show the brand on a storefront, aprons, a cup and apparel." } },
     ],
     features: [
-      { fr: "Logo", en: "Logo" },
-      { fr: "Couleurs", en: "Colours" },
-      { fr: "Charte graphique", en: "Brand guidelines" },
-      { fr: "Application sur textile", en: "Apparel application" },
+      { fr: "Logo et versions", en: "Logo and versions" },
+      { fr: "Palette et typographies", en: "Palette and typography" },
+      { fr: "Icônes", en: "Icons" },
+      { fr: "Mises en situation", en: "Mockups" },
     ],
   },
   "novembre-bleu": {

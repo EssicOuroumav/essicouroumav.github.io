@@ -19,8 +19,9 @@ export default function ProjectDetail({ slug }) {
   const title = tr(p.title);
   const links = projectLinks(p, t, title);
   const study = caseStudies[p.key];
-  const pos = chosen.indexOf(p.key);
-  const next = pos >= 0 ? projects.find((x) => x.key === chosen[(pos + 1) % chosen.length]) : null;
+  const inSite = chosen.map((k) => projects.find((x) => x.key === k)).filter((x) => !x.links.behance || x.key === p.key);
+  const pos = inSite.findIndex((x) => x.key === p.key);
+  const next = pos >= 0 ? inSite[(pos + 1) % inSite.length] : null;
   const pool = chosen.map((k) => projects.find((x) => x.key === k)).filter((x) => x.key !== p.key && x !== next);
   const others = [...pool.filter((x) => x.category === p.category), ...pool.filter((x) => x.category !== p.category)].slice(0, 3);
 

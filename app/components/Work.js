@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { categories, projects } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
-import { GlassCard, detailHref } from "./ProjectCard";
+import { GlassCard } from "./ProjectCard";
 import { chosen } from "../stories";
 import { designCategories } from "../designs";
 
@@ -12,12 +12,12 @@ const designCount = designCategories.reduce((n, c) => n + c.items.length, 0);
 const designPreview = ["medical", "organisations", "restauration"].map((k) => designCategories.find((c) => c.key === k).items[3].src);
 
 // Page Projets : filtres + grille de cartes.
-const picked = chosen.map((k) => projects.find((p) => p.key === k));
-const archive = projects.filter((p) => !chosen.includes(p.key));
+// Tous les projets, les plus aboutis d'abord.
+const picked = [...chosen.map((k) => projects.find((p) => p.key === k)), ...projects.filter((p) => !chosen.includes(p.key))];
 const used = categories.filter((c) => picked.some((p) => p.category === c));
 
 export function ProjectsGrid() {
-  const { t, tr } = useLang();
+  const { t } = useLang();
   const [filter, setFilter] = useState("all");
 
   useEffect(() => {
@@ -69,22 +69,6 @@ export function ProjectsGrid() {
         {shown.map((p) => (
           <GlassCard key={p.key} p={p} />
         ))}
-      </div>
-      <div className="archive">
-        <h2>{t.archiveH}</h2>
-        <p>{t.archiveP}</p>
-        <ul>
-          {archive.map((p) => (
-            <li key={p.key}>
-              <a href={detailHref(p)}>
-                <b>{tr(p.title)}</b>
-                <span>{tr(p.client)}</span>
-                <span>{t.filters[p.category]}</span>
-                <ArrowRight size={17} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
