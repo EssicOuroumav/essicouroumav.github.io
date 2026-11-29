@@ -129,3 +129,7 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - Projets : 15 choisis, tous avec un récit ; 18 en archives (pages conservées, sans récit). Cartes compactes sur mobile.
 - Pages : preuve, univers de couleur, projet suivant. IVERT présenté comme aide au diagnostic (fiches à valider par un agronome).
 - Contact : besoin et délai préparent un message WhatsApp ; liens secondaires.
+
+## v11.1 (2026-11-29) : corrections avant publication
+- Titre en une seule phrase ; projet à la une O'Braisé ; quatre panneaux (Markodience, P'KOS, GESCOM, Novembre Bleu) ; preuves faibles retirées.
+- Images ajoutées aux récits Markodience, AquaPay, IVERT, Kerya, Novembre Bleu, La Minute Rose et Civ'Art (`public/images/cases/`). Sans galerie : GESCOM, PrixCI, Coupure AF, VERDI.

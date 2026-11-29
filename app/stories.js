@@ -42,6 +42,11 @@ export const caseStudies = {
       { fr: "Audit, indicateurs et guide des lives", en: "Audit, metrics and live-session guide" },
       { fr: "Plusieurs marques dans un même compte", en: "Several brands in one account" },
     ],
+    gallery: [
+      { src: "/images/cases/markodience-1.webp", w: 1400, h: 875, title: { fr: "Pour qui", en: "Who it is for" } },
+      { src: "/images/cases/markodience-4.webp", w: 1400, h: 503, title: { fr: "Le principe", en: "The principle" } },
+      { src: "/images/cases/markodience-5.webp", w: 1400, h: 875, title: { fr: "Les formules", en: "The plans" } },
+    ],
   },
   gescom: {
     tagline: { fr: "Du premier message au paiement, même sans réseau.", en: "From first message to payment, even offline." },
@@ -121,6 +126,10 @@ export const caseStudies = {
       { fr: "Suivi des compteurs et historique", en: "Meter tracking and history" },
       { fr: "Demandes d'installation et de dépannage avec photo", en: "Installation and repair requests with photo" },
       { fr: "Français et anglais, consultation hors connexion", en: "French and English, offline viewing" },
+    ],
+    gallery: [
+      { src: "/images/cases/aquapay-1.webp", w: 1400, h: 875, title: { fr: "Site, premier écran", en: "Website, first screen" } },
+      { src: "/images/cases/aquapay-2.webp", w: 1400, h: 875, title: { fr: "Site, les avantages", en: "Website, the benefits" } },
     ],
   },
   "obraise": {
@@ -206,6 +215,9 @@ export const caseStudies = {
       { fr: "Carnet de santé des plantes", en: "Plant health log" },
       { fr: "Prévention et carte", en: "Prevention and map" },
     ],
+    gallery: [
+      { src: "/images/cases/ivert-1.webp", w: 1400, h: 1000, title: { fr: "Maquettes : choix de la culture et prise de photo", en: "Designs: crop selection and photo capture" } },
+    ],
   },
   "prixci": {
     tagline: { fr: "Savoir combien payer avant d'aller au marché.", en: "Know what to pay before going to market." },
@@ -235,6 +247,10 @@ export const caseStudies = {
       { fr: "Environ 12 heures de contenu", en: "About 12 hours of content" },
       { fr: "Exercices corrigés par l'IA", en: "AI-graded exercises" },
       { fr: "Glossaire et certificat", en: "Glossary and certificate" },
+    ],
+    gallery: [
+      { src: "/images/cases/kerya-1.webp", w: 1400, h: 875, title: { fr: "Accueil de la formation", en: "Course home" } },
+      { src: "/images/cases/kerya-2.webp", w: 1400, h: 875, title: { fr: "Modules et évaluation par l'IA", en: "Modules and AI assessment" } },
     ],
   },
   "coupure-af": {
@@ -269,7 +285,7 @@ export const caseStudies = {
     tagline: { fr: "Briser le silence en une minute.", en: "Breaking the silence in one minute." },
     facts: { role: { fr: "Motion design et montage", en: "Motion design and editing" }, year: "2026" },
     chapters: [
-      { h: { fr: "Un sujet que l'on évite.", en: "A subject people avoid." }, p: { fr: "Le cancer de la prostate reste tabou. Le film commence par un visage et un regard, avant tout chiffre : on s'arrête, puis on écoute.", en: "Prostate cancer remains taboo. The film opens with a face and a gaze before any figure: you stop, then you listen." } },
+      { h: { fr: "Un sujet que l'on évite.", en: "A subject people avoid." }, p: { fr: "Le cancer de la prostate reste tabou. Le film s'appuie sur des visages et des regards, filmés de près : on s'arrête, puis on écoute.", en: "Prostate cancer remains taboo. The film relies on faces and gazes, shot up close: you stop, then you listen." } },
       { h: { fr: "Trois signes, pas plus.", en: "Three signs, no more." }, p: { fr: "En une minute, trop d'informations se perdent. Le film garde trois signes d'alerte et une seule action : consulter.", en: "In one minute, too much information gets lost. The film keeps three warning signs and one action: see a doctor." } },
       { h: { fr: "Parler aussi aux proches.", en: "Speaking to loved ones too." }, p: { fr: "Un homme consulte plus facilement quand on l'encourage. La fin s'adresse donc aussi à sa famille.", en: "A man is more likely to see a doctor when encouraged. So the ending also speaks to his family." } },
     ],
@@ -278,6 +294,10 @@ export const caseStudies = {
       { fr: "Script et montage", en: "Script and editing" },
       { fr: "Titres animés", en: "Animated titles" },
       { fr: "Version pour les réseaux", en: "Social media version" },
+    ],
+    gallery: [
+      { src: "/images/cases/novembre-bleu-1.webp", w: 960, h: 540, title: { fr: "Les premiers signes", en: "The first signs" } },
+      { src: "/images/cases/novembre-bleu-2.webp", w: 960, h: 540, title: { fr: "Le signal d'alerte", en: "The warning sign" } },
     ],
   },
   "octobre-rose": {
@@ -293,6 +313,10 @@ export const caseStudies = {
       { fr: "Titres animés", en: "Animated titles" },
       { fr: "Campagne Octobre Rose", en: "Pink October campaign" },
     ],
+    gallery: [
+      { src: "/images/cases/octobre-rose-1.webp", w: 960, h: 540, title: { fr: "Le titre", en: "The title" } },
+      { src: "/images/cases/octobre-rose-2.webp", w: 960, h: 540, title: { fr: "Les partenaires", en: "The partners" } },
+    ],
   },
   "civart": {
     tagline: { fr: "Montrer le studio en mouvement.", en: "Showing the studio in motion." },
@@ -307,28 +331,26 @@ export const caseStudies = {
       { fr: "Identité violette et or", en: "Purple and gold identity" },
       { fr: "Titres animés", en: "Animated titles" },
     ],
+    gallery: [
+      { src: "/images/cases/civart-1.webp", w: 960, h: 540, title: { fr: "Motion design", en: "Motion design" } },
+      { src: "/images/cases/civart-2.webp", w: 960, h: 540, title: { fr: "Extrait La Minute Rose", en: "La Minute Rose excerpt" } },
+      { src: "/images/cases/civart-3.webp", w: 960, h: 540, title: { fr: "Design graphique", en: "Graphic design" } },
+    ],
   },
 };
 
 // Preuve propre à chaque projet : un fait vérifiable, jamais un résultat commercial inventé.
 export const proofs = {
-  "markodience": { n: { fr: "140+", en: "140+" }, l: { fr: "tests automatiques à chaque mise à jour", en: "automated tests with every update" } },
+  "markodience": { n: { fr: "En ligne", en: "Live" }, l: { fr: "et ouvert à l'inscription, formule gratuite comprise", en: "and open for sign-up, including a free plan" } },
   "gescom": { n: { fr: "3 jours", en: "3 days" }, l: { fr: "entre le premier code (9 nov. 2026) et la mise en service (11 nov.)", en: "from first code (9 Nov 2026) to going live (11 Nov)" } },
   "aquapay": { n: { fr: "1 parcours", en: "1 journey" }, l: { fr: "complet testé sur un vrai téléphone, avec paiement fictif", en: "full journey tested on a real phone with a sandbox payment" } },
   "ong-aicha": { n: { fr: "3 langues", en: "3 languages" }, l: { fr: "français, anglais et arabe, lu de droite à gauche", en: "French, English and Arabic, read right to left" } },
   "ivert": { n: { fr: "7 cas", en: "7 cases" }, l: { fr: "de maladies ou d'attaques reconnus par photo, hors ligne", en: "of disease or pest damage recognised by photo, offline" } },
-  "prixci": { n: { fr: "Hors ligne", en: "Offline" }, l: { fr: "utile dès la première ouverture", en: "useful from the first launch" } },
   "kerya": { n: { fr: "9 modules", en: "9 modules" }, l: { fr: "environ 12 heures de formation en ligne", en: "about 12 hours of online training" } },
-  "coupure-af": { n: { fr: "2 actions", en: "2 actions" }, l: { fr: "pour traiter un signalement : prendre en charge, résoudre", en: "to handle a report: assign, resolve" } },
   "obraise": { n: { fr: "9 supports", en: "9 pieces" }, l: { fr: "menu, dépliant, sous-verres, kakémono, tenues…", en: "menu, leaflet, coasters, roll-up, uniforms…" } },
-  "pkos": { n: { fr: "5 supports", en: "5 pieces" }, l: { fr: "logo, gobelets, tenues, stand et affiche", en: "logo, cups, uniforms, stand and poster" } },
-  "verdi": { n: { fr: "1 nom", en: "1 name" }, l: { fr: "qui suffit à porter la marque", en: "strong enough to carry the brand" } },
   "jid": { n: { fr: "10 visuels", en: "10 visuals" }, l: { fr: "pour une seule édition du congrès", en: "for a single edition of the congress" } },
-  "novembre-bleu": { n: { fr: "1 minute", en: "1 minute" }, l: { fr: "trois signes d'alerte, une action", en: "three warning signs, one action" } },
-  "octobre-rose": { n: { fr: "1 film", en: "1 film" }, l: { fr: "illustré, dans un décor familier", en: "illustrated, in a familiar setting" } },
-  "civart": { n: { fr: "1 film", en: "1 film" }, l: { fr: "pour présenter tout le studio", en: "to present the whole studio" } },
 };
 
 // Projets choisis, dans l'ordre d'affichage ; les autres vont dans les archives.
 export const chosen = ["markodience", "obraise", "gescom", "novembre-bleu", "ong-aicha", "aquapay", "ivert", "pkos", "jid", "prixci", "octobre-rose", "kerya", "coupure-af", "verdi", "civart"];
-export const showcase = ["markodience", "obraise", "gescom", "novembre-bleu", "ong-aicha", "ivert"];
+export const showcase = ["markodience", "pkos", "gescom", "novembre-bleu"];

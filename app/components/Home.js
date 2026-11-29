@@ -13,7 +13,7 @@ const byKey = new Map(projects.map((p) => [p.key, p]));
 // Faits vérifiables issus des projets personnels (voir app/stories.js).
 const facts = [
   { n: { fr: "3 jours", en: "3 days" }, l: { fr: "du premier code à la mise en service de GESCOM", en: "from first code to GESCOM going live" }, href: "/projets/gescom/" },
-  { n: { fr: "140+", en: "140+" }, l: { fr: "tests automatiques sur Markodience", en: "automated tests on Markodience" }, href: "/projets/markodience/" },
+  { n: { fr: "En ligne", en: "Live" }, l: { fr: "Markodience, ouvert à l'inscription", en: "Markodience, open for sign-up" }, href: "/projets/markodience/" },
   { n: { fr: "3 produits", en: "3 products" }, l: { fr: "pensés pour fonctionner sans réseau", en: "designed to work offline" }, href: "/projets/ivert/" },
   { n: { fr: "Depuis 2021", en: "Since 2021" }, l: { fr: "aux côtés de l'ONG AICHA", en: "working with ONG AICHA" }, href: "/projets/ong-aicha/" },
 ];
@@ -65,9 +65,11 @@ export function Showcase() {
                   <a href={detailHref(p)}>{title}</a>
                 </h3>
                 <p className="show-tag">{tr(caseStudies[key].tagline)}</p>
-                <p className="show-proof">
-                  <b>{tr(proofs[key].n)}</b> {tr(proofs[key].l)}
-                </p>
+                {proofs[key] && (
+                  <p className="show-proof">
+                    <b>{tr(proofs[key].n)}</b> {tr(proofs[key].l)}
+                  </p>
+                )}
                 <a className="show-btn" href={detailHref(p)}>
                   {t.viewDetails} <ArrowRight size={18} aria-hidden="true" />
                   <span className="sr-only"> : {title}</span>

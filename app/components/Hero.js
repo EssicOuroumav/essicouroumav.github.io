@@ -5,7 +5,7 @@ import { profile, projects } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 
-const spotlight = projects.find((p) => p.key === "markodience") || projects[0];
+const spotlight = projects.find((p) => p.key === "obraise") || projects[0];
 
 // Le portrait s'incline légèrement vers le pointeur (valeurs lissées, écrites en variables CSS).
 function usePointerTilt(rootRef) {
@@ -44,18 +44,9 @@ export default function Hero() {
 
   return (
     <section id="top" className="nx" ref={rootRef}>
-      <div className="nx-words" aria-hidden="true">
-        <p className="nx-word">
-          <span className="it">{t.heroSmallL}</span>
-          <span className="big">{t.heroBigL}</span>
-        </p>
-        <p className="nx-word right">
-          <span className="it">
-            {t.heroSmallR} <Sparkles className="nx-spark" size={34} strokeWidth={2.2} />
-          </span>
-          <span className="big">{t.heroBigR}</span>
-        </p>
-      </div>
+      <p className="nx-headline">
+        {t.heroSmallL} <b>{t.heroRole}</b>
+      </p>
 
       <div className="nx-portrait" aria-hidden="true">
         {/* Décor « digital » : grille de points et cadre de sélection façon Figma autour du portrait */}

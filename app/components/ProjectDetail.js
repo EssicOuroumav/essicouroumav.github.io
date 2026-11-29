@@ -116,11 +116,11 @@ export default function ProjectDetail({ slug }) {
             <>
               <h3 className="pd-feat-title">{t.caseGallery}</h3>
               <ul className="pd-pics">
-                {study.gallery.map((src) => {
-                  const it = designItems.get(src);
+                {study.gallery.map((g) => {
+                  const it = typeof g === "string" ? designItems.get(g) : g;
                   return (
-                    <li key={src}>
-                      <img src={withBase(src)} alt={tr(it.title)} width={it.w} height={it.h} loading="lazy" />
+                    <li key={it.src}>
+                      <img src={withBase(it.src)} alt={tr(it.title)} width={it.w} height={it.h} loading="lazy" />
                       <span>{tr(it.title)}</span>
                     </li>
                   );
@@ -128,7 +128,7 @@ export default function ProjectDetail({ slug }) {
               </ul>
             </>
           )}
-          <h3 className="pd-feat-title">{study.gallery || ["motion", "branding", "uiux"].includes(p.category) ? t.caseDelivered : t.caseFeatures}</h3>
+          <h3 className="pd-feat-title">{p.category === "print" || p.key === "ong-aicha" || ["motion", "branding", "uiux"].includes(p.category) ? t.caseDelivered : t.caseFeatures}</h3>
           <ul className="pd-feats">
             {study.features.map((f) => (
               <li key={f.fr}>
