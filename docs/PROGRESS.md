@@ -133,3 +133,8 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 ## v11.1 (2026-11-29) : corrections avant publication
 - Titre en une seule phrase ; projet à la une O'Braisé ; quatre panneaux (Markodience, P'KOS, GESCOM, Novembre Bleu) ; preuves faibles retirées.
 - Images ajoutées aux récits Markodience, AquaPay, IVERT, Kerya, Novembre Bleu, La Minute Rose et Civ'Art (`public/images/cases/`). Sans galerie : GESCOM, PrixCI, Coupure AF, VERDI.
+
+## v11.2 (2026-11-29) : tous les projets, Behance, captures GESCOM et IVERT
+- Page Projets : 33 projets affichés, archives retirées. Les 8 projets publiés sur Behance y mènent (nouvel onglet) ; leurs pages internes existent toujours.
+- VERDI corrigé : restaurant-café végétarien (et non mode), 2026.
+- GESCOM : captures de la version du 25/11 dans une copie locale, base navigateur vide, hors ligne, Supabase bloqué, données « démo ». IVERT : APK du 27/11 dans un émulateur en lecture seule, localité publique (Agboville). Diagnostic photo non capturé (sélecteur de l'émulateur).

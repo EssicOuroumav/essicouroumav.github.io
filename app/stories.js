@@ -76,16 +76,22 @@ export const caseStudies = {
       {
         h: { fr: "Aujourd'hui.", en: "Today." },
         p: {
-          fr: "GESCOM est en service depuis novembre 2026, sur téléphone et ordinateur. L'outil continue d'évoluer avec le terrain : on peut maintenant créer un prospect en collant simplement un message WhatsApp.",
-          en: "GESCOM has been in use since November 2026, on phone and desktop. It keeps evolving with real use: a lead can now be created simply by pasting a WhatsApp message.",
+          fr: "GESCOM est en service depuis novembre 2026, sur téléphone et ordinateur. L'outil évolue avec le terrain : on crée un prospect en collant un message WhatsApp, on choisit parmi cinq réponses prêtes, la relance se programme et un catalogue de services accélère le devis.",
+          en: "GESCOM has been in use since November 2026, on phone and desktop. It evolves with real use: paste a WhatsApp message to create a lead, choose from five ready replies, schedule the follow-up, and use a service catalogue to speed up quotes.",
         },
       },
     ],
     features: [
-      { fr: "Contacts, relances et parcours client", en: "Contacts, follow-ups and sales pipeline" },
+      { fr: "Prospect rapide et messages WhatsApp prêts", en: "Quick leads and ready WhatsApp messages" },
       { fr: "Devis, pro-forma, factures et avoirs en PDF", en: "Quotes, pro-formas, invoices and credit notes as PDFs" },
       { fr: "Paiements, reçus et soldes par compte", en: "Payments, receipts and account balances" },
       { fr: "Projets et tableau de bord du mois", en: "Projects and monthly dashboard" },
+    ],
+    gallery: [
+      { src: "/images/cases/gescom-1.webp", w: 1360, h: 850, title: { fr: "Tableau de bord", en: "Dashboard" } },
+      { src: "/images/cases/gescom-2.webp", w: 1360, h: 850, title: { fr: "Messages WhatsApp prêts à envoyer", en: "Ready-to-send WhatsApp messages" } },
+      { src: "/images/cases/gescom-3.webp", w: 1360, h: 850, title: { fr: "Facture d'acompte et paiement", en: "Deposit invoice and payment" } },
+      { src: "/images/cases/gescom-4.webp", w: 1400, h: 896, title: { fr: "Sur téléphone : prospect rapide, WhatsApp, projet", en: "On phone: quick lead, WhatsApp, project" } },
     ],
   },
   aquapay: {
@@ -207,16 +213,17 @@ export const caseStudies = {
     chapters: [
       { h: { fr: "La maladie n'attend pas le réseau.", en: "Disease does not wait for a signal." }, p: { fr: "Dans une plantation, la connexion manque souvent au moment où l'on remarque une tache sur une cabosse. Le modèle d'IA est donc installé dans le téléphone : la photo est analysée sur place.", en: "On a farm, there is often no connection when you notice a spot on a pod. So the AI model lives on the phone: the photo is analysed on the spot." } },
       { h: { fr: "Savoir dire « je ne sais pas ».", en: "Knowing how to say “I don't know”." }, p: { fr: "Une IA peut se tromper avec assurance. L'application écarte les photos qui ne ressemblent pas à la culture, au lieu de donner une réponse au hasard.", en: "An AI can be confidently wrong. The app rejects photos that do not look like the crop instead of giving a random answer." } },
-      { h: { fr: "Aider, sans remplacer l'expert.", en: "Helping without replacing the expert." }, p: { fr: "Les fiches maladies doivent être validées par un agronome avant toute diffusion. L'outil oriente ; la décision reste à un spécialiste.", en: "Disease sheets must be validated by an agronomist before release. The tool guides; the decision belongs to a specialist." } },
+      { h: { fr: "Aider, sans remplacer l'expert.", en: "Helping without replacing the expert." }, p: { fr: "L'application s'élargit à la prévention : risque météo, tournée de dix arbres repères, carte des foyers et bibliothèque des maladies. Les fiches doivent être validées par un agronome avant diffusion : l'outil oriente, le spécialiste décide.", en: "The app now covers prevention: weather risk, a ten-tree check, an outbreak map and a disease library. The sheets must be validated by an agronomist before release: the tool guides, the specialist decides." } },
     ],
     features: [
       { fr: "Reconnaissance par photo, hors ligne", en: "Offline photo recognition" },
       { fr: "Cacao et anacarde", en: "Cocoa and cashew" },
-      { fr: "Carnet de santé des plantes", en: "Plant health log" },
-      { fr: "Prévention et carte", en: "Prevention and map" },
+      { fr: "Bibliothèque des maladies et carnet de santé", en: "Disease library and health log" },
+      { fr: "Risque météo, tournée et carte", en: "Weather risk, tree check and map" },
     ],
     gallery: [
-      { src: "/images/cases/ivert-1.webp", w: 1400, h: 1000, title: { fr: "Maquettes : choix de la culture et prise de photo", en: "Designs: crop selection and photo capture" } },
+      { src: "/images/cases/ivert-2.webp", w: 1400, h: 774, title: { fr: "Scan, maladies et fiche détaillée (photo : CCMT, Ghana, CC BY 4.0)", en: "Scan, diseases and detailed sheet (photo: CCMT, Ghana, CC BY 4.0)" } },
+      { src: "/images/cases/ivert-3.webp", w: 1400, h: 774, title: { fr: "Accueil météo, prévention et carte (© MapTiler, © OpenStreetMap)", en: "Weather home, prevention and map (© MapTiler, © OpenStreetMap)" } },
     ],
   },
   "prixci": {
