@@ -585,7 +585,7 @@ h3 {
   left: 50%;
   bottom: 40px;
   z-index: 2;
-  width: min(46vw, 100svh, 980px);
+  width: min(44vw, 100svh, 980px);
   transform: translateX(-50%);
   perspective: 1200px;
   pointer-events: none;
