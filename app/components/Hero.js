@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { ArrowRight, Clapperboard, Code2, PenTool, Sparkles } from "lucide-react";
-import { profile, projects, tools } from "../data";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { profile, projects } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 
@@ -102,37 +102,9 @@ export default function Hero() {
               <span className="sr-only"> {t.newTab}</span>
             </a>
           </div>
-          <div className="nx-proof">
-            <ul>
-              {tools.slice(0, 3).map((tool) => (
-                <li key={tool.key}>
-                  <img src={withBase(tool.logo)} alt={tool.name} width="256" height="256" />
-                </li>
-              ))}
-            </ul>
-            <p>
-              <b>{projects.length}</b> {t.proofTitle}
-              <br />
-              {profile.experienceYears} {t.yearsLabel}
-            </p>
-          </div>
         </div>
 
         <div className="nx-right">
-          <ul className="nx-feats">
-            <li>
-              <PenTool size={24} aria-hidden="true" />
-              {t.featDesign}
-            </li>
-            <li>
-              <Code2 size={24} aria-hidden="true" />
-              {t.featWeb}
-            </li>
-            <li>
-              <Clapperboard size={24} aria-hidden="true" />
-              {t.featMotion}
-            </li>
-          </ul>
           <article className="nx-spot">
             <p className="nx-spot-label">{t.spotlight}</p>
             <img src={withBase(spotlight.image)} alt="" width="1600" height="1200" />

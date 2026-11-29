@@ -1,9 +1,8 @@
 "use client";
-import { ArrowRight, Download, Mail, Phone, UserPlus } from "lucide-react";
+import { useState } from "react";
+import { Download, Mail, Phone, UserPlus } from "lucide-react";
 
-// Où mène chaque carte Compétences.
-const skillHref = { graphic: "/design-graphique/", uiux: "/projets/#uiux", web: "/projets/#web", motion: "/projets/#motion" };
-import { certifications, journey, profile, services, tools } from "../data";
+import { certifications, journey, profile } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { BrandIcon } from "./ui";
@@ -24,81 +23,6 @@ export function SectionHead({ index, total = 5, kicker, title, intro, children }
       </div>
       {intro && <p className="sec-intro">{intro}</p>}
     </div>
-  );
-}
-
-export function Marquee() {
-  const { tr } = useLang();
-  const items = [...services, ...services];
-  return (
-    <div className="marquee" aria-hidden="true">
-      <div className="marquee-track">
-        {[0, 1].map((copy) => (
-          <div className="marquee-group" key={copy}>
-            {items.map((s, i) => (
-              <span key={`${copy}-${i}`} className={i % 2 ? "outline" : ""}>
-                {tr(s.title)}
-                <i className="spark" />
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function Skills() {
-  const { t, tr } = useLang();
-  return (
-    <section id="skills" className="sec">
-      <SectionHead index={2} kicker={t.skillsKicker} title={t.skillsH} intro={t.skillsP} />
-      <div className="skills">
-        {services.map((s, i) => {
-          const href = withBase(skillHref[s.key] || "/projets/");
-          return (
-            <article key={s.key} className={`pcard skill skill-${i + 1}`} data-reveal>
-              <a className="pcard-media skill-media" href={href} data-cursor="view" tabIndex={-1} aria-hidden="true">
-                <img src={withBase(s.image)} alt="" loading="lazy" width="1400" height="1094" />
-              </a>
-              <div className="pcard-body">
-                <p className="pcard-meta">
-                  <span className="pcard-chip mono">{String(i + 1).padStart(2, "0")}</span>
-                </p>
-                <h3>
-                  <a href={href}>{tr(s.title)}</a>
-                </h3>
-                <p className="pcard-desc">{tr(s.desc)}</p>
-                <div className="pcard-actions">
-                  <a className="pcard-btn ghost" href={href}>
-                    {t.skillMore} <ArrowRight size={16} aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-export function Tools() {
-  const { t, tr } = useLang();
-  return (
-    <section id="tools" className="sec">
-      <SectionHead index={3} kicker={t.toolsKicker} title={t.toolsH} intro={t.toolsP} />
-      <div className="tools">
-        {tools.map((tool, i) => (
-          <article key={tool.key} className="tool" data-reveal>
-            <span className="mono tool-index">{String(i + 1).padStart(2, "0")}</span>
-            <img src={withBase(tool.logo)} alt="" width="256" height="256" loading="lazy" />
-            <h3>{tool.name}</h3>
-            <p>{tr(tool.desc)}</p>
-          </article>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -135,6 +59,8 @@ export function Journey() {
 
 export function Contact() {
   const { t } = useLang();
+  const [need, setNeed] = useState(0);
+  const [when, setWhen] = useState(0);
   return (
     <section id="contact" className="sec">
       <div className="contact" data-reveal>
@@ -146,29 +72,50 @@ export function Contact() {
           <span>{t.ctaH1}</span> <span className="accent">{t.ctaH2}</span>
         </h2>
         <p className="contact-p">{t.ctaP}</p>
-        <div className="hero-cta">
-          <a className="btn yellow" href={`mailto:${profile.email}`}>
-            <Mail size={18} aria-hidden="true" /> {t.mail}
-          </a>
-          <a className="btn glass" href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
-            <BrandIcon name="whatsapp" size={18} color="currentColor" /> WhatsApp
-          </a>
-          <a className="btn glass" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-            <BrandIcon name="linkedin" size={18} color="currentColor" /> LinkedIn
-          </a>
-          <a className="btn glass" href={profile.behance} target="_blank" rel="noopener noreferrer">
-            <BrandIcon name="behance" size={18} color="currentColor" /> Behance
-          </a>
-          <a className="btn glass" href={profile.tel}>
-            <Phone size={18} aria-hidden="true" /> {t.call}
-          </a>
-          <a className="btn glass" href={withBase(profile.vcard)} download>
-            <UserPlus size={18} aria-hidden="true" /> {t.saveContact}
-          </a>
-          <a className="btn glass" href={withBase(profile.cv)} download>
-            <Download size={18} aria-hidden="true" /> {t.cv}
+        <div className="brief">
+          <fieldset>
+            <legend>{t.briefQ}</legend>
+            {t.briefNeeds.map((x, i) => (
+              <button key={x} type="button" aria-pressed={need === i} onClick={() => setNeed(i)}>
+                {x}
+              </button>
+            ))}
+          </fieldset>
+          <fieldset>
+            <legend>{t.briefWhen}</legend>
+            {t.briefTimes.map((x, i) => (
+              <button key={x} type="button" aria-pressed={when === i} onClick={() => setWhen(i)}>
+                {x}
+              </button>
+            ))}
+          </fieldset>
+          <a className="btn yellow" href={`${profile.whatsapp}?text=${encodeURIComponent(t.briefMsg.replace("{n}", t.briefNeeds[need].toLowerCase()).replace("{w}", t.briefTimes[when].toLowerCase()))}`} target="_blank" rel="noopener noreferrer">
+            <BrandIcon name="whatsapp" size={18} color="currentColor" /> {t.briefSend}
+            <span className="sr-only"> {t.newTab}</span>
           </a>
         </div>
+        <ul className="contact-links">
+          {[
+            [`mailto:${profile.email}`, t.mail, Mail],
+            [profile.tel, t.call, Phone],
+            [withBase(profile.vcard), t.saveContact, UserPlus, true],
+            [withBase(profile.cv), t.cv, Download, true],
+          ].map(([href, label, Icon, dl]) => (
+            <li key={href}>
+              <a href={href} download={dl || undefined}>
+                <Icon size={17} aria-hidden="true" /> {label}
+              </a>
+            </li>
+          ))}
+          {["linkedin", "behance"].map((k) => (
+            <li key={k}>
+              <a href={profile[k]} target="_blank" rel="noopener noreferrer">
+                <BrandIcon name={k} size={17} color="currentColor" /> {k === "linkedin" ? "LinkedIn" : "Behance"}
+                <span className="sr-only"> {t.newTab}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

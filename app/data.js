@@ -182,8 +182,8 @@ export const projects = [
     logo: "/images/logos/ivert.png",
     tags: ["Flutter", "TensorFlow Lite", "Figma"],
     desc: {
-      fr: "Diagnostic par IA, sans connexion, des maladies du cacao et de l'anacarde à partir d'une photo.",
-      en: "Offline AI diagnosis of cocoa and cashew diseases from a single photo.",
+      fr: "Aide au diagnostic par IA, sans connexion, des maladies du cacao et de l'anacarde à partir d'une photo.",
+      en: "Offline AI-assisted diagnosis of cocoa and cashew diseases from a single photo.",
     },
     links: { github: "https://github.com/EssicOuroumav/ivert", figma: "https://www.figma.com/design/RvoSoU2NLOxhpIU01OkVSc/IVERT?node-id=84-2" },
   },
@@ -486,47 +486,3 @@ export const certifications = [
 
 // Récit des projets phares sur leur page détail : le défi, la réponse, le résultat.
 // Textes rédigés d'après les projets eux-mêmes, à faire valider par le propriétaire.
-export const stories = {
-  prixci: {
-    challenge: {
-      fr: "À Abidjan, il est difficile de savoir où acheter au bon prix, et une application participative est vide le premier jour.",
-      en: "In Abidjan it is hard to know where to buy at the right price, and a crowd-sourced app is empty on day one.",
-    },
-    response: {
-      fr: "Une application mobile qui fonctionne d'abord hors ligne, avec les prix de référence officiels embarqués, les commerces proches et des signalements validés par plusieurs utilisateurs.",
-      en: "An offline-first mobile app with official reference prices built in, nearby shops and reports validated by several users.",
-    },
-    result: {
-      fr: "Une application utile dès la première ouverture, même sans connexion.",
-      en: "An app that is useful from the first launch, even without a connection.",
-    },
-  },
-  ivert: {
-    challenge: {
-      fr: "Les producteurs de cacao et d'anacarde repèrent souvent les maladies trop tard, dans des zones où le réseau est rare.",
-      en: "Cocoa and cashew farmers often spot diseases too late, in areas where network coverage is rare.",
-    },
-    response: {
-      fr: "Une application qui reconnaît les maladies à partir d'une simple photo de la plante, grâce à un modèle d'IA entraîné pour l'occasion et exécuté directement sur le téléphone.",
-      en: "An app that recognises diseases from a single photo of the plant, with an AI model trained for the purpose and running directly on the phone.",
-    },
-    result: {
-      fr: "Un diagnostic immédiat, sans connexion, avec des maquettes Figma qui guident l'utilisateur pas à pas.",
-      en: "An instant diagnosis, offline, with Figma designs that guide the user step by step.",
-    },
-  },
-  "novembre-bleu": {
-    challenge: {
-      fr: "Le cancer de la prostate reste un sujet tabou : beaucoup d'hommes ne connaissent pas les signes d'alerte et repoussent la consultation.",
-      en: "Prostate cancer remains a taboo topic: many men do not know the warning signs and put off seeing a doctor.",
-    },
-    response: {
-      fr: "Une vidéo d'une minute pour Novembre Bleu, avec l'ONG AICHA : briser le silence, montrer trois signes d'alerte, encourager la consultation et mobiliser les proches.",
-      en: "A one-minute video for Blue November, with ONG AICHA: break the silence, show three warning signs, encourage a check-up and get loved ones involved.",
-    },
-    result: {
-      fr: "Une vidéo d'une minute, prête à diffuser sur les réseaux de l'ONG et de ses partenaires.",
-      en: "A one-minute video, ready to share on the NGO's and its partners' social networks.",
-    },
-  },
-};

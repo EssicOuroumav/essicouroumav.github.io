@@ -1,7 +1,7 @@
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import { ProjectCarousel } from "./components/Work";
-import { Contact, Footer, Journey, Marquee, Skills, Tools } from "./components/Sections";
+import { Method, Pillars, Proofs, Showcase } from "./components/Home";
+import { Contact, Footer, Journey } from "./components/Sections";
 import { Cursor, Motion } from "./components/ui";
 
 export default function Home() {
@@ -12,10 +12,10 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Marquee />
-        <ProjectCarousel />
-        <Skills />
-        <Tools />
+        <Proofs />
+        <Showcase />
+        <Pillars />
+        <Method />
         <Journey />
         <Contact />
       </main>

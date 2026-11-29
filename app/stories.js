@@ -192,4 +192,143 @@ export const caseStudies = {
     ],
     gallery: ["/images/design/carrousels/01.webp", "/images/design/carrousels/08.webp", "/images/design/carrousels/02.webp", "/images/design/carrousels/03.webp", "/images/design/organisations/06.webp", "/images/design/photocalls/02.webp"],
   },
+  "ivert": {
+    tagline: { fr: "Une photo, un premier avis, sans réseau.", en: "One photo, a first opinion, no network." },
+    facts: { role: { fr: "Conception, design et développement assisté par l'IA", en: "Concept, design and AI-assisted development" }, year: "2026", status: { fr: "En développement", en: "In development" } },
+    chapters: [
+      { h: { fr: "La maladie n'attend pas le réseau.", en: "Disease does not wait for a signal." }, p: { fr: "Dans une plantation, la connexion manque souvent au moment où l'on remarque une tache sur une cabosse. Le modèle d'IA est donc installé dans le téléphone : la photo est analysée sur place.", en: "On a farm, there is often no connection when you notice a spot on a pod. So the AI model lives on the phone: the photo is analysed on the spot." } },
+      { h: { fr: "Savoir dire « je ne sais pas ».", en: "Knowing how to say “I don't know”." }, p: { fr: "Une IA peut se tromper avec assurance. L'application écarte les photos qui ne ressemblent pas à la culture, au lieu de donner une réponse au hasard.", en: "An AI can be confidently wrong. The app rejects photos that do not look like the crop instead of giving a random answer." } },
+      { h: { fr: "Aider, sans remplacer l'expert.", en: "Helping without replacing the expert." }, p: { fr: "Les fiches maladies doivent être validées par un agronome avant toute diffusion. L'outil oriente ; la décision reste à un spécialiste.", en: "Disease sheets must be validated by an agronomist before release. The tool guides; the decision belongs to a specialist." } },
+    ],
+    features: [
+      { fr: "Reconnaissance par photo, hors ligne", en: "Offline photo recognition" },
+      { fr: "Cacao et anacarde", en: "Cocoa and cashew" },
+      { fr: "Carnet de santé des plantes", en: "Plant health log" },
+      { fr: "Prévention et carte", en: "Prevention and map" },
+    ],
+  },
+  "prixci": {
+    tagline: { fr: "Savoir combien payer avant d'aller au marché.", en: "Know what to pay before going to market." },
+    facts: { role: { fr: "Conception, design et développement assisté par l'IA", en: "Concept, design and AI-assisted development" }, year: "2026", status: { fr: "En développement", en: "In development" } },
+    chapters: [
+      { h: { fr: "Une application vide ne sert à rien.", en: "An empty app is useless." }, p: { fr: "Les applications participatives démarrent sans contenu. PrixCI embarque donc des prix de référence : elle est utile avant le premier signalement.", en: "Crowd-sourced apps start empty. So PrixCI ships with reference prices: it is useful before the first report." } },
+      { h: { fr: "Faire confiance, mais vérifier.", en: "Trust, but verify." }, p: { fr: "Un signalement isolé peut être faux. Un prix devient visible après confirmation par plusieurs personnes, et une information contestée est masquée.", en: "A single report can be wrong. A price becomes visible after several people confirm it, and disputed information is hidden." } },
+      { h: { fr: "Sans compte, sans connexion.", en: "No account, no connection." }, p: { fr: "Les prix restent consultables hors ligne. L'utilisateur reçoit un pseudonyme : il n'a pas à donner son identité pour aider les autres.", en: "Prices remain available offline. Users get a pseudonym: they do not need to share their identity to help others." } },
+    ],
+    features: [
+      { fr: "Prix de l'alimentation et du transport", en: "Food and transport prices" },
+      { fr: "Liste de courses et commerces proches", en: "Shopping list and nearby shops" },
+      { fr: "Signalement et confirmation des prix", en: "Price reporting and confirmation" },
+      { fr: "Consultation hors ligne", en: "Offline access" },
+    ],
+  },
+  "kerya": {
+    tagline: { fr: "Apprendre à parler à l'IA, en pratiquant.", en: "Learning to talk to AI by doing." },
+    facts: { role: { fr: "Conception, design et développement assisté par l'IA", en: "Concept, design and AI-assisted development" }, status: { fr: "En ligne", en: "Live" } },
+    chapters: [
+      { h: { fr: "Lire ne suffit pas.", en: "Reading is not enough." }, p: { fr: "On n'apprend pas à écrire une bonne consigne en lisant une définition. Chaque notion mène à un exercice, corrigé par l'IA.", en: "You do not learn to write a good prompt by reading a definition. Each concept leads to an exercise, graded by AI." } },
+      { h: { fr: "Un chemin, du débutant à l'avancé.", en: "A path from beginner to advanced." }, p: { fr: "Neuf modules se suivent, des bases jusqu'à l'audit et à la sécurité des prompts, avec un projet final.", en: "Nine modules follow one another, from the basics to auditing and securing prompts, with a final project." } },
+      { h: { fr: "Garder le fil.", en: "Keeping track." }, p: { fr: "Tableau de bord, glossaire et certificat accompagnent l'apprenant, qui voit toujours où il en est.", en: "A dashboard, glossary and certificate support the learner, who always knows where they stand." } },
+    ],
+    features: [
+      { fr: "9 modules", en: "9 modules" },
+      { fr: "Environ 12 heures de contenu", en: "About 12 hours of content" },
+      { fr: "Exercices corrigés par l'IA", en: "AI-graded exercises" },
+      { fr: "Glossaire et certificat", en: "Glossary and certificate" },
+    ],
+  },
+  "coupure-af": {
+    tagline: { fr: "Voir les coupures, agir plus vite.", en: "See outages, act faster." },
+    facts: { role: { fr: "Design UI/UX", en: "UI/UX design" }, status: { fr: "Maquette", en: "Design" } },
+    chapters: [
+      { h: { fr: "Trop de signalements, pas assez de clarté.", en: "Too many reports, not enough clarity." }, p: { fr: "Une équipe qui reçoit des signalements de coupures doit savoir lequel traiter. Le tableau les réunit avec leur statut, visible par sa couleur.", en: "A team receiving outage reports must know which to handle. The table brings them together with a colour-coded status." } },
+      { h: { fr: "Une décision par écran.", en: "One decision per screen." }, p: { fr: "Le détail s'ouvre à côté de la liste. Deux actions ressortent : prendre en charge, puis résoudre.", en: "Details open next to the list. Two actions stand out: assign, then resolve." } },
+    ],
+    features: [
+      { fr: "Liste et détail côte à côte", en: "List and detail side by side" },
+      { fr: "Statuts par couleur", en: "Colour-coded statuses" },
+      { fr: "Prise en charge et résolution", en: "Assignment and resolution" },
+      { fr: "Maquette Figma", en: "Figma design" },
+    ],
+  },
+  "verdi": {
+    tagline: { fr: "Un nom qui se porte.", en: "A name you wear." },
+    facts: { role: { fr: "Identité visuelle", en: "Visual identity" } },
+    chapters: [
+      { h: { fr: "Le nom devient l'image.", en: "The name becomes the image." }, p: { fr: "Pour une marque de mode, le nom doit se lire de loin. Les grandes lettres à empattements suffisent : pas besoin d'un symbole de plus.", en: "For a fashion brand, the name must read from afar. Large serif letters are enough: no need for another symbol." } },
+      { h: { fr: "Un vert sobre.", en: "A quiet green." }, p: { fr: "Le vert olive et le blanc gardent la marque calme et reconnaissable, jusque sur la broderie d'une casquette.", en: "Olive green and white keep the brand calm and recognisable, even embroidered on a cap." } },
+    ],
+    features: [
+      { fr: "Logo", en: "Logo" },
+      { fr: "Couleurs", en: "Colours" },
+      { fr: "Charte graphique", en: "Brand guidelines" },
+      { fr: "Application sur textile", en: "Apparel application" },
+    ],
+  },
+  "novembre-bleu": {
+    tagline: { fr: "Briser le silence en une minute.", en: "Breaking the silence in one minute." },
+    facts: { role: { fr: "Motion design et montage", en: "Motion design and editing" }, year: "2026" },
+    chapters: [
+      { h: { fr: "Un sujet que l'on évite.", en: "A subject people avoid." }, p: { fr: "Le cancer de la prostate reste tabou. Le film commence par un visage et un regard, avant tout chiffre : on s'arrête, puis on écoute.", en: "Prostate cancer remains taboo. The film opens with a face and a gaze before any figure: you stop, then you listen." } },
+      { h: { fr: "Trois signes, pas plus.", en: "Three signs, no more." }, p: { fr: "En une minute, trop d'informations se perdent. Le film garde trois signes d'alerte et une seule action : consulter.", en: "In one minute, too much information gets lost. The film keeps three warning signs and one action: see a doctor." } },
+      { h: { fr: "Parler aussi aux proches.", en: "Speaking to loved ones too." }, p: { fr: "Un homme consulte plus facilement quand on l'encourage. La fin s'adresse donc aussi à sa famille.", en: "A man is more likely to see a doctor when encouraged. So the ending also speaks to his family." } },
+    ],
+    features: [
+      { fr: "Film d'une minute", en: "One-minute film" },
+      { fr: "Script et montage", en: "Script and editing" },
+      { fr: "Titres animés", en: "Animated titles" },
+      { fr: "Version pour les réseaux", en: "Social media version" },
+    ],
+  },
+  "octobre-rose": {
+    tagline: { fr: "Une campagne douce pour un sujet grave.", en: "A gentle campaign for a serious subject." },
+    facts: { role: { fr: "Motion design et montage", en: "Motion design and editing" }, year: "2026" },
+    chapters: [
+      { h: { fr: "Rassurer avant d'informer.", en: "Reassure before informing." }, p: { fr: "Parler du cancer du sein peut faire peur. Le film choisit l'illustration, le rose et des personnages en pagne, dans un décor familier.", en: "Talking about breast cancer can be frightening. The film uses illustration, pink tones and characters in wax print, in a familiar setting." } },
+      { h: { fr: "Se reconnaître.", en: "Seeing yourself." }, p: { fr: "Plusieurs femmes avancent ensemble vers le centre de santé : le dépistage devient un geste que l'on fait à plusieurs.", en: "Several women walk together to the health centre: screening becomes something you do together." } },
+    ],
+    features: [
+      { fr: "Film illustré", en: "Illustrated film" },
+      { fr: "Motion design", en: "Motion design" },
+      { fr: "Titres animés", en: "Animated titles" },
+      { fr: "Campagne Octobre Rose", en: "Pink October campaign" },
+    ],
+  },
+  "civart": {
+    tagline: { fr: "Montrer le studio en mouvement.", en: "Showing the studio in motion." },
+    facts: { role: { fr: "Motion design et montage", en: "Motion design and editing" } },
+    chapters: [
+      { h: { fr: "Dire beaucoup, vite.", en: "Saying a lot, fast." }, p: { fr: "Le film présente les métiers du studio comme des cartes numérotées : chacune a son titre, sa phrase et ses exemples.", en: "The film presents the studio's crafts as numbered cards: each has its title, line and examples." } },
+      { h: { fr: "Des images plutôt que des promesses.", en: "Images rather than promises." }, p: { fr: "Les vraies réalisations défilent à côté du texte. Le spectateur voit le travail au moment où on lui en parle.", en: "Real work plays next to the text. The viewer sees the work as it is described." } },
+    ],
+    features: [
+      { fr: "Film du studio", en: "Studio film" },
+      { fr: "Motion design", en: "Motion design" },
+      { fr: "Identité violette et or", en: "Purple and gold identity" },
+      { fr: "Titres animés", en: "Animated titles" },
+    ],
+  },
 };
+
+// Preuve propre à chaque projet : un fait vérifiable, jamais un résultat commercial inventé.
+export const proofs = {
+  "markodience": { n: { fr: "140+", en: "140+" }, l: { fr: "tests automatiques à chaque mise à jour", en: "automated tests with every update" } },
+  "gescom": { n: { fr: "3 jours", en: "3 days" }, l: { fr: "entre le premier code (9 nov. 2026) et la mise en service (11 nov.)", en: "from first code (9 Nov 2026) to going live (11 Nov)" } },
+  "aquapay": { n: { fr: "1 parcours", en: "1 journey" }, l: { fr: "complet testé sur un vrai téléphone, avec paiement fictif", en: "full journey tested on a real phone with a sandbox payment" } },
+  "ong-aicha": { n: { fr: "3 langues", en: "3 languages" }, l: { fr: "français, anglais et arabe, lu de droite à gauche", en: "French, English and Arabic, read right to left" } },
+  "ivert": { n: { fr: "7 cas", en: "7 cases" }, l: { fr: "de maladies ou d'attaques reconnus par photo, hors ligne", en: "of disease or pest damage recognised by photo, offline" } },
+  "prixci": { n: { fr: "Hors ligne", en: "Offline" }, l: { fr: "utile dès la première ouverture", en: "useful from the first launch" } },
+  "kerya": { n: { fr: "9 modules", en: "9 modules" }, l: { fr: "environ 12 heures de formation en ligne", en: "about 12 hours of online training" } },
+  "coupure-af": { n: { fr: "2 actions", en: "2 actions" }, l: { fr: "pour traiter un signalement : prendre en charge, résoudre", en: "to handle a report: assign, resolve" } },
+  "obraise": { n: { fr: "9 supports", en: "9 pieces" }, l: { fr: "menu, dépliant, sous-verres, kakémono, tenues…", en: "menu, leaflet, coasters, roll-up, uniforms…" } },
+  "pkos": { n: { fr: "5 supports", en: "5 pieces" }, l: { fr: "logo, gobelets, tenues, stand et affiche", en: "logo, cups, uniforms, stand and poster" } },
+  "verdi": { n: { fr: "1 nom", en: "1 name" }, l: { fr: "qui suffit à porter la marque", en: "strong enough to carry the brand" } },
+  "jid": { n: { fr: "10 visuels", en: "10 visuals" }, l: { fr: "pour une seule édition du congrès", en: "for a single edition of the congress" } },
+  "novembre-bleu": { n: { fr: "1 minute", en: "1 minute" }, l: { fr: "trois signes d'alerte, une action", en: "three warning signs, one action" } },
+  "octobre-rose": { n: { fr: "1 film", en: "1 film" }, l: { fr: "illustré, dans un décor familier", en: "illustrated, in a familiar setting" } },
+  "civart": { n: { fr: "1 film", en: "1 film" }, l: { fr: "pour présenter tout le studio", en: "to present the whole studio" } },
+};
+
+// Projets choisis, dans l'ordre d'affichage ; les autres vont dans les archives.
+export const chosen = ["markodience", "obraise", "gescom", "novembre-bleu", "ong-aicha", "aquapay", "ivert", "pkos", "jid", "prixci", "octobre-rose", "kerya", "coupure-af", "verdi", "civart"];
+export const showcase = ["markodience", "obraise", "gescom", "novembre-bleu", "ong-aicha", "ivert"];

@@ -1,12 +1,13 @@
 "use client";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
-import { projects, stories } from "../data";
-import { caseStudies } from "../stories";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { projects } from "../data";
+import { caseStudies, chosen, proofs } from "../stories";
+import { themeVars } from "../themes";
 import { designCategories } from "../designs";
 import { tints } from "../tints";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
-import { GlassCard, ProjectVisual, projectLinks } from "./ProjectCard";
+import { GlassCard, ProjectVisual, detailHref, projectLinks } from "./ProjectCard";
 
 const designItems = new Map(designCategories.flatMap((c) => c.items).map((it) => [it.src, it]));
 
@@ -17,13 +18,15 @@ export default function ProjectDetail({ slug }) {
   const p = projects.find((x) => x.key === slug);
   const title = tr(p.title);
   const links = projectLinks(p, t, title);
-  const story = stories[p.key];
   const study = caseStudies[p.key];
-  const others = [...projects.filter((x) => x.category === p.category && x.key !== p.key), ...projects.filter((x) => x.category !== p.category)].slice(0, 3);
+  const pos = chosen.indexOf(p.key);
+  const next = pos >= 0 ? projects.find((x) => x.key === chosen[(pos + 1) % chosen.length]) : null;
+  const pool = chosen.map((k) => projects.find((x) => x.key === k)).filter((x) => x.key !== p.key && x !== next);
+  const others = [...pool.filter((x) => x.category === p.category), ...pool.filter((x) => x.category !== p.category)].slice(0, 3);
 
   return (
     <article className="sec pd">
-      <header className="pd-hero" style={{ "--tint": tints[p.key] || p.tint || "#3b2463" }}>
+      <header className="pd-hero" style={themeVars(p.key, tints[p.key])}>
       <a className="pd-back" href={withBase("/projets/")}>
         <ArrowLeft size={16} aria-hidden="true" /> {t.backProjects}
       </a>
@@ -34,6 +37,11 @@ export default function ProjectDetail({ slug }) {
       <h1 className="pd-title">{title}</h1>
       {study && <p className="pd-tagline">{tr(study.tagline)}</p>}
       <p className="pd-lead">{tr(p.desc)}</p>
+      {proofs[p.key] && (
+        <p className="pd-proof">
+          <b>{tr(proofs[p.key].n)}</b> {tr(proofs[p.key].l)}
+        </p>
+      )}
       </header>
 
       <div className="pd-grid">
@@ -120,7 +128,7 @@ export default function ProjectDetail({ slug }) {
               </ul>
             </>
           )}
-          <h3 className="pd-feat-title">{study.gallery ? t.caseDelivered : t.caseFeatures}</h3>
+          <h3 className="pd-feat-title">{study.gallery || ["motion", "branding", "uiux"].includes(p.category) ? t.caseDelivered : t.caseFeatures}</h3>
           <ul className="pd-feats">
             {study.features.map((f) => (
               <li key={f.fr}>
@@ -131,24 +139,12 @@ export default function ProjectDetail({ slug }) {
         </section>
       )}
 
-      {story && (
-        <section className="pd-story" aria-labelledby="pd-story-title">
-          <p className="kicker mono">{t.storyKicker}</p>
-          <h2 id="pd-story-title">{t.storyTitle}</h2>
-          <div className="pd-story-grid">
-            {[
-              ["challenge", t.challenge],
-              ["response", t.response],
-              ["result", t.result],
-            ].map(([k, label], i) => (
-              <div key={k} className="pd-step">
-                <span className="mono">0{i + 1}</span>
-                <h3>{label}</h3>
-                <p>{tr(story[k])}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+      {next && (
+        <a className="pd-next" href={detailHref(next)} style={themeVars(next.key)}>
+          <span>{t.nextProject}</span>
+          <b>{tr(next.title)}</b>
+          <ArrowRight size={28} aria-hidden="true" />
+        </a>
       )}
 
       <section className="pd-more" aria-labelledby="pd-more-title">

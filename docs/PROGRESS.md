@@ -123,3 +123,9 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - Titre « Designer & créateur de produits digitaux » (accueil FR/EN, métadonnées, image de partage, carte de contact).
 - CV public `/cv/cv-cisse-vamourou.pdf` (sans naissance, nationalité, situation ni référence) ; bouton dans Contact. Le contrôle automatique ne lit pas les PDF : relire le texte source à chaque nouvelle version.
 - ONG AICHA : trois chiffres déjà publics, attribués à l'ONG. Affiches MTN : « Exercice de sélection · MTN Academy ».
+
+## v11 (2026-11-29) : refonte
+- Accueil : panneau allégé, quatre preuves tirées des projets personnels, six projets phares en grands panneaux (univers `app/themes.js`), trois savoir-faire (marque, produit, mouvement), méthode, outils en bande.
+- Projets : 15 choisis, tous avec un récit ; 18 en archives (pages conservées, sans récit). Cartes compactes sur mobile.
+- Pages : preuve, univers de couleur, projet suivant. IVERT présenté comme aide au diagnostic (fiches à valider par un agronome).
+- Contact : besoin et délai préparent un message WhatsApp ; liens secondaires.
