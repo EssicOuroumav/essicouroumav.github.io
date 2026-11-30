@@ -138,3 +138,9 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - Page Projets : 33 projets affichés, archives retirées. Les 8 projets publiés sur Behance y mènent (nouvel onglet) ; leurs pages internes existent toujours.
 - VERDI corrigé : restaurant-café végétarien (et non mode), 2026.
 - GESCOM : captures de la version du 25/11 dans une copie locale, base navigateur vide, hors ligne, Supabase bloqué, données « démo ». IVERT : APK du 27/11 dans un émulateur en lecture seule, localité publique (Agboville). Diagnostic photo non capturé (sélecteur de l'émulateur).
+
+## v11.3 (2026-11-30) : Ardoize, preuves refaites, captures
+- Projet Ardoize ajouté (récit, 2 visuels) : captures du S21 prises dans son dossier `livraisons/captures`, données d'essai.
+- Preuves de l'accueil : Markodience retiré ; Ardoize 2,2 s (essai S21, journal Ardoize du 20/11), IVERT 95 % / 86 % (jeu de test de 1 016 photos d'anacarde, `fiche_modele.json` v3), GESCOM 3 jours, ONG AICHA depuis 2021 ; nature du projet écrite sur chaque carte.
+- IVERT : diagnostic réel capturé sur le S21 (photo CCMT, CC BY 4.0). Coupure AF : 3 écrans exportés de Figma (données fictives). PrixCI : non recapturé.
+- SIR (Société Ivoirienne de Raffinage) et The Beauty Shop : vraies commandes, confirmées par le propriétaire. `check.mjs` : exception pour le nom SIR.

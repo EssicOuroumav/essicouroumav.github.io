@@ -1683,6 +1683,14 @@ main {
   border-color: var(--accent);
 }
 
+.proofs small {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .proofs b {
   display: block;
   font-size: clamp(26px, 2.8vw, 42px);

@@ -222,8 +222,28 @@ export const caseStudies = {
       { fr: "Risque météo, tournée et carte", en: "Weather risk, tree check and map" },
     ],
     gallery: [
+      { src: "/images/cases/ivert-4.webp", w: 1400, h: 875, title: { fr: "Diagnostic réel sur téléphone : rouille rouge de l'anacarde (photos : CCMT, Ghana, CC BY 4.0)", en: "Real diagnosis on a phone: cashew red rust (photos: CCMT, Ghana, CC BY 4.0)" } },
       { src: "/images/cases/ivert-2.webp", w: 1400, h: 774, title: { fr: "Scan, maladies et fiche détaillée (photo : CCMT, Ghana, CC BY 4.0)", en: "Scan, diseases and detailed sheet (photo: CCMT, Ghana, CC BY 4.0)" } },
       { src: "/images/cases/ivert-3.webp", w: 1400, h: 774, title: { fr: "Accueil météo, prévention et carte (© MapTiler, © OpenStreetMap)", en: "Weather home, prevention and map (© MapTiler, © OpenStreetMap)" } },
+    ],
+  },
+  "ardoize": {
+    tagline: { fr: "Ton argent, au clair.", en: "Your money, made clear." },
+    facts: { role: { fr: "Conception, design et développement assisté par l'IA", en: "Concept, design and AI-assisted development" }, year: "2026", status: { fr: "En développement, essais sur téléphone", en: "In development, tested on a phone" } },
+    chapters: [
+      { h: { fr: "Le cahier ne dit pas tout.", en: "The notebook does not tell everything." }, p: { fr: "Dans une boutique de quartier, les dettes sont notées dans un cahier. Il ne rappelle pas qui relancer et ne dit pas ce que chaque produit rapporte. Ardoize réunit la caisse, le stock et les dettes.", en: "In a neighbourhood shop, debts are written in a notebook. It does not say who to remind or what each product earns. Ardoize brings the till, the stock and the debts together." } },
+      { h: { fr: "Plus rapide que le stylo.", en: "Faster than a pen." }, p: { fr: "Si noter une vente prend trop de temps, le boutiquier revient au cahier. L'écran de caisse part donc des produits les plus vendus : une vente se fait en 4 touches, 2,2 secondes lors de l'essai sur un Samsung S21 sans réseau.", en: "If recording a sale takes too long, the shopkeeper goes back to the notebook. So the till starts with best-selling products: a sale takes 4 taps, 2.2 seconds when tested offline on a Samsung S21." } },
+      { h: { fr: "Une erreur se corrige, elle ne s'efface pas.", en: "A mistake is corrected, never erased." }, p: { fr: "Une vente annulée reste visible, barrée, avec son heure. Le produit revient en stock. Le client qui discute sa dette peut voir le détail, jour par jour.", en: "A cancelled sale stays visible, struck through, with its time. The product goes back in stock. A customer who questions a debt can see it day by day." } },
+    ],
+    features: [
+      { fr: "Caisse, scan et ventes du jour", en: "Till, scanning and daily sales" },
+      { fr: "Dettes, échéances et relances WhatsApp", en: "Debts, due dates and WhatsApp reminders" },
+      { fr: "Stock, pertes et alertes", en: "Stock, losses and alerts" },
+      { fr: "Français et arabe, hors ligne", en: "French and Arabic, offline" },
+    ],
+    gallery: [
+      { src: "/images/cases/ardoize-1.webp", w: 1400, h: 875, title: { fr: "Caisse, ventes du jour et vente annulée (données d'essai)", en: "Till, daily sales and cancelled sale (test data)" } },
+      { src: "/images/cases/ardoize-2.webp", w: 1400, h: 875, title: { fr: "Clients, fiche et reprise du cahier (données d'essai)", en: "Customers, record and notebook import (test data)" } },
     ],
   },
   "prixci": {
@@ -272,6 +292,11 @@ export const caseStudies = {
       { fr: "Statuts par couleur", en: "Colour-coded statuses" },
       { fr: "Prise en charge et résolution", en: "Assignment and resolution" },
       { fr: "Maquette Figma", en: "Figma design" },
+    ],
+    gallery: [
+      { src: "/images/cases/coupure-af-1.webp", w: 1400, h: 1187, title: { fr: "Tableau de bord (données fictives)", en: "Dashboard (sample data)" } },
+      { src: "/images/cases/coupure-af-2.webp", w: 1400, h: 1041, title: { fr: "Signalements et détail (données fictives)", en: "Reports and detail (sample data)" } },
+      { src: "/images/cases/coupure-af-3.webp", w: 1400, h: 1076, title: { fr: "Opérations de terrain (données fictives)", en: "Field operations (sample data)" } },
     ],
   },
   "verdi": {
@@ -353,12 +378,13 @@ export const proofs = {
   "gescom": { n: { fr: "3 jours", en: "3 days" }, l: { fr: "entre le premier code (9 nov. 2026) et la mise en service (11 nov.)", en: "from first code (9 Nov 2026) to going live (11 Nov)" } },
   "aquapay": { n: { fr: "1 parcours", en: "1 journey" }, l: { fr: "complet testé sur un vrai téléphone, avec paiement fictif", en: "full journey tested on a real phone with a sandbox payment" } },
   "ong-aicha": { n: { fr: "3 langues", en: "3 languages" }, l: { fr: "français, anglais et arabe, lu de droite à gauche", en: "French, English and Arabic, read right to left" } },
-  "ivert": { n: { fr: "7 cas", en: "7 cases" }, l: { fr: "de maladies ou d'attaques reconnus par photo, hors ligne", en: "of disease or pest damage recognised by photo, offline" } },
+  "ivert": { n: { fr: "95 %", en: "95%" }, l: { fr: "de bonnes réponses sur 1 016 photos de test d'anacarde (86 % sur le cacao)", en: "correct answers on 1,016 cashew test photos (86% on cocoa)" } },
+  "ardoize": { n: { fr: "2,2 s", en: "2.2 s" }, l: { fr: "pour enregistrer une vente, sans réseau, sur un Samsung S21", en: "to record a sale, offline, on a Samsung S21" } },
   "kerya": { n: { fr: "9 modules", en: "9 modules" }, l: { fr: "environ 12 heures de formation en ligne", en: "about 12 hours of online training" } },
   "obraise": { n: { fr: "9 supports", en: "9 pieces" }, l: { fr: "menu, dépliant, sous-verres, kakémono, tenues…", en: "menu, leaflet, coasters, roll-up, uniforms…" } },
   "jid": { n: { fr: "10 visuels", en: "10 visuals" }, l: { fr: "pour une seule édition du congrès", en: "for a single edition of the congress" } },
 };
 
-// Projets choisis, dans l'ordre d'affichage ; les autres vont dans les archives.
-export const chosen = ["markodience", "obraise", "gescom", "novembre-bleu", "ong-aicha", "aquapay", "ivert", "pkos", "jid", "prixci", "octobre-rose", "kerya", "coupure-af", "verdi", "civart"];
+// Projets les plus aboutis, affichés en premier ; les autres suivent.
+export const chosen = ["markodience", "obraise", "gescom", "novembre-bleu", "ong-aicha", "aquapay", "ivert", "ardoize", "pkos", "jid", "prixci", "octobre-rose", "kerya", "coupure-af", "verdi", "civart"];
 export const showcase = ["markodience", "pkos", "gescom", "novembre-bleu"];

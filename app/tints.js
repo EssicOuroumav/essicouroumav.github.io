@@ -28,6 +28,7 @@ export const tints = {
   "mtn-skills-academy": "#59592b",
   "adyen": "#0e4f75",
   "versatile-branding": "#681271",
+  "ardoize": "#0d5238",
   "beauty-shop": "#2b4259",
   "ekm": "#592b3a",
   "pkos": "#6b1416",

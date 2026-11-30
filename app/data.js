@@ -188,6 +188,21 @@ export const projects = [
     links: { github: "https://github.com/EssicOuroumav/ivert", figma: "https://www.figma.com/design/RvoSoU2NLOxhpIU01OkVSc/IVERT?node-id=84-2" },
   },
   {
+    key: "ardoize",
+    title: "Ardoize",
+    client: { fr: "Caisse de boutique", en: "Shop till" },
+    category: "web",
+    visual: "image",
+    featured: true,
+    image: "/images/projects/ardoize.jpg",
+    tags: ["Flutter", "SQLite", "Supabase"],
+    desc: {
+      fr: "Application Android pour les boutiquiers d'Abidjan : caisse, stock et carnet de dettes, même sans réseau, en français et en arabe.",
+      en: "Android app for Abidjan shopkeepers: till, stock and credit book, even offline, in French and Arabic.",
+    },
+    links: {},
+  },
+  {
     key: "obraise",
     title: "O'Braisé chez Camara",
     client: "Restaurant",
@@ -343,8 +358,8 @@ export const projects = [
     image: "/images/projects/beauty-shop.jpg",
     tags: ["Packaging", "Branding"],
     desc: {
-      fr: "Identité et packaging d'une gamme de cosmétiques.",
-      en: "Identity and packaging for a cosmetics range.",
+      fr: "Commande client : identité et packaging d'une gamme de cosmétiques.",
+      en: "Client commission: identity and packaging for a cosmetics range.",
     },
     links: { behance: "https://www.behance.net/gallery/240166029/The-Beauty-Shop-Cosmetics" },
   },

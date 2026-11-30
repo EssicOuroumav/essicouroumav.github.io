@@ -5,6 +5,7 @@ export const themes = {
   aquapay: ["#063a80", "#0a5fc2", "#86e6c8"],
   "ong-aicha": ["#0d3b22", "#1b7041", "#f6d35f"],
   ivert: ["#123d1c", "#2d7429", "#d9f06a"],
+  ardoize: ["#07301f", "#0d5238", "#f0d3a0"],
   prixci: ["#0f3d2b", "#1a7049", "#ffbf66"],
   kerya: ["#1c2a3a", "#2a606d", "#a7e3c8"],
   "coupure-af": ["#0b1f33", "#12466f", "#ffc928"],

@@ -12,10 +12,10 @@ const byKey = new Map(projects.map((p) => [p.key, p]));
 
 // Faits vérifiables issus des projets personnels (voir app/stories.js).
 const facts = [
-  { n: { fr: "3 jours", en: "3 days" }, l: { fr: "du premier code à la mise en service de GESCOM", en: "from first code to GESCOM going live" }, href: "/projets/gescom/" },
-  { n: { fr: "En ligne", en: "Live" }, l: { fr: "Markodience, ouvert à l'inscription", en: "Markodience, open for sign-up" }, href: "/projets/markodience/" },
-  { n: { fr: "3 produits", en: "3 products" }, l: { fr: "pensés pour fonctionner sans réseau", en: "designed to work offline" }, href: "/projets/ivert/" },
-  { n: { fr: "Depuis 2021", en: "Since 2021" }, l: { fr: "aux côtés de l'ONG AICHA", en: "working with ONG AICHA" }, href: "/projets/ong-aicha/" },
+  { tag: { fr: "Ardoize · caisse pour boutiquiers", en: "Ardoize · till for shopkeepers" }, n: { fr: "2,2 s", en: "2.2 s" }, l: { fr: "pour enregistrer une vente, sans réseau, sur un vrai téléphone", en: "to record a sale, offline, on a real phone" }, href: "/projets/ardoize/" },
+  { tag: { fr: "IVERT · IA pour l'agriculture", en: "IVERT · AI for farming" }, n: { fr: "95 %", en: "95%" }, l: { fr: "de bonnes réponses sur 1 016 photos de test d'anacarde, 86 % sur le cacao", en: "correct answers on 1,016 cashew test photos, 86% on cocoa" }, href: "/projets/ivert/" },
+  { tag: { fr: "GESCOM · gestion du studio Civ'Art", en: "GESCOM · Civ'Art studio management" }, n: { fr: "3 jours", en: "3 days" }, l: { fr: "pour créer et mettre en service clients, devis, factures et paiements", en: "to build and launch clients, quotes, invoices and payments" }, href: "/projets/gescom/" },
+  { tag: { fr: "ONG AICHA · santé publique", en: "ONG AICHA · public health" }, n: { fr: "Depuis 2021", en: "Since 2021" }, l: { fr: "films, affiches et un site en 3 langues", en: "films, posters and a site in 3 languages" }, href: "/projets/ong-aicha/" },
 ];
 
 export function Proofs() {
@@ -30,6 +30,7 @@ export function Proofs() {
         {facts.map((f) => (
           <li key={f.l.fr}>
             <a href={withBase(f.href)}>
+              <small>{tr(f.tag)}</small>
               <b>{tr(f.n)}</b>
               <span>{tr(f.l)}</span>
             </a>

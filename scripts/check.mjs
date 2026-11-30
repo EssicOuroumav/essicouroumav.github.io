@@ -57,7 +57,7 @@ if (!existsSync(OUT)) {
   const forbidden = [
     [/1997/, "date de naissance"],
     [/[Cc]élibataire/, "situation familiale"],
-    [/Ivoirien/, "nationalité"],
+    [/(?<!Soci(?:é|\\xe9)t(?:é|\\xe9) )Ivoirien/, "nationalité"],
     [/0707725982|07 07 72 59 82/, "téléphone de la référence"],
     [/Kourouma/, "nom de la référence"],
     [/sk-ant-|ghp_|gho_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY/, "secret"],
