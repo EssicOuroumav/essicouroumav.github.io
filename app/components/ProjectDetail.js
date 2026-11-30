@@ -99,6 +99,26 @@ export default function ProjectDetail({ slug }) {
               </li>
             ))}
           </ol>
+          {study.compare && (
+            <div className="pd-compare">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{t.compareBefore}</th>
+                    <th scope="col">{t.compareAfter}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {study.compare.map(([a, b]) => (
+                    <tr key={a.fr}>
+                      <td>{tr(a)}</td>
+                      <td>{tr(b)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           {study.impact && (
             <div className="pd-impact">
               <h3>{t.impactTitle}</h3>

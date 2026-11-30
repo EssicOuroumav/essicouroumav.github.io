@@ -144,3 +144,7 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - Preuves de l'accueil : Markodience retiré ; Ardoize 2,2 s (essai S21, journal Ardoize du 20/11), IVERT 95 % / 86 % (jeu de test de 1 016 photos d'anacarde, `fiche_modele.json` v3), GESCOM 3 jours, ONG AICHA depuis 2021 ; nature du projet écrite sur chaque carte.
 - IVERT : diagnostic réel capturé sur le S21 (photo CCMT, CC BY 4.0). Coupure AF : 3 écrans exportés de Figma (données fictives). PrixCI : non recapturé.
 - SIR (Société Ivoirienne de Raffinage) et The Beauty Shop : vraies commandes, confirmées par le propriétaire. `check.mjs` : exception pour le nom SIR.
+
+## v11.4 (2026-11-30) : trois offres et récits allongés
+- Accueil : section « Mes trois offres » avant les projets ; filtres Projets regroupés en La marque / Le produit / Le mouvement (anciens liens #web, #branding… conservés). Textes inutilisés retirés de `dict.js`.
+- Récits allongés depuis les journaux de chaque projet : Markodience, GESCOM, AquaPay, IVERT, Ardoize, Coupure AF, La Minute Rose, Civ'Art. Tableau avant/après pour GESCOM et Ardoize.

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { categories, projects } from "../data";
+import { offerOf, offers, projects } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { GlassCard } from "./ProjectCard";
@@ -14,7 +14,7 @@ const designPreview = ["medical", "organisations", "restauration"].map((k) => de
 // Page Projets : filtres + grille de cartes.
 // Tous les projets, les plus aboutis d'abord.
 const picked = [...chosen.map((k) => projects.find((p) => p.key === k)), ...projects.filter((p) => !chosen.includes(p.key))];
-const used = categories.filter((c) => picked.some((p) => p.category === c));
+const used = Object.keys(offers);
 
 export function ProjectsGrid() {
   const { t } = useLang();
@@ -23,14 +23,16 @@ export function ProjectsGrid() {
   useEffect(() => {
     const fromHash = () => {
       const h = window.location.hash.replace("#", "");
-      if (used.includes(h)) setFilter(h);
+      // Les anciens liens par catégorie (#web, #branding…) mènent à l'offre correspondante.
+      const o = used.includes(h) ? h : offerOf(h);
+      if (o) setFilter(o);
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
   }, []);
 
-  const shown = filter === "all" ? picked : picked.filter((p) => p.category === filter);
+  const shown = filter === "all" ? picked : picked.filter((p) => offerOf(p.category) === filter);
   return (
     <section className="sec projects-page">
       <div className="pp-head">
@@ -57,10 +59,10 @@ export function ProjectsGrid() {
       </a>
       <div className="filters" role="group" aria-label={t.filtersLabel}>
         {["all", ...used].map((c) => {
-          const count = c === "all" ? picked.length : picked.filter((p) => p.category === c).length;
+          const count = c === "all" ? picked.length : picked.filter((p) => offerOf(p.category) === c).length;
           return (
             <button key={c} type="button" aria-pressed={filter === c} onClick={() => setFilter(c)}>
-              {t.filters[c]} <span className="mono">{count}</span>
+              {t.offers[c]} <span className="mono">{count}</span>
             </button>
           );
         })}

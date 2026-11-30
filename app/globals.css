@@ -1470,6 +1470,45 @@ main {
   color: var(--muted);
 }
 
+.pd-compare {
+  margin: 8px 0 12px;
+  padding: 12px 28px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.pd-compare table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.pd-compare th,
+.pd-compare td {
+  padding: 14px 16px 14px 0;
+  text-align: left;
+  vertical-align: top;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.pd-compare th {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.pd-compare td {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.pd-compare td + td {
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .pd-feat-title {
   margin: 28px 0 16px;
   font-size: 20px;

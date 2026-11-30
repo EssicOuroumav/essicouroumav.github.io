@@ -28,6 +28,8 @@ export const caseStudies = {
           en: "Some generations showed a connection error even though the work was done and counted. I separated the request from the work: AI runs in the background and the page fetches the result. A retried request only counts once.",
         },
       },
+      { h: { fr: "Une note qui ne mesurait rien.", en: "A score that measured nothing." }, p: { fr: "L'IA relit chaque plan et lui donnait une note. Lors des essais, des plans de qualité comparable obtenaient de 68 à 74 : la note bougeait sans raison. J'ai choisi de ne pas l'afficher comme un score, et de garder ce qui aide vraiment : les points à vérifier, les risques et les questions.", en: "AI reviews each plan and used to grade it. In testing, plans of similar quality scored anywhere from 68 to 74: the grade moved for no reason. I chose not to show it as a score and to keep what really helps: points to check, risks and questions." } },
+      { h: { fr: "Un double clic, deux factures.", en: "One double click, two invoices." }, p: { fr: "En simulant des paiements simultanés, j'ai trouvé deux défauts : un double clic créait deux factures et un renouvellement anticipé faisait perdre des jours déjà payés. L'activation se fait maintenant en une seule opération, et la base n'accepte qu'une facture en attente par personne.", en: "By simulating simultaneous payments, I found two flaws: a double click created two invoices and an early renewal lost days already paid for. Activation now happens in a single operation, and the database accepts only one pending invoice per person." } },
       {
         h: { fr: "Aujourd'hui.", en: "Today." },
         p: {
@@ -73,6 +75,8 @@ export const caseStudies = {
           en: "A final invoice cannot be edited or deleted: it is corrected with a numbered credit note. A quote can become a pro-forma or an invoice, in CFA francs, euros, US or Canadian dollars.",
         },
       },
+      { h: { fr: "Un seul fichier manquait, et tout tombait.", en: "One missing file, and everything failed." }, p: { fr: "Le mode hors ligne télécharge environ 80 fichiers à l'installation. Sur une connexion instable, un seul échec suffisait à tout annuler. J'ai prévu trois essais par fichier et la reprise de ce qui était déjà téléchargé.", en: "Offline mode downloads about 80 files on install. On an unstable connection, a single failure was enough to cancel everything. I added three attempts per file and reuse of what had already been downloaded." } },
+      { h: { fr: "Même moi, je cherchais le bouton.", en: "Even I was looking for the button." }, p: { fr: "Au premier essai réel, j'ai cherché « Émettre la facture » sur le devis. Le bouton n'existe que sur la facture créée ensuite. L'explication est maintenant placée à l'endroit exact où l'on hésite. Leçon gardée : si celui qui a conçu l'outil hésite, les autres aussi.", en: "In the first real test, I looked for “Issue invoice” on the quote. The button only exists on the invoice created afterwards. The explanation now sits exactly where people hesitate. Lesson kept: if the person who designed the tool hesitates, others will too." } },
       {
         h: { fr: "Aujourd'hui.", en: "Today." },
         p: {
@@ -80,6 +84,11 @@ export const caseStudies = {
           en: "GESCOM has been in use since November 2026, on phone and desktop. It evolves with real use: paste a WhatsApp message to create a lead, choose from five ready replies, schedule the follow-up, and use a service catalogue to speed up quotes.",
         },
       },
+    ],
+    compare: [
+      [{ fr: "Prospects mémorisés dans WhatsApp", en: "Leads remembered in WhatsApp" }, { fr: "Une fiche, une étape et une relance par contact", en: "A record, a stage and a follow-up per contact" }],
+      [{ fr: "Devis faits à la main", en: "Quotes made by hand" }, { fr: "Devis, facture et reçu en PDF depuis le téléphone", en: "Quote, invoice and receipt as PDFs from the phone" }],
+      [{ fr: "Reste à encaisser difficile à connaître", en: "Outstanding amounts hard to know" }, { fr: "Encaissé et reste dû sur le tableau de bord", en: "Collected and outstanding on the dashboard" }],
     ],
     features: [
       { fr: "Prospect rapide et messages WhatsApp prêts", en: "Quick leads and ready WhatsApp messages" },
@@ -119,6 +128,7 @@ export const caseStudies = {
           en: "The target meters do not transmit consumption. Rather than showing fake real-time data, the app presents an estimate, which users adjust by copying the figure shown on the meter.",
         },
       },
+      { h: { fr: "L'émulateur n'avait pas tout montré.", en: "The emulator had not shown everything." }, p: { fr: "Sur ordinateur, tout semblait juste. Sur un Samsung S21, plus étroit, des noms d'opérateurs étaient coupés et les boutons d'accueil gênaient les points de navigation. Corrigé, puis tout le parcours refait sur le téléphone.", en: "On the computer, everything looked right. On a narrower Samsung S21, operator names were cut off and the welcome buttons clashed with the navigation dots. Fixed, then the whole journey was run again on the phone." } },
       {
         h: { fr: "Aujourd'hui.", en: "Today." },
         p: {
@@ -214,6 +224,9 @@ export const caseStudies = {
       { h: { fr: "La maladie n'attend pas le réseau.", en: "Disease does not wait for a signal." }, p: { fr: "Dans une plantation, la connexion manque souvent au moment où l'on remarque une tache sur une cabosse. Le modèle d'IA est donc installé dans le téléphone : la photo est analysée sur place.", en: "On a farm, there is often no connection when you notice a spot on a pod. So the AI model lives on the phone: the photo is analysed on the spot." } },
       { h: { fr: "Savoir dire « je ne sais pas ».", en: "Knowing how to say “I don't know”." }, p: { fr: "Une IA peut se tromper avec assurance. L'application écarte les photos qui ne ressemblent pas à la culture, au lieu de donner une réponse au hasard.", en: "An AI can be confidently wrong. The app rejects photos that do not look like the crop instead of giving a random answer." } },
       { h: { fr: "Aider, sans remplacer l'expert.", en: "Helping without replacing the expert." }, p: { fr: "L'application s'élargit à la prévention : risque météo, tournée de dix arbres repères, carte des foyers et bibliothèque des maladies. Les fiches doivent être validées par un agronome avant diffusion : l'outil oriente, le spécialiste décide.", en: "The app now covers prevention: weather risk, a ten-tree check, an outbreak map and a disease library. The sheets must be validated by an agronomist before release: the tool guides, the specialist decides." } },
+      { h: { fr: "Accepter une note plus basse.", en: "Accepting a lower score." }, p: { fr: "La première version reconnaissait le cacao à 92,6 % en test, mais sur trois cas seulement et sans jamais refuser une photo. J'ai ajouté l'anthracnose et le rejet des photos hors sujet : le score est descendu à 86 %. J'ai gardé la version la plus utile, pas la plus flatteuse.", en: "The first version recognised cocoa at 92.6% in testing, but on only three cases and without ever rejecting a photo. I added anthracnose and rejection of off-topic photos: the score went down to 86%. I kept the more useful version, not the more flattering one." } },
+      { h: { fr: "Une alerte permanente n'alerte plus.", en: "A permanent alert no longer alerts." }, p: { fr: "À Soubré, une bruine tombe presque chaque jour : le risque météo restait « élevé » en permanence. Les petites pluies ne comptent plus. Ces seuils sont un point de départ, à calibrer avec les spécialistes pendant le pilote.", en: "In Soubré, drizzle falls almost every day: the weather risk stayed “high” all the time. Light rain no longer counts. These thresholds are a starting point, to be calibrated with specialists during the pilot." } },
+      { h: { fr: "Écrire ses limites à l'écran.", en: "Writing its limits on screen." }, p: { fr: "Chaque résultat rappelle le taux de réussite du modèle et invite à consulter un agent en cas de doute. Le rejet reste le prochain chantier : en test, 95 photos hors sujet sur 100 sont écartées pour l'anacarde, mais 59 pour le cacao.", en: "Each result states the model's success rate and suggests seeing an agent when in doubt. Rejection is the next task: in testing, 95 off-topic photos out of 100 are rejected for cashew, but only 59 for cocoa." } },
     ],
     features: [
       { fr: "Reconnaissance par photo, hors ligne", en: "Offline photo recognition" },
@@ -234,6 +247,14 @@ export const caseStudies = {
       { h: { fr: "Le cahier ne dit pas tout.", en: "The notebook does not tell everything." }, p: { fr: "Dans une boutique de quartier, les dettes sont notées dans un cahier. Il ne rappelle pas qui relancer et ne dit pas ce que chaque produit rapporte. Ardoize réunit la caisse, le stock et les dettes.", en: "In a neighbourhood shop, debts are written in a notebook. It does not say who to remind or what each product earns. Ardoize brings the till, the stock and the debts together." } },
       { h: { fr: "Plus rapide que le stylo.", en: "Faster than a pen." }, p: { fr: "Si noter une vente prend trop de temps, le boutiquier revient au cahier. L'écran de caisse part donc des produits les plus vendus : une vente se fait en 4 touches, 2,2 secondes lors de l'essai sur un Samsung S21 sans réseau.", en: "If recording a sale takes too long, the shopkeeper goes back to the notebook. So the till starts with best-selling products: a sale takes 4 taps, 2.2 seconds when tested offline on a Samsung S21." } },
       { h: { fr: "Une erreur se corrige, elle ne s'efface pas.", en: "A mistake is corrected, never erased." }, p: { fr: "Une vente annulée reste visible, barrée, avec son heure. Le produit revient en stock. Le client qui discute sa dette peut voir le détail, jour par jour.", en: "A cancelled sale stays visible, struck through, with its time. The product goes back in stock. A customer who questions a debt can see it day by day." } },
+      { h: { fr: "Un chiffre juste, mais trompeur.", en: "A correct but misleading figure." }, p: { fr: "Le relevé affichait « Total du jour : 0 F » les jours sans achat. Le calcul était exact, mais un client pouvait croire qu'il ne devait rien. La ligne a disparu.", en: "The statement showed “Day total: 0 F” on days without purchases. The figure was right, but a customer could think nothing was owed. The line was removed." } },
+      { h: { fr: "Un verrou qui laissait voir.", en: "A lock that let you see." }, p: { fr: "Un test a révélé que des écrans ouverts restaient visibles par-dessus le code PIN. Ils se ferment maintenant au verrouillage. J'ai recassé la correction exprès pour vérifier que le test la surveille vraiment.", en: "A test revealed that open screens stayed visible above the PIN code. They now close when locked. I broke the fix on purpose to make sure the test really watches it." } },
+      { h: { fr: "Aujourd'hui.", en: "Today." }, p: { fr: "Caisse, stock, dettes, achats et rentabilité sont construits et couverts par 80 tests automatiques. Les essais sur téléphone se sont faits hors ligne. Il reste à voir en réel les envois WhatsApp, puis à confier l'application à de premiers boutiquiers.", en: "Till, stock, debts, purchases and profitability are built and covered by 80 automated tests. Phone trials were done offline. WhatsApp messages still need to be seen in real use, then the app goes to its first shopkeepers." } },
+    ],
+    compare: [
+      [{ fr: "Une dette notée dans un cahier", en: "A debt written in a notebook" }, { fr: "Une fiche avec échéance et versements", en: "A record with due date and payments" }],
+      [{ fr: "Relances de mémoire", en: "Reminders from memory" }, { fr: "Liste du jour et message WhatsApp préparé", en: "Daily list and a prepared WhatsApp message" }],
+      [{ fr: "Gain par produit inconnu", en: "Unknown profit per product" }, { fr: "Rentabilité calculée, frais partagés compris", en: "Profitability calculated, shared costs included" }],
     ],
     features: [
       { fr: "Caisse, scan et ventes du jour", en: "Till, scanning and daily sales" },
@@ -286,6 +307,7 @@ export const caseStudies = {
     chapters: [
       { h: { fr: "Trop de signalements, pas assez de clarté.", en: "Too many reports, not enough clarity." }, p: { fr: "Une équipe qui reçoit des signalements de coupures doit savoir lequel traiter. Le tableau les réunit avec leur statut, visible par sa couleur.", en: "A team receiving outage reports must know which to handle. The table brings them together with a colour-coded status." } },
       { h: { fr: "Une décision par écran.", en: "One decision per screen." }, p: { fr: "Le détail s'ouvre à côté de la liste. Deux actions ressortent : prendre en charge, puis résoudre.", en: "Details open next to the list. Two actions stand out: assign, then resolve." } },
+      { h: { fr: "Du signalement au terrain.", en: "From report to field." }, p: { fr: "Signaler ne suffit pas, il faut envoyer quelqu'un. La fenêtre d'affectation réunit l'équipe, le nombre d'agents, l'heure et les consignes, avec un envoi WhatsApp prévu. Les annonces et les conseils de sécurité complètent la boucle vers les habitants.", en: "Reporting is not enough, someone must be sent. The assignment window brings together the team, number of agents, time and instructions, with a planned WhatsApp notice. Announcements and safety tips complete the loop back to residents." } },
     ],
     features: [
       { fr: "Liste et détail côte à côte", en: "List and detail side by side" },
@@ -297,6 +319,7 @@ export const caseStudies = {
       { src: "/images/cases/coupure-af-1.webp", w: 1400, h: 1187, title: { fr: "Tableau de bord (données fictives)", en: "Dashboard (sample data)" } },
       { src: "/images/cases/coupure-af-2.webp", w: 1400, h: 1041, title: { fr: "Signalements et détail (données fictives)", en: "Reports and detail (sample data)" } },
       { src: "/images/cases/coupure-af-3.webp", w: 1400, h: 1076, title: { fr: "Opérations de terrain (données fictives)", en: "Field operations (sample data)" } },
+      { src: "/images/cases/coupure-af-4.webp", w: 1400, h: 875, title: { fr: "Signaler, annoncer, affecter", en: "Report, announce, assign" } },
     ],
   },
   "verdi": {
@@ -339,6 +362,7 @@ export const caseStudies = {
     chapters: [
       { h: { fr: "Rassurer avant d'informer.", en: "Reassure before informing." }, p: { fr: "Parler du cancer du sein peut faire peur. Le film choisit l'illustration, le rose et des personnages en pagne, dans un décor familier.", en: "Talking about breast cancer can be frightening. The film uses illustration, pink tones and characters in wax print, in a familiar setting." } },
       { h: { fr: "Se reconnaître.", en: "Seeing yourself." }, p: { fr: "Plusieurs femmes avancent ensemble vers le centre de santé : le dépistage devient un geste que l'on fait à plusieurs.", en: "Several women walk together to the health centre: screening becomes something you do together." } },
+      { h: { fr: "Finir ensemble.", en: "Ending together." }, p: { fr: "Le film se termine sur les logos des partenaires, sous « Ensemble pour la prévention ». Le message passe d'une personne à un groupe : la prévention n'est pas l'affaire d'une femme seule.", en: "The film ends on the partners' logos, under a line about prevention together. The message moves from one person to a group: prevention is not one woman's concern alone." } },
     ],
     features: [
       { fr: "Film illustré", en: "Illustrated film" },
@@ -357,6 +381,7 @@ export const caseStudies = {
     chapters: [
       { h: { fr: "Dire beaucoup, vite.", en: "Saying a lot, fast." }, p: { fr: "Le film présente les métiers du studio comme des cartes numérotées : chacune a son titre, sa phrase et ses exemples.", en: "The film presents the studio's crafts as numbered cards: each has its title, line and examples." } },
       { h: { fr: "Des images plutôt que des promesses.", en: "Images rather than promises." }, p: { fr: "Les vraies réalisations défilent à côté du texte. Le spectateur voit le travail au moment où on lui en parle.", en: "Real work plays next to the text. The viewer sees the work as it is described." } },
+      { h: { fr: "Une couleur, un repère.", en: "One colour, one landmark." }, p: { fr: "Le violet et l'or du studio tiennent tout le film. La carte change de côté d'un métier à l'autre, mais le numéro et l'icône restent : on sait toujours où l'on en est.", en: "The studio's purple and gold hold the whole film together. The card switches sides from one craft to the next, but the number and icon remain: you always know where you are." } },
     ],
     features: [
       { fr: "Film du studio", en: "Studio film" },

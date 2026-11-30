@@ -1,6 +1,6 @@
 "use client";
 import { ArrowRight } from "lucide-react";
-import { projects, tools } from "../data";
+import { offerOf, projects, tools } from "../data";
 import { proofs, showcase, caseStudies } from "../stories";
 import { themeVars } from "../themes";
 import { useLang } from "../i18n";
@@ -47,7 +47,7 @@ export function Showcase() {
   const { t, tr } = useLang();
   return (
     <section id="work" className="sec">
-      <SectionHead index={1} kicker={t.workKicker} title={t.workH} intro={t.workP}>
+      <SectionHead index={2} kicker={t.workKicker} title={t.workH} intro={t.workP}>
         <a className="btn line" href={withBase("/projets/")}>
           {t.allProjects.replace("{n}", projects.length)} <ArrowRight size={18} aria-hidden="true" />
         </a>
@@ -60,7 +60,7 @@ export function Showcase() {
             <article key={key} className={i % 2 ? "show-item is-flip" : "show-item"} style={themeVars(key)}>
               <div className="show-text">
                 <p className="show-meta mono">
-                  0{i + 1} · {t.filters[p.category]}
+                  0{i + 1} · {t.offers[offerOf(p.category)]}
                 </p>
                 <h3>
                   <a href={detailHref(p)}>{title}</a>
@@ -90,19 +90,19 @@ export function Showcase() {
 const pillars = [
   {
     h: { fr: "La marque", en: "The brand" },
-    p: { fr: "Logo, charte, affiches et supports imprimés : on vous reconnaît partout.", en: "Logo, guidelines, posters and print: people recognise you everywhere." },
+    p: { fr: "Vous lancez une activité, ou votre image ne vous ressemble plus. Vous repartez avec un logo, une charte et vos supports imprimés.", en: "You are launching a business, or your image no longer fits. You get a logo, guidelines and your printed materials." },
     img: "/images/projects/skill-design.jpg",
-    links: [["/design-graphique/", { fr: "Voir les visuels", en: "See the visuals" }], ["/projets/#branding", { fr: "Voir les identités", en: "See the identities" }]],
+    links: [["/design-graphique/", { fr: "Voir les visuels", en: "See the visuals" }], ["/projets/#brand", { fr: "Voir les identités", en: "See the identities" }]],
   },
   {
     h: { fr: "Le produit", en: "The product" },
-    p: { fr: "Interface, site ou application : du premier écran à la mise en ligne.", en: "Interface, website or app: from first screen to launch." },
+    p: { fr: "Vous voulez vendre, informer ou gérer en ligne. Vous repartez avec un site ou une application, conçu, développé et mis en ligne.", en: "You want to sell, inform or manage online. You get a website or app, designed, built and launched." },
     img: "/images/projects/aquapay-app.jpg",
-    links: [["/projets/#web", { fr: "Voir les sites et applications", en: "See websites and apps" }], ["/projets/#uiux", { fr: "Voir le design UI/UX", en: "See UI/UX design" }]],
+    links: [["/projets/#product", { fr: "Voir les produits", en: "See the products" }], ["/projets/markodience/", { fr: "Exemple : Markodience", en: "Example: Markodience" }]],
   },
   {
     h: { fr: "Le mouvement", en: "The motion" },
-    p: { fr: "Vidéos, motion design et carrousels pour faire vivre la marque sur les réseaux.", en: "Videos, motion design and carousels to bring the brand to life on social media." },
+    p: { fr: "Vous avez un message à faire passer sur les réseaux. Vous repartez avec un film, un motion design ou une série de carrousels.", en: "You have a message to share on social media. You get a film, a motion design piece or a carousel series." },
     img: "/images/projects/skill-social.jpg",
     links: [["/projets/#motion", { fr: "Voir les vidéos", en: "See the videos" }], ["/design-graphique/#carrousels", { fr: "Voir les carrousels", en: "See the carousels" }]],
   },
@@ -112,7 +112,7 @@ export function Pillars() {
   const { t, tr } = useLang();
   return (
     <section id="skills" className="sec">
-      <SectionHead index={2} kicker={t.pillKicker} title={t.pillH} intro={t.pillP} />
+      <SectionHead index={1} kicker={t.pillKicker} title={t.pillH} intro={t.pillP} />
       <div className="pillars">
         {pillars.map((x) => (
           <article key={x.h.fr} className="pcard pillar">

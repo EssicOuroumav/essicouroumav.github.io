@@ -13,8 +13,8 @@ export default function Home() {
       <main>
         <Hero />
         <Proofs />
-        <Showcase />
         <Pillars />
+        <Showcase />
         <Method />
         <Journey />
         <Contact />

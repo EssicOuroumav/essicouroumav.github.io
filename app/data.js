@@ -22,6 +22,9 @@ export const profile = {
 
 // Filtres de la grille de projets, dans l'ordre d'affichage.
 export const categories = ["web", "uiux", "motion", "branding", "print"];
+// Les trois offres, et les catégories qu'elles regroupent.
+export const offers = { brand: ["branding", "print"], product: ["web", "uiux"], motion: ["motion"] };
+export const offerOf = (category) => Object.keys(offers).find((o) => offers[o].includes(category));
 
 export const services = [
   {
