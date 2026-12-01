@@ -269,17 +269,23 @@ export const caseStudies = {
   },
   "prixci": {
     tagline: { fr: "Savoir combien payer avant d'aller au marché.", en: "Know what to pay before going to market." },
-    facts: { role: { fr: "Conception, design et développement assisté par l'IA", en: "Concept, design and AI-assisted development" }, year: "2026", status: { fr: "En développement", en: "In development" } },
+    facts: { role: { fr: "Conception, design et développement assisté par l'IA", en: "Concept, design and AI-assisted development" }, year: "2026", status: { fr: "En développement, essais sur téléphone", en: "In development, tested on a phone" } },
     chapters: [
       { h: { fr: "Une application vide ne sert à rien.", en: "An empty app is useless." }, p: { fr: "Les applications participatives démarrent sans contenu. PrixCI embarque donc des prix de référence : elle est utile avant le premier signalement.", en: "Crowd-sourced apps start empty. So PrixCI ships with reference prices: it is useful before the first report." } },
       { h: { fr: "Faire confiance, mais vérifier.", en: "Trust, but verify." }, p: { fr: "Un signalement isolé peut être faux. Un prix devient visible après confirmation par plusieurs personnes, et une information contestée est masquée.", en: "A single report can be wrong. A price becomes visible after several people confirm it, and disputed information is hidden." } },
       { h: { fr: "Sans compte, sans connexion.", en: "No account, no connection." }, p: { fr: "Les prix restent consultables hors ligne. L'utilisateur reçoit un pseudonyme : il n'a pas à donner son identité pour aider les autres.", en: "Prices remain available offline. Users get a pseudonym: they do not need to share their identity to help others." } },
+      { h: { fr: "Une image doit expliquer.", en: "An image must explain." }, p: { fr: "L'introduction n'avait que des icônes. Une première version montrait de belles photos, mais elles n'expliquaient rien. Dans la version retenue, chaque image dit la même chose que son texte : de vrais prix officiels posés sur les légumes, le marché d'Adjamé avec ses repères, un prix signalé depuis un téléphone.", en: "The introduction only had icons. A first version used beautiful photos, but they explained nothing. In the final version, each image says the same thing as its text: real official prices on the vegetables, Adjamé market with its pins, a price reported from a phone." } },
+      { h: { fr: "Aujourd'hui.", en: "Today." }, p: { fr: "PrixCI est installée et essayée sur un Samsung S21, sans réseau : les prix officiels s'affichent et une liste de courses donne aussitôt le prix à payer. Aucun commerce n'est encore vérifié : l'application le dit au lieu d'afficher de faux résultats.", en: "PrixCI is installed and tried on a Samsung S21, offline: official prices are shown and a shopping list instantly gives the price to pay. No shop is verified yet: the app says so instead of showing fake results." } },
     ],
     features: [
       { fr: "Prix de l'alimentation et du transport", en: "Food and transport prices" },
       { fr: "Liste de courses et commerces proches", en: "Shopping list and nearby shops" },
       { fr: "Signalement et confirmation des prix", en: "Price reporting and confirmation" },
       { fr: "Consultation hors ligne", en: "Offline access" },
+    ],
+    gallery: [
+      { src: "/images/cases/prixci-1.webp", w: 1400, h: 875, title: { fr: "Introduction (photos : Ecran bleu et Georges Hermann Njiale Njiale, Wikimedia Commons, CC BY-SA 4.0, recadrées ; @ninthgrid_, Unsplash)", en: "Introduction (photos: Ecran bleu and Georges Hermann Njiale Njiale, Wikimedia Commons, CC BY-SA 4.0, cropped; @ninthgrid_, Unsplash)" } },
+      { src: "/images/cases/prixci-2.webp", w: 1400, h: 875, title: { fr: "Accueil, liste de courses et prix à payer", en: "Home, shopping list and price to pay" } },
     ],
   },
   "kerya": {

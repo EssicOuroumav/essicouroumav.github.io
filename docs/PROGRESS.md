@@ -148,3 +148,7 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 ## v11.4 (2026-11-30) : trois offres et récits allongés
 - Accueil : section « Mes trois offres » avant les projets ; filtres Projets regroupés en La marque / Le produit / Le mouvement (anciens liens #web, #branding… conservés). Textes inutilisés retirés de `dict.js`.
 - Récits allongés depuis les journaux de chaque projet : Markodience, GESCOM, AquaPay, IVERT, Ardoize, Coupure AF, La Minute Rose, Civ'Art. Tableau avant/après pour GESCOM et Ardoize.
+
+## v11.5 (2026-12-01) : PrixCI
+- APK PrixCI fabriqué sur une copie, installé sur le S21 ; captures sans réseau, position non accordée. Introduction de PrixCI refaite : chaque photo illustre son texte (prix embarqués, repères à Adjamé, signalement) ; crédits dans l'application.
+- Serveur PrixCI (Supabase, EssicOuroumav's Org) : projet en pause (2 projets actifs : gescom-test, Markodience).
