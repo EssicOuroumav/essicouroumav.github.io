@@ -61,6 +61,8 @@ if (!existsSync(OUT)) {
     [/0707725982|07 07 72 59 82/, "téléphone de la référence"],
     [/Kourouma/, "nom de la référence"],
     [/sk-ant-|ghp_|gho_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY/, "secret"],
+    // Ancien titre de profil, remplacé par « Designer produit · développement agentique ».
+    [/créateur de produits digitaux|creator of digital products/, "ancien titre de profil"],
   ];
   // Emoji et symboles typographiques utilisés comme icônes (règle : vraies icônes uniquement).
   const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}•✓✔×]/u;
@@ -71,7 +73,7 @@ if (!existsSync(OUT)) {
   for (const f of files) {
     if (/\.(mp4|webm)$/.test(f) && statSync(f).size > 5 * 1024 * 1024) fail(`vidéo trop lourde (> 5 Mo) : ${f}`);
     if (f.endsWith(".map")) fail(`source map publiée : ${f}`);
-    if (!/\.(html|txt|xml|js|css|json)$/.test(f)) continue;
+    if (!/\.(html|txt|xml|js|css|json|vcf)$/.test(f)) continue;
     const text = readFileSync(f, "utf8");
     for (const [re, label] of forbidden) if (re.test(text)) fail(`${label} trouvé dans ${f}`);
     if (/\.(html|txt)$/.test(f)) {
