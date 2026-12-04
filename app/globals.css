@@ -3180,3 +3180,97 @@ main {
     border-radius: 26px;
   }
 }
+
+/* Menu des petits écrans : bouton et panneau (sous 900 px) */
+.menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--glass-line);
+  background: var(--hero-ink);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.menu-panel {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 12px;
+  right: 12px;
+  z-index: 60;
+  padding: 10px;
+  border-radius: 24px;
+  background: var(--card);
+  border: 1px solid var(--glass-line);
+  box-shadow: 0 24px 60px -20px rgba(40, 28, 80, 0.45);
+}
+
+.menu-panel[hidden] {
+  display: none;
+}
+
+.menu-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.menu-panel a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  color: var(--hero-ink);
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu-panel a:hover,
+.menu-panel a:focus-visible {
+  background: var(--surface-2);
+}
+
+.menu-panel .menu-civart {
+  font-size: 15px;
+  font-weight: 500;
+  border-top: 1px solid var(--glass-line);
+  border-radius: 0 0 16px 16px;
+  margin-top: 4px;
+}
+
+.menu-panel .menu-civart img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .menu-btn {
+    display: grid;
+  }
+}
+
+/* Téléphone : le nom suffit comme lien d'accueil, l'avatar laisse la place au bouton Menu */
+@media (max-width: 600px) {
+  .top-left {
+    display: none;
+  }
+
+  .top {
+    grid-template-columns: 1fr auto;
+  }
+
+  .top-right {
+    gap: 6px;
+  }
+}

@@ -3,6 +3,8 @@ export const dict = {
   fr: {
     nav: ["Accueil", "Projets", "Design", "Parcours", "Contact"],
     menuLabel: "Navigation principale",
+    menuOpen: "Ouvrir le menu",
+    menuClose: "Fermer le menu",
     themeLight: "Passer en mode clair",
     themeDark: "Passer en mode sombre",
     langLabel: "Changer de langue",
@@ -127,6 +129,8 @@ export const dict = {
   en: {
     nav: ["Home", "Work", "Design", "Journey", "Contact"],
     menuLabel: "Main navigation",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
     themeLight: "Switch to light mode",
     themeDark: "Switch to dark mode",
     langLabel: "Change language",
