@@ -1,6 +1,6 @@
 # Portfolio de Cisse Vamourou
 
-Designer graphique, UI/UX, web, motion design et gestion des réseaux sociaux, Abidjan.
+Designer produit · développement agentique, Abidjan : conception d'interfaces, sites et applications construits avec des agents IA, identité visuelle et motion design.
 En ligne : https://essicouroumav.github.io
 
 ## Modifier le contenu
