@@ -2,7 +2,7 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import { Method, Pillars, Proofs, Showcase } from "./components/Home";
 import { Contact, Footer, Journey } from "./components/Sections";
-import { Cursor, Motion } from "./components/ui";
+import { Cursor, Motion, WhatsAppFloat } from "./components/ui";
 
 export default function Home() {
   return (
@@ -20,6 +20,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </>
   );
 }

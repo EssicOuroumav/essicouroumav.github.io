@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { brandIcons } from "../brandIcons";
+import { profile } from "../data";
 import { useLang } from "../i18n";
 
 export function BrandIcon({ name, size = 24, color, title }) {
@@ -189,5 +190,46 @@ export function Cursor() {
       </div>
       <div ref={dot} className="cursor-dot" aria-hidden="true" />
     </>
+  );
+}
+
+// Bouton WhatsApp fixe des petits écrans : apparaît après un écran de défilement,
+// s'efface quand la section Contact (qui a son propre bouton WhatsApp) est à l'écran.
+export function WhatsAppFloat() {
+  const { t } = useLang();
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    let contactVisible = false;
+    const update = () => setShow(window.scrollY > window.innerHeight && !contactVisible);
+    const contact = document.getElementById("contact");
+    let io;
+    if (contact && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(([e]) => {
+        contactVisible = e.isIntersecting;
+        update();
+      });
+      io.observe(contact);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener("scroll", update);
+      io?.disconnect();
+    };
+  }, []);
+
+  return (
+    <a
+      className={show ? "wa-float is-on" : "wa-float"}
+      href={`${profile.whatsapp}?text=${encodeURIComponent(t.quoteMsg)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t.quoteFloat}
+      tabIndex={show ? 0 : -1}
+      aria-hidden={show ? undefined : "true"}
+    >
+      <BrandIcon name="whatsapp" size={26} color="currentColor" />
+    </a>
   );
 }

@@ -5,6 +5,7 @@ import { profile, projects } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { projectTarget } from "./ProjectCard";
+import { BrandIcon } from "./ui";
 
 const spotlight = projects.find((p) => p.key === "obraise") || projects[0];
 
@@ -48,6 +49,10 @@ export default function Hero() {
       <p className="nx-headline">
         {t.heroSmallL} <b>{t.heroRole}</b>
       </p>
+      <a className="nx-quote-mobile" href={`${profile.whatsapp}?text=${encodeURIComponent(t.quoteMsg)}`} target="_blank" rel="noopener noreferrer">
+        <BrandIcon name="whatsapp" size={18} color="currentColor" /> {t.quote}
+        <span className="sr-only"> {t.newTab}</span>
+      </a>
 
       <div className="nx-portrait" aria-hidden="true">
         {/* Décor « digital » : grille de points et cadre de sélection façon Figma autour du portrait */}

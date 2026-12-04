@@ -3274,3 +3274,65 @@ main {
     gap: 6px;
   }
 }
+
+/* Devis WhatsApp : lien du premier écran (téléphone) et bouton fixe */
+.nx-quote-mobile {
+  display: none;
+}
+
+.wa-float {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  background: #1f8f4e;
+  color: #fff;
+  box-shadow: 0 14px 30px -10px rgba(20, 60, 35, 0.55);
+  opacity: 0;
+  transform: translateY(12px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.wa-float.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+@media (max-width: 900px) {
+  .wa-float {
+    display: grid;
+  }
+
+  .nx-quote-mobile {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: 8px;
+    margin: -12px auto 18px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #1f8f4e;
+    color: #fff;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    box-shadow: 0 12px 26px -12px rgba(20, 60, 35, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float {
+    transition: none;
+  }
+}

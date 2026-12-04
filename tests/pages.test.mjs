@@ -33,12 +33,15 @@ const mediaBlocks = (sheet, max) => {
   }
   return out.join("\n");
 };
-// Déclarations de la première règle dont le sélecteur est exactement `sel` (hors @media).
+// Déclarations de toutes les règles (hors @media) dont la liste de sélecteurs contient exactement `sel`.
+// Le minifieur regroupe des règles identiques (« .a,.b{display:none} »).
 const rule = (sheet, sel) => {
   const flat = sheet.replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "");
-  const esc = sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const m = flat.match(new RegExp(`(?:^|\\})${esc}\\{([^}]*)\\}`));
-  return m ? m[1] : "";
+  const out = [];
+  for (const m of flat.matchAll(/(?<=^|\})([^{}]+)\{([^}]*)\}/g)) {
+    if (m[1].split(",").map((x) => x.trim()).includes(sel)) out.push(m[2]);
+  }
+  return out.join(";");
 };
 
 const tests = {
