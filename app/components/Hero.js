@@ -7,7 +7,7 @@ import { withBase } from "../base";
 import { projectTarget } from "./ProjectCard";
 import { BrandIcon } from "./ui";
 
-const spotlight = projects.find((p) => p.key === "obraise") || projects[0];
+const spotlight = projects.find((p) => p.key === "markodience") || projects[0];
 
 // Le portrait s'incline légèrement vers le pointeur (valeurs lissées, écrites en variables CSS).
 function usePointerTilt(rootRef) {

@@ -1,6 +1,7 @@
 // Contrôles des pages exportées (out/), un groupe par ticket du lot « positionnement-mobile ».
 // `node tests/pages.test.mjs` lance tout ; `node tests/pages.test.mjs t1` lance un seul groupe.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT = "out";
@@ -107,6 +108,67 @@ const tests = {
     if (!/\.wa-float\{[^}]*display:(grid|flex|inline-flex)/.test(m900)) fail("t2", "le bouton fixe doit s'afficher sous 900 px");
     if (!/width:(4[89]|[5-9]\d)px/.test(rule(sheet, ".wa-float"))) fail("t2", "le bouton fixe doit mesurer au moins 48 px");
     if (!/\.nx-quote-mobile\{[^}]*display:(grid|flex|inline-flex)/.test(m900)) fail("t2", "le lien du premier écran doit s'afficher sous 900 px");
+  },
+  t3() {
+    const NEW_FR = "Designer produit · développement agentique";
+    const home = page("");
+    const head = home.slice(0, home.indexOf("</head>"));
+    const decode = (x) => x.replace(/&amp;/g, "&").replace(/&#x27;/g, "'");
+    const title = decode((head.match(/<title>([^<]*)<\/title>/) || [])[1] || "");
+    if (!title.includes(NEW_FR)) fail("t3", `<title> sans le nouveau titre : « ${title} »`);
+    for (const [label, re] of [
+      ["meta description", /<meta name="description" content="([^"]*)"/],
+      ["og:title", /<meta property="og:title" content="([^"]*)"/],
+      ["og:image:alt", /<meta property="og:image:alt" content="([^"]*)"/],
+      ["twitter:title", /<meta name="twitter:title" content="([^"]*)"/],
+    ]) {
+      const v = decode((head.match(re) || [])[1] || "");
+      if (!/designer produit/i.test(v) || !/agentique/i.test(v)) fail("t3", `${label} sans le nouveau titre : « ${v} »`);
+    }
+    // Haut de l'accueil
+    const headline = (home.match(/<p class="nx-headline">([\s\S]*?)<\/p>/) || [])[1] || "";
+    const text = headline.replace(/<[^>]+>/g, "").replace(/<!-- -->/g, "").replace(/\s+/g, " ").trim();
+    if (text !== NEW_FR) fail("t3", `haut de l'accueil : « ${text} » au lieu de « ${NEW_FR} »`);
+    // Texte EN dans le dictionnaire
+    const dict = readFileSync("app/dict.js", "utf8");
+    if (!dict.includes("Product designer") || !dict.includes("agentic development")) fail("t3", "version EN « Product designer · agentic development » absente de dict.js");
+    // H1 et accroche : conception puis construction avec des agents IA, l'humain reste aux commandes
+    const h1 = ((home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "").replace(/<[^>]+>/g, "");
+    const lead = ((home.match(/<p class="nx-lead">([\s\S]*?)<\/p>/) || [])[1] || "").replace(/<[^>]+>/g, "");
+    const both = decode(h1 + " " + lead);
+    if (!/conçois|dessine/i.test(both)) fail("t3", "le h1 ou l'accroche doit dire que je conçois l'interface");
+    if (!/agents? IA/i.test(both) || !/Claude Code/.test(both)) fail("t3", "l'accroche doit nommer les agents IA (Claude Code)");
+    if (!/mise en ligne|en ligne/i.test(both)) fail("t3", "l'accroche doit aller jusqu'à la mise en ligne");
+    // Ancien titre absent partout
+    const files = [];
+    const list = (dir) => readdirSync(dir).forEach((n) => (statSync(join(dir, n)).isDirectory() ? list(join(dir, n)) : files.push(join(dir, n))));
+    list(OUT);
+    for (const f of files.filter((f) => /\.(html|txt|js|xml|vcf)$/.test(f)).concat(["public/contact/cisse-vamourou.vcf", "README.md"])) {
+      const tx = readFileSync(f, "utf8");
+      if (/créateur de produits digitaux|creator of digital products/.test(tx)) fail("t3", `ancien titre encore présent dans ${f}`);
+    }
+    const vcf = readFileSync("public/contact/cisse-vamourou.vcf", "utf8");
+    if (!/TITLE:Designer produit · développement agentique/.test(vcf)) fail("t3", "la vCard doit porter le nouveau titre");
+    if (!readFileSync("README.md", "utf8").includes(NEW_FR)) fail("t3", "le README doit reprendre le nouveau titre");
+    // Image de partage refaite, 1200 × 630
+    const og = readFileSync("public/og.jpg");
+    if (createHash("sha1").update(og).digest("hex") === "ba3e8d19c1d611e306bb97cdc75f93f2add9a021") fail("t3", "public/og.jpg n'a pas été refaite");
+    let i = 2;
+    let size = null;
+    while (i < og.length) {
+      const marker = og[i + 1];
+      const len = og.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xc2) {
+        size = [og.readUInt16BE(i + 7), og.readUInt16BE(i + 5)];
+        break;
+      }
+      i += 2 + len;
+    }
+    if (!size || size[0] !== 1200 || size[1] !== 630) fail("t3", `public/og.jpg doit mesurer 1200 × 630 (lu : ${size})`);
+    // Projet à la une : Markodience, lien vers sa page
+    const spot = (home.match(/<article class="nx-spot">([\s\S]*?)<\/article>/) || [])[1] || "";
+    if (!/Markodience/.test(spot)) fail("t3", "le projet à la une doit être Markodience");
+    if (!/href="\/projets\/markodience\/"/.test(spot)) fail("t3", "le bouton du projet à la une doit mener à /projets/markodience/");
   },
 };
 
