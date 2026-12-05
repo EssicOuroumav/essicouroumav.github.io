@@ -67,7 +67,7 @@ export default function ProjectDetail({ slug }) {
           <h2>{t.toolsUsed}</h2>
           <ul className="pcard-tags">
             {p.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
+              <li key={tr(tag)}>{tr(tag)}</li>
             ))}
           </ul>
           {(links.length > 0 || !study?.gallery) && <h2>{t.projectLinks}</h2>}
