@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const { dict } = await import("../app/dict.js");
+const { projects } = await import("../app/data.js");
 
 const OUT = "out";
 const only = process.argv[2];
@@ -306,9 +307,16 @@ const tests = {
     const check = readFileSync("scripts/check.mjs", "utf8");
     if (!/CreativeWork/.test(check) || !/JSON\.parse/.test(check)) fail("t7", "scripts/check.mjs doit contrôler le JSON-LD des pages projet");
     // Textes alternatifs utiles : plus de simple répétition du titre voisin sur les captures et visuels.
-    const mk = page("projets/markodience");
-    if (!/<img[^>]+alt="(Capture d(&#x27;|')écran du site|Visuel du projet) Markodience"/.test(mk)) fail("t7", "capture de Markodience : texte alternatif descriptif attendu");
-    if (/<img[^>]+alt="Markodience"/.test(mk)) fail("t7", "capture de Markodience : le texte alternatif répète seulement le titre");
+    // Sur chaque page projet, le visuel principal (capture ou image) décrit le projet, pas seulement son titre.
+    const esc = (x) => x.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;");
+    for (const pr of projects.filter((x) => x.visual === "image" || x.visual === "browser")) {
+      const html = page(`projets/${pr.key}`);
+      const alt = ((html.match(new RegExp(`<img src="${pr.image.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}" alt="([^"]*)"`)) || [])[1]) || "";
+      const title = typeof pr.title === "object" ? pr.title.fr : pr.title;
+      const desc = pr.desc ? esc(pr.desc.fr.slice(0, 30)) : "";
+      if (!alt) fail("t7", `projets/${pr.key} : visuel principal sans texte alternatif`);
+      else if (alt === esc(title) || (desc && !alt.includes(desc))) fail("t7", `projets/${pr.key} : texte alternatif peu utile (« ${alt} »)`);
+    }
     // Sitemap, robots et adresses canoniques.
     const sm = existsSync(join(OUT, "sitemap.xml")) ? readFileSync(join(OUT, "sitemap.xml"), "utf8") : "";
     if (!/^<\?xml/.test(sm) || !/<urlset/.test(sm) || !sm.includes("https://essicouroumav.github.io/")) fail("t7", "sitemap.xml invalide");
