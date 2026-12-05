@@ -253,6 +253,69 @@ const tests = {
     const data = readFileSync("app/data.js", "utf8");
     for (const n of [30000, 85000, 100000, 400000]) if ((data.match(new RegExp(`\\b${n}\\b`, "g")) || []).length !== 1) fail("t6", `montant ${n} : une seule occurrence attendue dans app/data.js`);
   },
+  t7() {
+    const home = page("");
+    const title = (home.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+    if (!/Abidjan/.test(title)) fail("t7", `« Abidjan » absent du titre (${title})`);
+    const desc = (home.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+    for (const w of ["Abidjan", "site", "application", "identité visuelle", "motion design"]) if (!desc.includes(w)) fail("t7", `description : « ${w} » absent`);
+    const blocks = (html) => [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    const parse = (txt, where) => {
+      try {
+        return JSON.parse(txt);
+      } catch {
+        fail("t7", `JSON-LD invalide dans ${where}`);
+        return null;
+      }
+    };
+    const nodes = (j) => (j ? (j["@graph"] ? j["@graph"] : [j]) : []);
+    const homeNodes = blocks(home).flatMap((b) => nodes(parse(b, "index.html")));
+    const person = homeNodes.find((n) => n["@type"] === "Person");
+    if (!person) fail("t7", "accueil : Person absent du JSON-LD");
+    else {
+      if (person.name !== "Cisse Vamourou") fail("t7", "Person : nom attendu « Cisse Vamourou »");
+      if (!/Designer produit/.test(person.jobTitle || "")) fail("t7", "Person : titre absent");
+      if (!/^https:\/\/essicouroumav\.github\.io/.test(person.url || "")) fail("t7", "Person : url absente");
+      const same = (person.sameAs || []).join(" ");
+      if (!/linkedin\.com/.test(same) || !/behance\.net/.test(same)) fail("t7", "Person : sameAs LinkedIn et Behance attendus");
+    }
+    const civ = homeNodes.find((n) => n["@type"] === "ProfessionalService");
+    if (!civ) fail("t7", "accueil : ProfessionalService Civ'Art absent");
+    else {
+      if (civ.name !== "Civ'Art") fail("t7", "ProfessionalService : nom « Civ'Art » attendu");
+      if (!/Côte d'Ivoire/.test(JSON.stringify(civ.areaServed || ""))) fail("t7", "ProfessionalService : areaServed Côte d'Ivoire absent");
+      const a = civ.address || {};
+      if (a.addressLocality !== "Abidjan") fail("t7", "ProfessionalService : adresse Abidjan absente");
+      if (a.streetAddress) fail("t7", "ProfessionalService : pas de rue dans l'adresse");
+      if (!/FCFA/.test(civ.priceRange || "")) fail("t7", "ProfessionalService : priceRange en FCFA absent");
+    }
+    // Une fiche CreativeWork par page projet.
+    const dir = join(OUT, "projets");
+    const slugs = existsSync(dir) ? readdirSync(dir).filter((d) => existsSync(join(dir, d, "index.html"))) : [];
+    if (slugs.length < 10) fail("t7", `pages projet introuvables (${slugs.length})`);
+    for (const slug of slugs) {
+      const html = page(`projets/${slug}`);
+      const work = blocks(html).flatMap((b) => nodes(parse(b, `projets/${slug}`))).find((n) => n["@type"] === "CreativeWork");
+      if (!work) {
+        fail("t7", `projets/${slug} : CreativeWork absent`);
+        continue;
+      }
+      for (const k of ["name", "description", "author", "image"]) if (!work[k]) fail("t7", `projets/${slug} : CreativeWork sans ${k}`);
+      if (work.image && !/^https:\/\/essicouroumav\.github\.io\//.test(work.image)) fail("t7", `projets/${slug} : image en adresse absolue attendue`);
+    }
+    const check = readFileSync("scripts/check.mjs", "utf8");
+    if (!/CreativeWork/.test(check) || !/JSON\.parse/.test(check)) fail("t7", "scripts/check.mjs doit contrôler le JSON-LD des pages projet");
+    // Textes alternatifs utiles : plus de simple répétition du titre voisin sur les captures et visuels.
+    const mk = page("projets/markodience");
+    if (!/<img[^>]+alt="Capture d(&#x27;|')écran du site Markodience"/.test(mk)) fail("t7", "capture de Markodience : texte alternatif descriptif attendu");
+    if (/<img[^>]+alt="Markodience"/.test(mk)) fail("t7", "capture de Markodience : le texte alternatif répète seulement le titre");
+    // Sitemap, robots et adresses canoniques.
+    const sm = existsSync(join(OUT, "sitemap.xml")) ? readFileSync(join(OUT, "sitemap.xml"), "utf8") : "";
+    if (!/^<\?xml/.test(sm) || !/<urlset/.test(sm) || !sm.includes("https://essicouroumav.github.io/")) fail("t7", "sitemap.xml invalide");
+    const rb = existsSync(join(OUT, "robots.txt")) ? readFileSync(join(OUT, "robots.txt"), "utf8") : "";
+    if (!/Sitemap: https:\/\/essicouroumav\.github\.io\/sitemap\.xml/.test(rb)) fail("t7", "robots.txt sans lien vers le sitemap");
+    if (!/<link rel="canonical" href="https:\/\/essicouroumav\.github\.io\/"/.test(home)) fail("t7", "adresse canonique de l'accueil modifiée");
+  },
 };
 
 for (const [id, run] of Object.entries(tests)) if (!only || only === id) run();
