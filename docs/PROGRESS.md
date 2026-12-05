@@ -152,3 +152,6 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 ## v11.5 (2026-12-01) : PrixCI
 - APK PrixCI fabriqué sur une copie, installé sur le S21 ; captures sans réseau, position non accordée. Introduction de PrixCI refaite : chaque photo illustre son texte (prix embarqués, repères à Adjamé, signalement) ; crédits dans l'application.
 - Serveur PrixCI (Supabase, EssicOuroumav's Org) : projet en pause (2 projets actifs : gescom-test, Markodience).
+
+## v12 (2026-12-05) : positionnement
+- Titre de profil remplace : « Designer produit · developpement agentique » (FR) / « Product designer · agentic development » (EN). L'ancien titre de la v10.1 n'est plus utilise ; scripts/check.mjs echoue s'il revient dans out/.
