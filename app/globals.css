@@ -3349,3 +3349,45 @@ main {
   font-size: 12px;
   font-weight: 600;
 }
+
+/* Prix indicatifs et devis WhatsApp de chaque offre */
+.offer-buy {
+  margin: 4px 0 18px;
+}
+
+.offer-prices {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.offer-prices b {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.offer-quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #1f8f4e;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.offer-quote:hover {
+  background: #17703c;
+}
+
+.offer-note {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
