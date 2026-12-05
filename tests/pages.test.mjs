@@ -170,6 +170,34 @@ const tests = {
     if (!/Markodience/.test(spot)) fail("t3", "le projet à la une doit être Markodience");
     if (!/href="\/projets\/markodience\/"/.test(spot)) fail("t3", "le bouton du projet à la une doit mener à /projets/markodience/");
   },
+  t4() {
+    const home = page("");
+    const sec = (home.match(/<section class="sec proofs"[\s\S]*?<\/section>/) || [""])[0];
+    const items = [...sec.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+    if (items.length !== 4) fail("t4", `4 preuves attendues, ${items.length} trouvées`);
+    const strip = (x) => x.replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ").trim();
+    const allowed = ["Client", "En service", "En ligne", "Projet personnel"];
+    const sources = (readFileSync("app/stories.js", "utf8") + readFileSync("app/data.js", "utf8")).toLowerCase();
+    let delivered = 0;
+    for (const it of items) {
+      const status = strip((it.match(/<span class="proof-status[^"]*">([\s\S]*?)<\/span>/) || [])[1] || "");
+      if (!allowed.includes(status)) fail("t4", `étiquette de statut absente ou inconnue : « ${status} »`);
+      if (status !== "Projet personnel") delivered++;
+      const href = (it.match(/href="([^"]+)"/) || [])[1] || "";
+      if (!/^\/projets\/[a-z0-9-]+\/$/.test(href)) fail("t4", `chaque preuve doit mener à sa page projet (lu : ${href})`);
+      const value = strip((it.match(/<b>([\s\S]*?)<\/b>/) || [])[1] || "");
+      if (/3 jours/.test(value)) fail("t4", "« 3 jours » ne doit plus être un titre de preuve");
+      if (!sources.includes(value.toLowerCase())) fail("t4", `valeur « ${value} » absente de app/stories.js et app/data.js (chiffre inventé ?)`);
+    }
+    if (delivered < 3) fail("t4", `au moins 3 preuves doivent porter sur du livré (${delivered} trouvées)`);
+    const text = strip(sec);
+    for (const [need, label] of [[/GESCOM/, "GESCOM en service"], [/Markodience/, "Markodience en ligne"], [/ONG AICHA/, "ONG AICHA depuis 2021"], [/O'Braisé|JID/, "une commande client en image"]]) {
+      if (!need.test(text)) fail("t4", `preuve attendue : ${label}`);
+    }
+    // Les panneaux de projets phares n'affichent plus « 3 jours » en titre non plus.
+    const show = [...home.matchAll(/<p class="show-proof"><b>([\s\S]*?)<\/b>/g)].map((m) => strip(m[1]));
+    if (show.some((v) => /3 jours/.test(v))) fail("t4", "« 3 jours » encore en titre dans les projets phares");
+  },
 };
 
 for (const [id, run] of Object.entries(tests)) if (!only || only === id) run();
