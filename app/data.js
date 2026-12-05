@@ -26,24 +26,35 @@ export const categories = ["web", "uiux", "motion", "branding", "print"];
 export const offers = { brand: ["branding", "print"], product: ["web", "uiux"], motion: ["motion"] };
 export const offerOf = (category) => Object.keys(offers).find((o) => offers[o].includes(category));
 
+// Montant en FCFA au format français : espaces insécables entre milliers et avant FCFA (30 000 FCFA).
+export const fcfa = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")}\u00a0FCFA`;
+
 // Les trois offres de l'accueil (« Mes trois offres ») : titre, texte, image et liens.
 export const offerCards = [
   {
     h: { fr: "La marque", en: "The brand" },
     p: { fr: "Vous lancez une activité, ou votre image ne vous ressemble plus. Vous repartez avec un logo, une charte et vos supports imprimés.", en: "You are launching a business, or your image no longer fits. You get a logo, guidelines and your printed materials." },
     img: "/images/projects/skill-design.jpg",
+    // Prix « à partir de », catalogue Civ'Art 2026.
+    prices: [{ l: { fr: "Identité visuelle dès", en: "Visual identity from" }, from: 30000 }],
     links: [["/design-graphique/", { fr: "Voir les visuels", en: "See the visuals" }], ["/projets/#brand", { fr: "Voir les identités", en: "See the identities" }]],
   },
   {
     h: { fr: "Le produit", en: "The product" },
     p: { fr: "Vous voulez vendre, informer ou gérer en ligne. Vous repartez avec un site ou une application, conçu, développé et mis en ligne.", en: "You want to sell, inform or manage online. You get a website or app, designed, built and launched." },
     img: "/images/projects/aquapay-app.jpg",
+    prices: [
+      { l: { fr: "Site dès", en: "Website from" }, from: 85000 },
+      { l: { fr: "Logiciel dès", en: "Software from" }, from: 100000 },
+      { l: { fr: "Application dès", en: "App from" }, from: 400000 },
+    ],
     links: [["/projets/#product", { fr: "Voir les produits", en: "See the products" }], ["/projets/markodience/", { fr: "Exemple : Markodience", en: "Example: Markodience" }]],
   },
   {
     h: { fr: "Le mouvement", en: "The motion" },
     p: { fr: "Vous avez un message à faire passer sur les réseaux. Vous repartez avec un film, un motion design ou une série de carrousels.", en: "You have a message to share on social media. You get a film, a motion design piece or a carousel series." },
     img: "/images/projects/skill-social.jpg",
+    prices: [{ l: { fr: "Prix selon la durée, devis gratuit", en: "Price depends on length, free quote" } }],
     links: [["/projets/#motion", { fr: "Voir les vidéos", en: "See the videos" }], ["/design-graphique/#carrousels", { fr: "Voir les carrousels", en: "See the carousels" }]],
   },
 ];
