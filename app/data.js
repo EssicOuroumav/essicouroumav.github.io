@@ -26,51 +26,25 @@ export const categories = ["web", "uiux", "motion", "branding", "print"];
 export const offers = { brand: ["branding", "print"], product: ["web", "uiux"], motion: ["motion"] };
 export const offerOf = (category) => Object.keys(offers).find((o) => offers[o].includes(category));
 
-export const services = [
+// Les trois offres de l'accueil (« Mes trois offres ») : titre, texte, image et liens.
+export const offerCards = [
   {
-    key: "graphic",
-    title: { fr: "Design graphique", en: "Graphic design" },
-    desc: {
-      fr: "Affiches, flyers, carrousels et supports print qui captent l'attention et respectent votre identité.",
-      en: "Posters, flyers, carousels and print materials that grab attention and stay true to your identity.",
-    },
-    image: "/images/projects/skill-design.jpg",
+    h: { fr: "La marque", en: "The brand" },
+    p: { fr: "Vous lancez une activité, ou votre image ne vous ressemble plus. Vous repartez avec un logo, une charte et vos supports imprimés.", en: "You are launching a business, or your image no longer fits. You get a logo, guidelines and your printed materials." },
+    img: "/images/projects/skill-design.jpg",
+    links: [["/design-graphique/", { fr: "Voir les visuels", en: "See the visuals" }], ["/projets/#brand", { fr: "Voir les identités", en: "See the identities" }]],
   },
   {
-    key: "uiux",
-    title: { fr: "Design UI/UX", en: "UI/UX design" },
-    desc: {
-      fr: "Des interfaces claires et évolutives pour applications mobiles, tableaux de bord et sites web, conçues sur Figma.",
-      en: "Clear, scalable interfaces for mobile apps, dashboards and websites, designed in Figma.",
-    },
-    image: "/images/projects/coupure-af.jpg",
+    h: { fr: "Le produit", en: "The product" },
+    p: { fr: "Vous voulez vendre, informer ou gérer en ligne. Vous repartez avec un site ou une application, conçu, développé et mis en ligne.", en: "You want to sell, inform or manage online. You get a website or app, designed, built and launched." },
+    img: "/images/projects/aquapay-app.jpg",
+    links: [["/projets/#product", { fr: "Voir les produits", en: "See the products" }], ["/projets/markodience/", { fr: "Exemple : Markodience", en: "Example: Markodience" }]],
   },
   {
-    key: "web",
-    title: { fr: "Sites et applications web", en: "Web design & development" },
-    desc: {
-      fr: "Sites et applications web rapides, du design au déploiement, développés avec l'IA (Claude Code).",
-      en: "Fast websites and web apps, from design to deployment, built with AI (Claude Code).",
-    },
-    image: "/images/projects/markodience-site.jpg",
-  },
-  {
-    key: "motion",
-    title: { fr: "Motion design & vidéo", en: "Motion design & video" },
-    desc: {
-      fr: "Vidéos promotionnelles, motion design et titres animés montés sur DaVinci Resolve.",
-      en: "Promotional videos, motion design and animated titles edited in DaVinci Resolve.",
-    },
-    image: "/videos/civart.jpg",
-  },
-  {
-    key: "social",
-    title: { fr: "Gestion des réseaux sociaux", en: "Social media management" },
-    desc: {
-      fr: "Ligne éditoriale, publications, animation de communauté et suivi des performances (Meta Business Suite).",
-      en: "Editorial planning, publishing, community management and performance tracking (Meta Business Suite).",
-    },
-    image: "/images/projects/skill-social.jpg",
+    h: { fr: "Le mouvement", en: "The motion" },
+    p: { fr: "Vous avez un message à faire passer sur les réseaux. Vous repartez avec un film, un motion design ou une série de carrousels.", en: "You have a message to share on social media. You get a film, a motion design piece or a carousel series." },
+    img: "/images/projects/skill-social.jpg",
+    links: [["/projets/#motion", { fr: "Voir les vidéos", en: "See the videos" }], ["/design-graphique/#carrousels", { fr: "Voir les carrousels", en: "See the carousels" }]],
   },
 ];
 

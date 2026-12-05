@@ -198,6 +198,20 @@ const tests = {
     const show = [...home.matchAll(/<p class="show-proof"><b>([\s\S]*?)<\/b>/g)].map((m) => strip(m[1]));
     if (show.some((v) => /3 jours/.test(v))) fail("t4", "« 3 jours » encore en titre dans les projets phares");
   },
+  t5() {
+    const data = readFileSync("app/data.js", "utf8");
+    if (/export const services\b/.test(data)) fail("t5", "app/data.js exporte encore l'ancien tableau `services`");
+    if (!/export const offerCards\b/.test(data)) fail("t5", "app/data.js doit exporter les trois offres (`offerCards`)");
+    const home = readFileSync("app/components/Home.js", "utf8");
+    if (/const pillars\s*=/.test(home)) fail("t5", "les offres sont encore écrites en dur dans Home.js");
+    if (!/offerCards/.test(home)) fail("t5", "Home.js doit lire `offerCards` depuis data.js");
+    const dict = readFileSync("app/dict.js", "utf8");
+    for (const k of ["skillsP", "skillsH", "skillsKicker", "servicesLabel"]) if (new RegExp(`\\b${k}:`).test(dict)) fail("t5", `texte inutilisé encore dans dict.js : ${k}`);
+    // Affichage identique à avant (section capturée avant le changement).
+    const now = (page("").match(/<div class="pillars">[\s\S]*?<\/section>/) || [""])[0];
+    const before = readFileSync("tests/fixtures/offres.html", "utf8");
+    if (now !== before) fail("t5", "la section « Mes trois offres » a changé à l'écran");
+  },
 };
 
 for (const [id, run] of Object.entries(tests)) if (!only || only === id) run();
