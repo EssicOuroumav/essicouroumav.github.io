@@ -1,6 +1,6 @@
 "use client";
 import { ArrowRight } from "lucide-react";
-import { offerOf, projects, tools } from "../data";
+import { offerCards, offerOf, projects, tools } from "../data";
 import { proofs, showcase, caseStudies } from "../stories";
 import { themeVars } from "../themes";
 import { useLang } from "../i18n";
@@ -88,26 +88,6 @@ export function Showcase() {
   );
 }
 
-const pillars = [
-  {
-    h: { fr: "La marque", en: "The brand" },
-    p: { fr: "Vous lancez une activité, ou votre image ne vous ressemble plus. Vous repartez avec un logo, une charte et vos supports imprimés.", en: "You are launching a business, or your image no longer fits. You get a logo, guidelines and your printed materials." },
-    img: "/images/projects/skill-design.jpg",
-    links: [["/design-graphique/", { fr: "Voir les visuels", en: "See the visuals" }], ["/projets/#brand", { fr: "Voir les identités", en: "See the identities" }]],
-  },
-  {
-    h: { fr: "Le produit", en: "The product" },
-    p: { fr: "Vous voulez vendre, informer ou gérer en ligne. Vous repartez avec un site ou une application, conçu, développé et mis en ligne.", en: "You want to sell, inform or manage online. You get a website or app, designed, built and launched." },
-    img: "/images/projects/aquapay-app.jpg",
-    links: [["/projets/#product", { fr: "Voir les produits", en: "See the products" }], ["/projets/markodience/", { fr: "Exemple : Markodience", en: "Example: Markodience" }]],
-  },
-  {
-    h: { fr: "Le mouvement", en: "The motion" },
-    p: { fr: "Vous avez un message à faire passer sur les réseaux. Vous repartez avec un film, un motion design ou une série de carrousels.", en: "You have a message to share on social media. You get a film, a motion design piece or a carousel series." },
-    img: "/images/projects/skill-social.jpg",
-    links: [["/projets/#motion", { fr: "Voir les vidéos", en: "See the videos" }], ["/design-graphique/#carrousels", { fr: "Voir les carrousels", en: "See the carousels" }]],
-  },
-];
 
 export function Pillars() {
   const { t, tr } = useLang();
@@ -115,7 +95,7 @@ export function Pillars() {
     <section id="skills" className="sec">
       <SectionHead index={1} kicker={t.pillKicker} title={t.pillH} intro={t.pillP} />
       <div className="pillars">
-        {pillars.map((x) => (
+        {offerCards.map((x) => (
           <article key={x.h.fr} className="pcard pillar">
             <div className="pcard-media">
               <img src={withBase(x.img)} alt="" width="1600" height="1000" loading="lazy" />
