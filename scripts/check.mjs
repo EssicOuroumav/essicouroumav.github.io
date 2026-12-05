@@ -70,12 +70,36 @@ if (!existsSync(OUT)) {
   // Une page détail par projet.
   for (const p of data.projects) if (!existsSync(join(OUT, "projets", p.key, "index.html"))) fail(`page détail absente : projets/${p.key}/`);
 
+  // Données structurées : JSON-LD valide partout, une fiche CreativeWork par page projet.
+  const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  for (const p of data.projects) {
+    const f = join(OUT, "projets", p.key, "index.html");
+    if (!existsSync(f)) continue;
+    const works = ld(readFileSync(f, "utf8")).filter((b) => {
+      try {
+        return JSON.parse(b)["@type"] === "CreativeWork";
+      } catch {
+        return false;
+      }
+    });
+    if (!works.length) fail(`fiche CreativeWork (JSON-LD) absente : projets/${p.key}/`);
+  }
+
   for (const f of files) {
     if (/\.(mp4|webm)$/.test(f) && statSync(f).size > 5 * 1024 * 1024) fail(`vidéo trop lourde (> 5 Mo) : ${f}`);
     if (f.endsWith(".map")) fail(`source map publiée : ${f}`);
     if (!/\.(html|txt|xml|js|css|json|vcf)$/.test(f)) continue;
     const text = readFileSync(f, "utf8");
     for (const [re, label] of forbidden) if (re.test(text)) fail(`${label} trouvé dans ${f}`);
+    if (f.endsWith(".html")) {
+      for (const b of ld(text)) {
+        try {
+          JSON.parse(b);
+        } catch {
+          fail(`JSON-LD invalide dans ${f}`);
+        }
+      }
+    }
     if (/\.(html|txt)$/.test(f)) {
       const visible = text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "");
       const m = visible.match(emoji);

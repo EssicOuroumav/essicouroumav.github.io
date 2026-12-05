@@ -3,6 +3,7 @@ import ProjectDetail from "../../components/ProjectDetail";
 import { Contact, Footer } from "../../components/Sections";
 import { Cursor, Motion, WhatsAppFloat } from "../../components/ui";
 import { SITE_URL, projects } from "../../data";
+import { ldJson, projectJsonLd } from "../../seo";
 
 // Une page statique par projet (export GitHub Pages).
 export function generateStaticParams() {
@@ -27,8 +28,10 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { slug } = await params;
+  const p = projects.find((x) => x.key === slug);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(projectJsonLd(p))} />
       <Motion />
       <Cursor />
       <Header />

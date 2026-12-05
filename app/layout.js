@@ -7,9 +7,9 @@ const poppins = Poppins({ subsets: ["latin"], display: "swap", weight: ["400", "
 const poppinsItalic = Poppins({ subsets: ["latin"], display: "swap", weight: "800", style: "italic", variable: "--font-italic", preload: false });
 const mono = JetBrains_Mono({ subsets: ["latin"], display: "swap", weight: ["400", "500"], variable: "--font-mono" });
 
-const title = "Cisse Vamourou · Designer produit · développement agentique";
+const title = "Cisse Vamourou · Designer produit · développement agentique · Abidjan";
 const description =
-  "Portfolio de Cisse Vamourou, designer produit et développement agentique à Abidjan : je conçois vos sites et applications, puis je les construis avec des agents IA que je dirige. Aussi identité visuelle et motion design.";
+  "Cisse Vamourou, designer produit et développement agentique à Abidjan : création de site web et d'application mobile, conçus puis construits avec des agents IA que je dirige. Aussi identité visuelle, logo et motion design en Côte d'Ivoire.";
 
 export const metadata = {
   title,

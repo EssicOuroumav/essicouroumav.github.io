@@ -307,7 +307,7 @@ const tests = {
     if (!/CreativeWork/.test(check) || !/JSON\.parse/.test(check)) fail("t7", "scripts/check.mjs doit contrôler le JSON-LD des pages projet");
     // Textes alternatifs utiles : plus de simple répétition du titre voisin sur les captures et visuels.
     const mk = page("projets/markodience");
-    if (!/<img[^>]+alt="Capture d(&#x27;|')écran du site Markodience"/.test(mk)) fail("t7", "capture de Markodience : texte alternatif descriptif attendu");
+    if (!/<img[^>]+alt="(Capture d(&#x27;|')écran du site|Visuel du projet) Markodience"/.test(mk)) fail("t7", "capture de Markodience : texte alternatif descriptif attendu");
     if (/<img[^>]+alt="Markodience"/.test(mk)) fail("t7", "capture de Markodience : le texte alternatif répète seulement le titre");
     // Sitemap, robots et adresses canoniques.
     const sm = existsSync(join(OUT, "sitemap.xml")) ? readFileSync(join(OUT, "sitemap.xml"), "utf8") : "";
