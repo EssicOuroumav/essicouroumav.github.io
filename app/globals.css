@@ -3336,3 +3336,16 @@ main {
     transition: none;
   }
 }
+
+/* Nature de chaque preuve (Client, En service, En ligne, Projet personnel) */
+.proofs .proof-status {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--hero-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
