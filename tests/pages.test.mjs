@@ -324,6 +324,28 @@ const tests = {
     if (!/Sitemap: https:\/\/essicouroumav\.github\.io\/sitemap\.xml/.test(rb)) fail("t7", "robots.txt sans lien vers le sitemap");
     if (!/<link rel="canonical" href="https:\/\/essicouroumav\.github\.io\/"/.test(home)) fail("t7", "adresse canonique de l'accueil modifiée");
   },
+  t8() {
+    const k = projects.find((x) => x.key === "kateni");
+    if (!k) return fail("t8", "projet Kateni introuvable");
+    const banned = /cotes|odds|\bparis\b|betting|prédiction de matchs|match prediction/i;
+    const flat = JSON.stringify({ t: k.title, d: k.desc, g: k.tags });
+    if (banned.test(flat)) fail("t8", `Kateni (data.js) parle encore de paris : ${flat.match(banned)[0]}`);
+    const html = page("projets/kateni");
+    const visible = html.replace(/<script[\s\S]*?<\/script>/g, (m) => (/ld\+json/.test(m) ? m : ""));
+    if (banned.test(visible)) fail("t8", `/projets/kateni/ contient encore « ${visible.match(banned)[0]} »`);
+    const list = page("projets");
+    const card = (list.match(/<article[^>]*>(?:(?!<\/article>)[\s\S])*Kateni[\s\S]*?<\/article>/) || [""])[0];
+    if (banned.test(card)) fail("t8", "la carte Kateni de /projets/ parle encore de paris");
+    const fr = k.desc.fr.toLowerCase();
+    for (const w of ["analyse de données", "statistiques", "visualisation", "python", "streamlit"]) if (!fr.includes(w)) fail("t8", `description FR : « ${w} » attendu`);
+    const en = k.desc.en.toLowerCase();
+    for (const w of ["data analysis", "statistics", "visuali", "python", "streamlit"]) if (!en.includes(w)) fail("t8", `description EN : « ${w} » attendu`);
+    const tag = (t, l) => (typeof t === "object" ? t[l] : t);
+    const want = { fr: ["Python", "Analyse de données", "Data visualisation"], en: ["Python", "Data analysis", "Data visualisation"] };
+    for (const l of ["fr", "en"]) if (JSON.stringify(k.tags.map((t) => tag(t, l))) !== JSON.stringify(want[l])) fail("t8", `étiquettes ${l} attendues : ${want[l].join(", ")}`);
+    if (k.image !== "/images/projects/kateni.jpg" || k.links.github !== "https://github.com/EssicOuroumav/kateni") fail("t8", "capture ou lien de code de Kateni modifié");
+    if (!html.includes("Analyse de données")) fail("t8", "/projets/kateni/ n'affiche pas l'étiquette « Analyse de données »");
+  },
 };
 
 for (const [id, run] of Object.entries(tests)) if (!only || only === id) run();

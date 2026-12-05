@@ -96,7 +96,7 @@ export function GlassCard({ p, active = false }) {
         <p className="pcard-desc">{tr(p.desc)}</p>
         <ul className="pcard-tags">
           {p.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
+            <li key={tr(tag)}>{tr(tag)}</li>
           ))}
         </ul>
         <div className="pcard-actions">

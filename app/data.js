@@ -307,10 +307,10 @@ export const projects = [
     image: "/images/projects/kateni.jpg",
     tint: "#A3111B",
     logo: "/images/logos/kateni.png",
-    tags: ["Python", "Streamlit", "Data"],
+    tags: ["Python", { fr: "Analyse de données", en: "Data analysis" }, "Data visualisation"],
     desc: {
-      fr: "Application d'analyse et de prédiction de matchs de football à partir des statistiques et des cotes.",
-      en: "Football match analysis and prediction app built on statistics and betting odds.",
+      fr: "Projet d'analyse de données sportives : collecte et nettoyage de statistiques de football, visualisation et modèles statistiques, en Python avec Streamlit.",
+      en: "Sports data analysis project: collecting and cleaning football statistics, visualisation and statistical models, in Python with Streamlit.",
     },
     links: { github: "https://github.com/EssicOuroumav/kateni" },
   },
