@@ -6,6 +6,7 @@ import { join } from "node:path";
 
 const { dict } = await import("../app/dict.js");
 const { projects } = await import("../app/data.js");
+const dataMod = await import("../app/data.js");
 
 const OUT = "out";
 const only = process.argv[2];
@@ -385,6 +386,58 @@ const tests = {
     if (!/<img[^>]+cisse-cutout\.webp[^>]+fetchPriority="high"|<img[^>]+fetchPriority="high"[^>]+cisse-cutout/i.test(home)) fail("t9", "portrait du haut sans fetchpriority=high");
     const pill = (home.match(/<div class="pillars">[\s\S]*?<\/section>/) || [""])[0];
     if (/<img(?![^>]*loading="lazy")[^>]*>/.test(pill)) fail("t9", "image des offres sans loading=lazy");
+  },
+  t12() {
+    const { profile } = dataMod;
+    const PERSO = "2250777543648", CIV = "2250710571670", MAIL = "vamourou.ciisse@gmail.com";
+    if (profile.email !== MAIL) fail("t12", `profile.email vaut ${profile.email}`);
+    const phones = profile.phones || [];
+    const p1 = phones.find((p) => p.number === `+${PERSO}`), p2 = phones.find((p) => p.number === `+${CIV}`);
+    if (!p1 || p1.label?.fr !== "Personnel" || p1.label?.en !== "Personal") fail("t12", "profile.phones : numéro personnel +225 07 77 54 36 48 libellé Personnel / Personal attendu");
+    if (!p2 || p2.label?.fr !== "Civ'Art" || p2.label?.en !== "Civ'Art") fail("t12", "profile.phones : numéro Civ'Art +225 07 10 57 16 70 libellé Civ'Art attendu");
+    if (p1?.display !== "+225 07 77 54 36 48" || p2?.display !== "+225 07 10 57 16 70") fail("t12", "affichage des numéros (display) inattendu");
+    // E-mail et numéros écrits une seule fois dans le code
+    const srcs = [];
+    const walk = (d) => readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(join(d, e.name)) : /\.(js|mjs)$/.test(e.name) && srcs.push(join(d, e.name))));
+    walk("app");
+    const count = (re) => srcs.reduce((n, f) => n + (readFileSync(f, "utf8").match(re) || []).length, 0);
+    if (count(/vamourou\.ciisse@gmail\.com/g) !== 1) fail("t12", "l'e-mail doit être écrit une seule fois dans app/ (profile.email)");
+    if (count(/0777543648/g) !== 1 || count(/0710571670/g) !== 1) fail("t12", "chaque numéro doit être écrit une seule fois dans app/ (profile.phones)");
+    if (existsSync("public/contact/cisse-vamourou.vcf")) fail("t12", "la vCard doit être produite depuis profile, pas écrite à la main dans public/");
+    // Pages : contact et pied de page de l'accueil, mentions légales
+    const home = page("");
+    for (const [n, lab] of [[PERSO, "Personnel"], [CIV, "Civ&#x27;Art|Civ'Art"]]) {
+      const contact = (home.match(/<section id="contact"[\s\S]*?<\/section>/) || [""])[0];
+      const foot = (home.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
+      for (const [zone, html] of [["contact", contact], ["pied de page", foot]]) {
+        const m = html.match(new RegExp(`<a[^>]+href="https://wa\\.me/${n}"[^>]*>([\\s\\S]*?)</a>`));
+        if (!m) fail("t12", `accueil ${zone} : lien wa.me/${n} absent`);
+        else if (!new RegExp(lab).test(m[1])) fail("t12", `accueil ${zone} : lien wa.me/${n} sans libellé ${lab}`);
+      }
+    }
+    const legal = page("mentions-legales");
+    for (const d of ["+225 07 77 54 36 48", "+225 07 10 57 16 70", MAIL]) if (!legal.includes(d)) fail("t12", `mentions légales : ${d} absent`);
+    if (!/Personnel/.test(legal) || !/Civ(&#x27;|')Art/.test(legal)) fail("t12", "mentions légales : libellés des numéros absents");
+    // vCard
+    const vcf = existsSync(join(OUT, "contact/cisse-vamourou.vcf")) ? readFileSync(join(OUT, "contact/cisse-vamourou.vcf"), "utf8") : "";
+    if (!vcf) fail("t12", "vCard absente de out/contact/");
+    if (!new RegExp(`TEL;[^:]*:\\+${PERSO}`).test(vcf) || !new RegExp(`TEL;[^:]*:\\+${CIV}`).test(vcf)) fail("t12", "vCard : les deux numéros sont attendus");
+    if (!vcf.includes(`EMAIL:${MAIL}`)) fail("t12", "vCard : e-mail absent");
+    // JSON-LD
+    const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("");
+    if (!ld.includes(`+${PERSO}`) || !ld.includes(`+${CIV}`) || !ld.includes(MAIL)) fail("t12", "JSON-LD de l'accueil : e-mail et deux numéros attendus");
+    // Boutons de devis : numéro personnel inchangé
+    for (const cls of ["nx-quote-mobile", "nx-quote", "offer-quote", "btn yellow"]) {
+      const m = home.match(new RegExp(`<a class="${cls}" href="([^"]+)"`));
+      if (!m || !m[1].startsWith(`https://wa.me/${PERSO}?text=`)) fail("t12", `bouton ${cls} : numéro personnel attendu`);
+    }
+    // Journal
+    const log = readFileSync("docs/PROGRESS.md", "utf8");
+    const tail = log.slice(log.lastIndexOf("positionnement-mobile"));
+    if (!log.includes("positionnement-mobile") || !/Markodience/.test(tail) || !/Designer produit · développement agentique/.test(tail) || !/services/.test(tail)) fail("t12", "docs/PROGRESS.md : section du lot positionnement-mobile avec Markodience à la une, le nouveau titre et le tableau services retiré");
+    // Contrôle des anciennes valeurs dans scripts/check.mjs
+    const check = readFileSync("scripts/check.mjs", "utf8");
+    if (!/profile\.phones/.test(check) || !/profile\.email/.test(check)) fail("t12", "scripts/check.mjs doit refuser tout e-mail ou numéro autre que ceux de profile");
   },
 };
 
