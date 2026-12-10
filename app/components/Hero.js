@@ -4,9 +4,11 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { profile, projects } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
+import { responsive } from "../images";
 import { projectTarget } from "./ProjectCard";
+import { BrandIcon } from "./ui";
 
-const spotlight = projects.find((p) => p.key === "obraise") || projects[0];
+const spotlight = projects.find((p) => p.key === "markodience") || projects[0];
 
 // Le portrait s'incline légèrement vers le pointeur (valeurs lissées, écrites en variables CSS).
 function usePointerTilt(rootRef) {
@@ -48,6 +50,10 @@ export default function Hero() {
       <p className="nx-headline">
         {t.heroSmallL} <b>{t.heroRole}</b>
       </p>
+      <a className="nx-quote-mobile" href={`${profile.whatsapp}?text=${encodeURIComponent(t.quoteMsg)}`} target="_blank" rel="noopener noreferrer">
+        <BrandIcon name="whatsapp" size={18} color="currentColor" /> {t.quote}
+        <span className="sr-only"> {t.newTab}</span>
+      </a>
 
       <div className="nx-portrait" aria-hidden="true">
         {/* Décor « digital » : grille de points et cadre de sélection façon Figma autour du portrait */}
@@ -99,7 +105,7 @@ export default function Hero() {
         <div className="nx-right">
           <article className="nx-spot">
             <p className="nx-spot-label">{t.spotlight}</p>
-            <img src={withBase(spotlight.image)} alt="" width="1600" height="1200" />
+            <img src={withBase(spotlight.image)} alt="" {...responsive(spotlight.image)} width="1600" height="1200" />
             <h2>{tr(spotlight.title)}</h2>
             <p className="nx-spot-sub">{tr(spotlight.client)}</p>
             <a className="nx-spot-btn" {...projectTarget(spotlight)} data-cursor="view">

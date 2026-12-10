@@ -7,6 +7,7 @@ import { designCategories } from "../designs";
 import { tints } from "../tints";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
+import { responsive } from "../images";
 import { GlassCard, ProjectVisual, detailHref, projectLinks } from "./ProjectCard";
 
 const designItems = new Map(designCategories.flatMap((c) => c.items).map((it) => [it.src, it]));
@@ -67,7 +68,7 @@ export default function ProjectDetail({ slug }) {
           <h2>{t.toolsUsed}</h2>
           <ul className="pcard-tags">
             {p.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
+              <li key={tr(tag)}>{tr(tag)}</li>
             ))}
           </ul>
           {(links.length > 0 || !study?.gallery) && <h2>{t.projectLinks}</h2>}
@@ -141,7 +142,7 @@ export default function ProjectDetail({ slug }) {
                   const it = typeof g === "string" ? designItems.get(g) : g;
                   return (
                     <li key={it.src}>
-                      <img src={withBase(it.src)} alt={tr(it.title)} width={it.w} height={it.h} loading="lazy" />
+                      <img src={withBase(it.src)} alt={tr(it.title)} {...responsive(it.src)} width={it.w} height={it.h} loading="lazy" />
                       <span>{tr(it.title)}</span>
                     </li>
                   );

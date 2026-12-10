@@ -5,6 +5,7 @@ import { profile } from "../data";
 import { caseStudies } from "../stories";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
+import { responsive } from "../images";
 import { BrandIcon, LoopVideo } from "./ui";
 
 const host = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -16,6 +17,9 @@ export const projectTarget = (p) => (p.links.behance ? { href: p.links.behance, 
 
 // Visuel d'un projet selon son type (capture dans un navigateur, image, logo de marque ou vidéo).
 export function ProjectVisual({ p, title, hoverTarget, eager = false }) {
+  const { t, tr } = useLang();
+  // Texte alternatif utile : ce que montre le visuel, avec la description du projet.
+  const alt = (tpl) => `${tpl.replace("{x}", title)}${p.desc ? ` : ${tr(p.desc)}` : ""}`;
   if (p.visual === "video") {
     return (
       <div className="pv pv-video">
@@ -33,7 +37,7 @@ export function ProjectVisual({ p, title, hoverTarget, eager = false }) {
             <i />
             <span className="mono">{p.links.site ? host(p.links.site) : title}</span>
           </div>
-          <img src={withBase(p.image)} alt={title} loading={eager ? "eager" : "lazy"} width="1600" height="1000" />
+          <img src={withBase(p.image)} alt={alt(t.altSite)} {...responsive(p.image)} loading={eager ? "eager" : "lazy"} width="1600" height="1000" />
         </div>
       </div>
     );
@@ -47,7 +51,7 @@ export function ProjectVisual({ p, title, hoverTarget, eager = false }) {
   }
   return (
     <div className="pv pv-image">
-      <img src={withBase(p.image)} alt={title} loading={eager ? "eager" : "lazy"} width="1400" height="1094" />
+      <img src={withBase(p.image)} alt={alt(t.altVisual)} {...responsive(p.image)} loading={eager ? "eager" : "lazy"} width="1400" height="1094" />
     </div>
   );
 }
@@ -93,7 +97,7 @@ export function GlassCard({ p, active = false }) {
         <p className="pcard-desc">{tr(p.desc)}</p>
         <ul className="pcard-tags">
           {p.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
+            <li key={tr(tag)}>{tr(tag)}</li>
           ))}
         </ul>
         <div className="pcard-actions">

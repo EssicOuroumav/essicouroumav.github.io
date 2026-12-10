@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { dict } from "../app/dict.js";
 import * as data from "../app/data.js";
+import * as stories from "../app/stories.js";
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -36,6 +37,13 @@ walk(data, "data");
 const refs = JSON.stringify(data).match(/\/(images|videos)\/[^"]+/g) || [];
 for (const r of new Set(refs)) if (!existsSync(join("public", r))) fail(`fichier manquant : public${r}`);
 
+// Chaque image de projet ou d'étude de cas a sa version 640 px pour les téléphones (node scripts/images.mjs).
+const projectRefs = (JSON.stringify(data) + JSON.stringify(stories)).match(/\/images\/(projects|cases)\/[^"]+/g) || [];
+for (const r of new Set(projectRefs)) {
+  const s640 = r.replace(/\.(jpe?g|png|webp)$/, "-640.webp");
+  if (!existsSync(join("public", s640))) fail(`version 640 px absente (node scripts/images.mjs) : public${s640}`);
+}
+
 // 3. Dossier exporté.
 const OUT = "out";
 if (!existsSync(OUT)) {
@@ -61,6 +69,8 @@ if (!existsSync(OUT)) {
     [/0707725982|07 07 72 59 82/, "téléphone de la référence"],
     [/Kourouma/, "nom de la référence"],
     [/sk-ant-|ghp_|gho_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY/, "secret"],
+    // Ancien titre de profil, remplacé par « Designer produit · développement agentique ».
+    [/créateur de produits digitaux|creator of digital products/, "ancien titre de profil"],
   ];
   // Emoji et symboles typographiques utilisés comme icônes (règle : vraies icônes uniquement).
   const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}•✓✔×]/u;
@@ -68,16 +78,56 @@ if (!existsSync(OUT)) {
   // Une page détail par projet.
   for (const p of data.projects) if (!existsSync(join(OUT, "projets", p.key, "index.html"))) fail(`page détail absente : projets/${p.key}/`);
 
+  // Données structurées : JSON-LD valide partout, une fiche CreativeWork par page projet.
+  const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  for (const p of data.projects) {
+    const f = join(OUT, "projets", p.key, "index.html");
+    if (!existsSync(f)) continue;
+    const works = ld(readFileSync(f, "utf8")).filter((b) => {
+      try {
+        return JSON.parse(b)["@type"] === "CreativeWork";
+      } catch {
+        return false;
+      }
+    });
+    if (!works.length) fail(`fiche CreativeWork (JSON-LD) absente : projets/${p.key}/`);
+  }
+
   for (const f of files) {
     if (/\.(mp4|webm)$/.test(f) && statSync(f).size > 5 * 1024 * 1024) fail(`vidéo trop lourde (> 5 Mo) : ${f}`);
     if (f.endsWith(".map")) fail(`source map publiée : ${f}`);
-    if (!/\.(html|txt|xml|js|css|json)$/.test(f)) continue;
+    if (!/\.(html|txt|xml|js|css|json|vcf)$/.test(f)) continue;
     const text = readFileSync(f, "utf8");
     for (const [re, label] of forbidden) if (re.test(text)) fail(`${label} trouvé dans ${f}`);
+    if (f.endsWith(".html")) {
+      for (const b of ld(text)) {
+        try {
+          JSON.parse(b);
+        } catch {
+          fail(`JSON-LD invalide dans ${f}`);
+        }
+      }
+    }
     if (/\.(html|txt)$/.test(f)) {
       const visible = text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "");
       const m = visible.match(emoji);
       if (m) fail(`symbole ou emoji « ${m[0]} » dans ${f}`);
+    }
+  }
+}
+
+// Coordonnées : aucun e-mail ni numéro ivoirien autre que ceux de profile.email et profile.phones (anciennes valeurs).
+{
+  const okMail = data.profile.email.toLowerCase();
+  const okTel = new Set(data.profile.phones.map((ph) => ph.number.replace(/\D/g, "")));
+  const list = (d) => (existsSync(d) ? readdirSync(d, { recursive: true }).map((f) => join(d, String(f))) : []);
+  for (const f of [...list(OUT), ...list("public/contact")]) {
+    if (!/\.(html|txt|vcf|xml)$/.test(f) || !statSync(f).isFile()) continue;
+    const text = readFileSync(f, "utf8");
+    for (const m of text.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}/gi)) if (m[0].toLowerCase() !== okMail && !/\.(png|jpe?g|webp|svg)$/i.test(m[0])) fail(`e-mail inconnu « ${m[0]} » dans ${f}`);
+    for (const m of text.matchAll(/(?:\+|wa\.me\/|tel:)\s?225[\s.]?(?:\d[\s.]?){10}/g)) {
+      const digits = m[0].replace(/\D/g, "");
+      if (!okTel.has(digits)) fail(`numéro inconnu « ${m[0].trim()} » dans ${f}`);
     }
   }
 }

@@ -152,3 +152,14 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 ## v11.5 (2026-12-01) : PrixCI
 - APK PrixCI fabriqué sur une copie, installé sur le S21 ; captures sans réseau, position non accordée. Introduction de PrixCI refaite : chaque photo illustre son texte (prix embarqués, repères à Adjamé, signalement) ; crédits dans l'application.
 - Serveur PrixCI (Supabase, EssicOuroumav's Org) : projet en pause (2 projets actifs : gescom-test, Markodience).
+
+## v12 (2026-12-05) : positionnement
+- Titre de profil remplace : « Designer produit · developpement agentique » (FR) / « Product designer · agentic development » (EN). L'ancien titre de la v10.1 n'est plus utilise ; scripts/check.mjs echoue s'il revient dans out/.
+
+## v12.1 (2026-12-10) : lot positionnement-mobile
+- Titre : « Designer produit · développement agentique » (EN « Product designer · agentic development ») dans la page, le titre du site et la vCard. Le CV PDF garde l'ancien titre : à refaire par le propriétaire.
+- Projet à la une réel : Markodience (en ligne). Les mentions d'AquaPay « à la une » plus haut dans ce journal sont anciennes.
+- Offres : le tableau `services` de `app/data.js` est retiré ; les trois offres viennent de `offerCards` (titre, texte, image, liens, prix « à partir de » en FCFA, bouton Devis WhatsApp).
+- Kateni présenté comme un projet d'analyse de données (Python, Streamlit), plus comme du machine learning.
+- Téléphone : menu, bouton Devis dès le premier écran, images de projets en 640 px (`node scripts/images.mjs`), contrastes et zones à toucher de 24 px (`tests/layout.test.mjs`, Chrome sans fenêtre).
+- Coordonnées à un seul endroit (`profile` dans `app/data.js`) : Gmail conservé, deux numéros libellés Personnel et Civ'Art. Les boutons de devis gardent le numéro personnel. La vCard est produite au build (`app/contact/cisse-vamourou.vcf/route.js`) ; `scripts/check.mjs` refuse tout autre e-mail ou numéro.

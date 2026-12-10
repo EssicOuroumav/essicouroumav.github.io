@@ -406,7 +406,7 @@ export const caseStudies = {
 // Preuve propre à chaque projet : un fait vérifiable, jamais un résultat commercial inventé.
 export const proofs = {
   "markodience": { n: { fr: "En ligne", en: "Live" }, l: { fr: "et ouvert à l'inscription, formule gratuite comprise", en: "and open for sign-up, including a free plan" } },
-  "gescom": { n: { fr: "3 jours", en: "3 days" }, l: { fr: "entre le premier code (9 nov. 2026) et la mise en service (11 nov.)", en: "from first code (9 Nov 2026) to going live (11 Nov)" } },
+  "gescom": { n: { fr: "En service", en: "In use" }, l: { fr: "chez Civ'Art depuis novembre 2026, sur téléphone et ordinateur", en: "at Civ'Art since November 2026, on phone and desktop" } },
   "aquapay": { n: { fr: "1 parcours", en: "1 journey" }, l: { fr: "complet testé sur un vrai téléphone, avec paiement fictif", en: "full journey tested on a real phone with a sandbox payment" } },
   "ong-aicha": { n: { fr: "3 langues", en: "3 languages" }, l: { fr: "français, anglais et arabe, lu de droite à gauche", en: "French, English and Arabic, read right to left" } },
   "ivert": { n: { fr: "95 %", en: "95%" }, l: { fr: "de bonnes réponses sur 1 016 photos de test d'anacarde (86 % sur le cacao)", en: "correct answers on 1,016 cashew test photos (86% on cocoa)" } },
