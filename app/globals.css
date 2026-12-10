@@ -3608,99 +3608,6 @@ main {
   display: flex;
 }
 
-/* Cartes de preuves : étiquette et flèche en haut, chiffre clé, projet et détail alignés en bas */
-.proofs a {
-  display: flex;
-  flex-direction: column;
-  min-height: 260px;
-  padding: 22px 22px 24px;
-  border-radius: 26px;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.proofs a:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 26px 50px -32px rgba(60, 40, 120, 0.5);
-}
-
-.proofs .proof-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 0 26px;
-  font-size: inherit;
-  color: inherit;
-}
-
-.proofs .proof-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin: 0;
-  padding: 5px 12px 5px 10px;
-  background: var(--surface-2);
-  color: var(--ink);
-}
-
-.proofs .proof-status::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--dot, var(--accent));
-}
-
-.proofs [data-status="in-use"] { --dot: #1b8449; }
-.proofs [data-status="live"] { --dot: #2f7de1; }
-.proofs [data-status="volunteer"] { --dot: #d6457a; }
-.proofs [data-status="client"] { --dot: var(--accent); }
-
-.proofs .proof-arrow {
-  width: 38px;
-  height: 38px;
-  padding: 9px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  flex: none;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-.proofs a:hover .proof-arrow {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.proofs b {
-  font-size: clamp(26px, 2.3vw, 34px);
-  line-height: 1.08;
-}
-
-.proofs small {
-  margin: auto 0 4px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.proofs .proof-desc {
-  margin-top: 0;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-@media (max-width: 640px) {
-  .proofs a {
-    min-height: 0;
-  }
-
-  .proofs .proof-top {
-    margin-bottom: 18px;
-  }
-}
-
 /* Téléphone : la barre tient dans l'écran, la petite photo laisse la place au bouton Menu */
 @media (max-width: 600px) {
   .top-avatar {
@@ -3712,19 +3619,179 @@ main {
   }
 }
 
-/* Cartes de preuves sur téléphone : une par ligne, étiquette sur une seule ligne */
+/* Cartes de preuves : image du projet en tête (étiquette en verre et flèche posées dessus),
+   chiffre clé, projet et détail. Une couleur par nature de travail (--dot). */
+.proofs [data-status="in-use"] { --dot: #1b8449; }
+.proofs [data-status="live"] { --dot: #2f7de1; }
+.proofs [data-status="volunteer"] { --dot: #d6457a; }
+.proofs [data-status="client"] { --dot: #6f52cc; }
+
+.proofs ul {
+  gap: 18px;
+}
+
+.proofs a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 60% at 50% 115%, color-mix(in srgb, var(--dot, var(--accent)) 14%, transparent), transparent 70%),
+    var(--card);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 20px 40px -34px rgba(40, 28, 80, 0.45);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.proofs a:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--dot, var(--accent)) 45%, transparent);
+  box-shadow: 0 34px 60px -36px color-mix(in srgb, var(--dot, var(--accent)) 70%, transparent);
+}
+
+.proofs .proof-media {
+  position: relative;
+  display: block;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 21px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.proofs .proof-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.proofs .proof-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 8, 20, 0.28), transparent 38%, transparent 62%, rgba(10, 8, 20, 0.22));
+  pointer-events: none;
+}
+
+.proofs a:hover .proof-media img {
+  transform: scale(1.06);
+}
+
 .proofs .proof-status {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #141118;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
+}
+
+.proofs .proof-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot, var(--accent));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--accent)) 22%, transparent);
+}
+
+.proofs .proof-arrow {
+  position: absolute;
+  z-index: 1;
+  right: 10px;
+  bottom: 10px;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #141118;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s ease, color 0.35s ease;
+}
+
+.proofs a:hover .proof-arrow {
+  transform: rotate(45deg);
+  background: var(--dot, var(--accent));
+  color: #fff;
+}
+
+.proofs .proof-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin: 0;
+  padding: 20px 14px 14px;
+  font-size: inherit;
+  color: inherit;
+}
+
+.proofs b {
+  margin-bottom: 14px;
+  font-size: clamp(26px, 2.1vw, 32px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--accent-text);
+}
+
+.proofs small {
+  margin: auto 0 4px;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.proofs .proof-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+[data-theme="dark"] .proofs a {
+  box-shadow: 0 20px 40px -34px rgba(0, 0, 0, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proofs a,
+  .proofs .proof-media img,
+  .proofs .proof-arrow {
+    transition: none;
+  }
 }
 
 @media (max-width: 640px) {
   .proofs ul {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
   }
 
   .proofs a {
-    padding: 18px 18px 20px;
+    padding: 8px;
+  }
+
+  .proofs .proof-body {
+    padding: 16px 12px 12px;
   }
 
   .proofs b {
