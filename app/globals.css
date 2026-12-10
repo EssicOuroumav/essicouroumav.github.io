@@ -2979,6 +2979,12 @@ main {
   .nx-feats {
     display: none;
   }
+
+  /* La colonne de texte s'élargit : la pastille « </> » passe au-dessus du cadre pour ne plus couvrir l'accroche */
+  .nx-chip-code {
+    left: 21%;
+    top: -4%;
+  }
 }
 
 /* Tablette et mobile : le hero s'empile */
