@@ -129,13 +129,9 @@ const tests = {
       const v = decode((head.match(re) || [])[1] || "");
       if (!/designer produit/i.test(v) || !/agentique/i.test(v)) fail("t3", `${label} sans le nouveau titre : « ${v} »`);
     }
-    // Haut de l'accueil
-    const headline = (home.match(/<p class="nx-headline">([\s\S]*?)<\/p>/) || [])[1] || "";
-    const text = headline.replace(/<[^>]+>/g, "").replace(/<!-- -->/g, "").replace(/\s+/g, " ").trim();
-    if (text !== NEW_FR) fail("t3", `haut de l'accueil : « ${text} » au lieu de « ${NEW_FR} »`);
-    // Texte EN dans le dictionnaire
-    const dict = readFileSync("app/dict.js", "utf8");
-    if (!dict.includes("Product designer") || !dict.includes("agentic development")) fail("t3", "version EN « Product designer · agentic development » absente de dict.js");
+    // Haut de l'accueil : grand titre retiré à la demande du propriétaire (2026-12-10, trop de texte) ;
+    // il reste dans <title>, la description et les métadonnées contrôlées ci-dessus.
+    if (/class="nx-headline"/.test(home)) fail("t3", "le grand titre du haut de l'accueil doit rester retiré");
     // H1 et accroche : conception puis construction avec des agents IA, l'humain reste aux commandes
     const h1 = ((home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "").replace(/<[^>]+>/g, "");
     const lead = ((home.match(/<p class="nx-lead">([\s\S]*?)<\/p>/) || [])[1] || "").replace(/<[^>]+>/g, "");
