@@ -5,6 +5,7 @@ import { profile } from "../data";
 import { caseStudies } from "../stories";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
+import { responsive } from "../images";
 import { BrandIcon, LoopVideo } from "./ui";
 
 const host = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -36,7 +37,7 @@ export function ProjectVisual({ p, title, hoverTarget, eager = false }) {
             <i />
             <span className="mono">{p.links.site ? host(p.links.site) : title}</span>
           </div>
-          <img src={withBase(p.image)} alt={alt(t.altSite)} loading={eager ? "eager" : "lazy"} width="1600" height="1000" />
+          <img src={withBase(p.image)} alt={alt(t.altSite)} {...responsive(p.image)} loading={eager ? "eager" : "lazy"} width="1600" height="1000" />
         </div>
       </div>
     );
@@ -50,7 +51,7 @@ export function ProjectVisual({ p, title, hoverTarget, eager = false }) {
   }
   return (
     <div className="pv pv-image">
-      <img src={withBase(p.image)} alt={alt(t.altVisual)} loading={eager ? "eager" : "lazy"} width="1400" height="1094" />
+      <img src={withBase(p.image)} alt={alt(t.altVisual)} {...responsive(p.image)} loading={eager ? "eager" : "lazy"} width="1400" height="1094" />
     </div>
   );
 }

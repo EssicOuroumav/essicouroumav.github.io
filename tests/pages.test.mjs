@@ -212,7 +212,7 @@ const tests = {
     for (const k of ["skillsP", "skillsH", "skillsKicker", "servicesLabel"]) if (new RegExp(`\\b${k}:`).test(dict)) fail("t5", `texte inutilisé encore dans dict.js : ${k}`);
     // Affichage identique à avant (section capturée avant le changement).
     // Le bloc prix et devis (t6) est retiré avant comparaison.
-    const now = ((page("").match(/<div class="pillars">[\s\S]*?<\/section>/) || [""])[0]).replace(/<div class="offer-buy">[\s\S]*?<\/div>/g, "");
+    const now = ((page("").match(/<div class="pillars">[\s\S]*?<\/section>/) || [""])[0]).replace(/<div class="offer-buy">[\s\S]*?<\/div>/g, "").replace(/ srcSet="[^"]*" sizes="[^"]*"/g, "");
     const before = readFileSync("tests/fixtures/offres.html", "utf8");
     if (now !== before) fail("t5", "la section « Mes trois offres » a changé à l'écran");
   },
@@ -345,6 +345,46 @@ const tests = {
     for (const l of ["fr", "en"]) if (JSON.stringify(k.tags.map((t) => tag(t, l))) !== JSON.stringify(want[l])) fail("t8", `étiquettes ${l} attendues : ${want[l].join(", ")}`);
     if (k.image !== "/images/projects/kateni.jpg" || k.links.github !== "https://github.com/EssicOuroumav/kateni") fail("t8", "capture ou lien de code de Kateni modifié");
     if (!html.includes("Analyse de données")) fail("t8", "/projets/kateni/ n'affiche pas l'étiquette « Analyse de données »");
+  },
+  t9() {
+    // Largeur d'un WebP lue dans son en-tête (VP8, VP8L ou VP8X).
+    const webpWidth = (f) => {
+      const b = readFileSync(f);
+      const kind = b.toString("ascii", 12, 16);
+      if (kind === "VP8 ") return b.readUInt16LE(26) & 0x3fff;
+      if (kind === "VP8L") return 1 + (((b[22] & 0x3f) << 8) | b[21]);
+      if (kind === "VP8X") return 1 + b.readUIntLE(24, 3);
+      return 0;
+    };
+    const small = (src) => src.replace(/\.(jpe?g|png|webp)$/, "-640.webp");
+    for (const dir of ["images/projects", "images/cases"]) {
+      for (const f of readdirSync(join("public", dir)).filter((x) => !/-640\.webp$/.test(x))) {
+        const s640 = join("public", small(`${dir}/${f}`));
+        if (!existsSync(s640)) fail("t9", `version 640 px absente : ${s640}`);
+        else if (webpWidth(s640) !== 640) fail("t9", `${s640} : largeur ${webpWidth(s640)} au lieu de 640`);
+      }
+    }
+    // Chaque <img> de projet ou d'étude de cas a srcset (640w + taille d'origine) et sizes.
+    const pagesToCheck = ["", "projets", "projets/markodience", "projets/gescom"];
+    let seen = 0;
+    for (const pg of pagesToCheck) {
+      const html = page(pg);
+      for (const m of html.matchAll(/<img[^>]+src="(\/images\/(?:projects|cases)\/[^"]+)"[^>]*>/g)) {
+        seen++;
+        const tag = m[0];
+        const srcset = (tag.match(/srcSet="([^"]*)"|srcset="([^"]*)"/) || []).slice(1).find(Boolean) || "";
+        if (!srcset.includes(`${small(m[1])} 640w`)) fail("t9", `${pg || "accueil"} : ${m[1]} sans source 640w`);
+        if (!new RegExp(`${m[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} (1[0-9]{3}|[7-9][0-9]{2})w`).test(srcset)) fail("t9", `${pg || "accueil"} : ${m[1]} sans sa taille d'origine dans srcset`);
+        if (!/ sizes="[^"]+"/.test(tag)) fail("t9", `${pg || "accueil"} : ${m[1]} sans sizes`);
+      }
+    }
+    if (seen < 10) fail("t9", `trop peu d'images de projet contrôlées (${seen})`);
+    const check = readFileSync("scripts/check.mjs", "utf8");
+    if (!/-640\.webp/.test(check)) fail("t9", "scripts/check.mjs doit exiger la version 640 px des images de projet");
+    const home = page("");
+    if (!/<img[^>]+cisse-cutout\.webp[^>]+fetchPriority="high"|<img[^>]+fetchPriority="high"[^>]+cisse-cutout/i.test(home)) fail("t9", "portrait du haut sans fetchpriority=high");
+    const pill = (home.match(/<div class="pillars">[\s\S]*?<\/section>/) || [""])[0];
+    if (/<img(?![^>]*loading="lazy")[^>]*>/.test(pill)) fail("t9", "image des offres sans loading=lazy");
   },
 };
 

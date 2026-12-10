@@ -5,6 +5,7 @@ import { proofs, showcase, caseStudies } from "../stories";
 import { themeVars } from "../themes";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
+import { responsive } from "../images";
 import { SectionHead } from "./Sections";
 import { BrandIcon } from "./ui";
 import { ProjectVisual, detailHref } from "./ProjectCard";
@@ -99,7 +100,7 @@ export function Pillars() {
         {offerCards.map((x) => (
           <article key={x.h.fr} className="pcard pillar">
             <div className="pcard-media">
-              <img src={withBase(x.img)} alt="" width="1600" height="1000" loading="lazy" />
+              <img src={withBase(x.img)} alt="" {...responsive(x.img)} width="1600" height="1000" loading="lazy" />
             </div>
             <div className="pcard-body">
               <h3>{tr(x.h)}</h3>
