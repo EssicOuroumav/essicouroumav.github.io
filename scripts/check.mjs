@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { dict } from "../app/dict.js";
 import * as data from "../app/data.js";
+import * as stories from "../app/stories.js";
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -35,6 +36,13 @@ walk(data, "data");
 // Chaque image référencée par le contenu existe.
 const refs = JSON.stringify(data).match(/\/(images|videos)\/[^"]+/g) || [];
 for (const r of new Set(refs)) if (!existsSync(join("public", r))) fail(`fichier manquant : public${r}`);
+
+// Chaque image de projet ou d'étude de cas a sa version 640 px pour les téléphones (node scripts/images.mjs).
+const projectRefs = (JSON.stringify(data) + JSON.stringify(stories)).match(/\/images\/(projects|cases)\/[^"]+/g) || [];
+for (const r of new Set(projectRefs)) {
+  const s640 = r.replace(/\.(jpe?g|png|webp)$/, "-640.webp");
+  if (!existsSync(join("public", s640))) fail(`version 640 px absente (node scripts/images.mjs) : public${s640}`);
+}
 
 // 3. Dossier exporté.
 const OUT = "out";

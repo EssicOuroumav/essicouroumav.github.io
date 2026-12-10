@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { profile, projects } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
+import { responsive } from "../images";
 import { projectTarget } from "./ProjectCard";
 import { BrandIcon } from "./ui";
 
@@ -104,7 +105,7 @@ export default function Hero() {
         <div className="nx-right">
           <article className="nx-spot">
             <p className="nx-spot-label">{t.spotlight}</p>
-            <img src={withBase(spotlight.image)} alt="" width="1600" height="1200" />
+            <img src={withBase(spotlight.image)} alt="" {...responsive(spotlight.image)} width="1600" height="1200" />
             <h2>{tr(spotlight.title)}</h2>
             <p className="nx-spot-sub">{tr(spotlight.client)}</p>
             <a className="nx-spot-btn" {...projectTarget(spotlight)} data-cursor="view">

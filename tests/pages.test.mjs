@@ -212,7 +212,7 @@ const tests = {
     for (const k of ["skillsP", "skillsH", "skillsKicker", "servicesLabel"]) if (new RegExp(`\\b${k}:`).test(dict)) fail("t5", `texte inutilisé encore dans dict.js : ${k}`);
     // Affichage identique à avant (section capturée avant le changement).
     // Le bloc prix et devis (t6) est retiré avant comparaison.
-    const now = ((page("").match(/<div class="pillars">[\s\S]*?<\/section>/) || [""])[0]).replace(/<div class="offer-buy">[\s\S]*?<\/div>/g, "");
+    const now = ((page("").match(/<div class="pillars">[\s\S]*?<\/section>/) || [""])[0]).replace(/<div class="offer-buy">[\s\S]*?<\/div>/g, "").replace(/ srcSet="[^"]*" sizes="[^"]*"/g, "");
     const before = readFileSync("tests/fixtures/offres.html", "utf8");
     if (now !== before) fail("t5", "la section « Mes trois offres » a changé à l'écran");
   },
