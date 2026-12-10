@@ -116,6 +116,22 @@ if (!existsSync(OUT)) {
   }
 }
 
+// Coordonnées : aucun e-mail ni numéro ivoirien autre que ceux de profile.email et profile.phones (anciennes valeurs).
+{
+  const okMail = data.profile.email.toLowerCase();
+  const okTel = new Set(data.profile.phones.map((ph) => ph.number.replace(/\D/g, "")));
+  const list = (d) => (existsSync(d) ? readdirSync(d, { recursive: true }).map((f) => join(d, String(f))) : []);
+  for (const f of [...list(OUT), ...list("public/contact")]) {
+    if (!/\.(html|txt|vcf|xml)$/.test(f) || !statSync(f).isFile()) continue;
+    const text = readFileSync(f, "utf8");
+    for (const m of text.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}/gi)) if (m[0].toLowerCase() !== okMail && !/\.(png|jpe?g|webp|svg)$/i.test(m[0])) fail(`e-mail inconnu « ${m[0]} » dans ${f}`);
+    for (const m of text.matchAll(/(?:\+|wa\.me\/|tel:)\s?225[\s.]?(?:\d[\s.]?){10}/g)) {
+      const digits = m[0].replace(/\D/g, "");
+      if (!okTel.has(digits)) fail(`numéro inconnu « ${m[0].trim()} » dans ${f}`);
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`Contrôle : ${errors.length} problème(s)\n- ${errors.join("\n- ")}`);
   process.exit(1);

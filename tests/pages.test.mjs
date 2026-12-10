@@ -147,11 +147,11 @@ const tests = {
     const files = [];
     const list = (dir) => readdirSync(dir).forEach((n) => (statSync(join(dir, n)).isDirectory() ? list(join(dir, n)) : files.push(join(dir, n))));
     list(OUT);
-    for (const f of files.filter((f) => /\.(html|txt|js|xml|vcf)$/.test(f)).concat(["public/contact/cisse-vamourou.vcf", "README.md"])) {
+    for (const f of files.filter((f) => /\.(html|txt|js|xml|vcf)$/.test(f)).concat(["README.md"])) {
       const tx = readFileSync(f, "utf8");
       if (/créateur de produits digitaux|creator of digital products/.test(tx)) fail("t3", `ancien titre encore présent dans ${f}`);
     }
-    const vcf = readFileSync("public/contact/cisse-vamourou.vcf", "utf8");
+    const vcf = readFileSync(join(OUT, "contact/cisse-vamourou.vcf"), "utf8"); // produite depuis profile (t12)
     if (!/TITLE:Designer produit · développement agentique/.test(vcf)) fail("t3", "la vCard doit porter le nouveau titre");
     if (!readFileSync("README.md", "utf8").includes(NEW_FR)) fail("t3", "le README doit reprendre le nouveau titre");
     // Image de partage refaite, 1200 × 630

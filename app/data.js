@@ -6,11 +6,13 @@ export const SITE_URL = "https://essicouroumav.github.io";
 export const profile = {
   name: "Cisse Vamourou",
   email: "vamourou.ciisse@gmail.com",
-  whatsapp: "https://wa.me/2250777543648",
-  tel: "tel:+2250777543648",
+  // Deux numéros, chacun avec son libellé. Le premier (personnel) sert aux boutons de devis.
+  phones: [
+    { number: "+2250777543648", display: "+225 07 77 54 36 48", label: { fr: "Personnel", en: "Personal" } },
+    { number: "+2250710571670", display: "+225 07 10 57 16 70", label: { fr: "Civ'Art", en: "Civ'Art" } },
+  ],
   cv: "/cv/cv-cisse-vamourou.pdf",
   vcard: "/contact/cisse-vamourou.vcf",
-  whatsappLabel: "+225 07 77 54 36 48",
   civart: "https://linktr.ee/civart.ci",
   behance: "https://www.behance.net/essicouroumav",
   linkedin: "https://www.linkedin.com/in/cisse-vamourou-a5a689132/",
@@ -19,6 +21,10 @@ export const profile = {
   coords: "5.36° N · 4.01° W",
   timeZone: "Africa/Abidjan",
 };
+export const waLink = (phone) => `https://wa.me/${phone.number.slice(1)}`;
+// Numéro personnel : boutons « Devis gratuit » et « Envoyer sur WhatsApp » (comportement inchangé).
+profile.whatsapp = waLink(profile.phones[0]);
+profile.tel = `tel:${profile.phones[0].number}`;
 
 // Filtres de la grille de projets, dans l'ordre d'affichage.
 export const categories = ["web", "uiux", "motion", "branding", "print"];
