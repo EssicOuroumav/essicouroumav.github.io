@@ -180,7 +180,7 @@ const tests = {
     const items = [...sec.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
     if (items.length !== 4) fail("t4", `4 preuves attendues, ${items.length} trouvées`);
     const strip = (x) => x.replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ").trim();
-    const allowed = ["Client", "En service", "En ligne", "Projet personnel"];
+    const allowed = ["Client", "Bénévolat", "En service", "En ligne", "Projet personnel"]; // Bénévolat : ONG AICHA, choix du propriétaire (2026-12-10)
     const sources = (readFileSync("app/stories.js", "utf8") + readFileSync("app/data.js", "utf8")).toLowerCase();
     let delivered = 0;
     for (const it of items) {
