@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Download, Mail, Phone, UserPlus } from "lucide-react";
 
-import { certifications, journey, profile } from "../data";
+import { certifications, journey, profile, waLink } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { BrandIcon } from "./ui";
@@ -58,7 +58,7 @@ export function Journey() {
 }
 
 export function Contact() {
-  const { t } = useLang();
+  const { t, tr } = useLang();
   const [need, setNeed] = useState(0);
   const [when, setWhen] = useState(0);
   return (
@@ -107,6 +107,14 @@ export function Contact() {
               </a>
             </li>
           ))}
+          {profile.phones.map((ph) => (
+            <li key={ph.number}>
+              <a href={waLink(ph)} target="_blank" rel="noopener noreferrer">
+                <BrandIcon name="whatsapp" size={17} color="currentColor" /> {tr(ph.label)} · {ph.display}
+                <span className="sr-only"> {t.newTab}</span>
+              </a>
+            </li>
+          ))}
           {["linkedin", "behance"].map((k) => (
             <li key={k}>
               <a href={profile[k]} target="_blank" rel="noopener noreferrer">
@@ -122,7 +130,7 @@ export function Contact() {
 }
 
 export function Footer() {
-  const { t } = useLang();
+  const { t, tr } = useLang();
   return (
     <footer className="foot">
       <div className="foot-big" aria-hidden="true">
@@ -132,9 +140,11 @@ export function Footer() {
         <div>
           <h3 className="mono">{t.footContact}</h3>
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
-            {profile.whatsappLabel}
-          </a>
+          {profile.phones.map((ph) => (
+            <a key={ph.number} href={waLink(ph)} target="_blank" rel="noopener noreferrer">
+              {tr(ph.label)} · {ph.display}
+            </a>
+          ))}
         </div>
         <div>
           <h3 className="mono">{t.footSocial}</h3>

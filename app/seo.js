@@ -11,6 +11,8 @@ const person = {
   jobTitle: "Designer produit · développement agentique",
   url: `${SITE_URL}/`,
   image: `${SITE_URL}${profile.photo}`,
+  email: profile.email,
+  telephone: profile.phones[0].number,
   sameAs: [profile.linkedin, profile.behance],
   worksFor: { "@id": `${SITE_URL}/#civart` },
 };
@@ -28,6 +30,7 @@ export const homeJsonLd = {
       url: `${SITE_URL}/`,
       image: `${SITE_URL}/og.jpg`,
       founder: { "@id": `${SITE_URL}/#person` },
+      telephone: profile.phones[1].number,
       areaServed: { "@type": "Country", name: "Côte d'Ivoire" },
       address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
       priceRange: `${fcfa(Math.min(...amounts))} – ${fcfa(Math.max(...amounts))}`,
