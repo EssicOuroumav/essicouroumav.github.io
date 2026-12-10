@@ -26,6 +26,15 @@ export const waLink = (phone) => `https://wa.me/${phone.number.slice(1)}`;
 profile.whatsapp = waLink(profile.phones[0]);
 profile.tel = `tel:${profile.phones[0].number}`;
 
+// Bande défilante sous le haut de l'accueil : les métiers, en boucle.
+export const marqueeItems = [
+  { fr: "Design graphique", en: "Graphic design" },
+  { fr: "Design UI/UX", en: "UI/UX design" },
+  { fr: "Sites et applications web", en: "Web design & development" },
+  { fr: "Motion design & vidéo", en: "Motion design & video" },
+  { fr: "Gestion des réseaux sociaux", en: "Social media management" },
+];
+
 // Filtres de la grille de projets, dans l'ordre d'affichage.
 export const categories = ["web", "uiux", "motion", "branding", "print"];
 // Les trois offres, et les catégories qu'elles regroupent.

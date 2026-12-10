@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Download, Mail, Phone, UserPlus } from "lucide-react";
 
-import { certifications, journey, profile, waLink } from "../data";
+import { certifications, journey, marqueeItems, profile, waLink } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { BrandIcon } from "./ui";
@@ -54,6 +54,28 @@ export function Journey() {
         </aside>
       </div>
     </section>
+  );
+}
+
+// Bande défilante (décorative, masquée aux lecteurs d'écran) : deux copies pour une boucle sans saut.
+export function Marquee() {
+  const { tr } = useLang();
+  const items = [...marqueeItems, ...marqueeItems];
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee-track">
+        {[0, 1].map((copy) => (
+          <div className="marquee-group" key={copy}>
+            {items.map((s, i) => (
+              <span key={`${copy}-${i}`} className={i % 2 ? "outline" : ""}>
+                {tr(s)}
+                <i className="spark" />
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 

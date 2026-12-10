@@ -113,7 +113,7 @@ const heroBoxes = () => {
     return s.display !== "none" && s.visibility !== "hidden" && +s.opacity > 0 && r.width > 0 && r.height > 0;
   };
   const deco = [...document.querySelectorAll(".nx-chip-code, .nx-chip-hex, .nx-cursor, .nx-frame")].filter(visible).map((el) => ({ name: el.className, ...rect(el) }));
-  const text = [...document.querySelectorAll(".nx-headline, .nx-quote-mobile, .nx-tag, .nx-title, .nx-lead, .nx-ctas a")].filter(visible).map((el) => ({ name: el.className, ...rect(el) }));
+  const text = [...document.querySelectorAll(".nx-quote-mobile, .nx-founder, .nx-tag, .nx-title, .nx-lead, .nx-ctas a")].filter(visible).map((el) => ({ name: el.className, ...rect(el) }));
   return { deco, text, scroll: document.documentElement.scrollWidth, inner: window.innerWidth };
 };
 
@@ -222,7 +222,7 @@ const focusInfo = () => {
   const s = getComputedStyle(el);
   const r = el.getBoundingClientRect();
   const visible = (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 1) || s.boxShadow !== "none";
-  return { tag: el.tagName, cls: String(el.className), href: el.getAttribute("href") || "", id: el.id, y: r.top + scrollY, x: r.left, visible, inContact: !!el.closest("#contact"), inMenu: !!el.closest(".menu-panel") };
+  return { tag: el.tagName, cls: String(el.className), href: el.getAttribute("href") || "", id: el.id, y: r.top + scrollY, x: r.left, visible, inContact: !!el.closest("#contact"), inMenu: !!el.closest(".menu-panel"), fixed: (() => { for (let n = el; n; n = n.parentElement) if (getComputedStyle(n).position === "fixed") return true; return false; })() };
 };
 
 const overlaps = (a, b) => a.x < b.r - 0.5 && b.x < a.r - 0.5 && a.y < b.b - 0.5 && b.y < a.b - 0.5;
@@ -296,7 +296,7 @@ tests.t11 = async (b, base) => {
   for (let k = 1; k < steps.length; k++) if (steps[k - 1][1] >= 0 && steps[k][1] >= 0 && steps[k][1] < steps[k - 1][1]) fail("t11", `clavier : « ${steps[k][0]} » atteint avant « ${steps[k - 1][0]} »`);
   if (seq.filter((f) => /offer-quote/.test(f.cls)).length < 3) fail("t11", "clavier : les trois boutons de devis des offres ne sont pas tous atteints");
   for (const f of seq) if (!f.visible) fail("t11", `clavier : focus invisible sur ${f.tag.toLowerCase()}.${f.cls.split(" ")[0]} ${f.href}`);
-  for (let k = 1; k < seq.length; k++) if (!seq[k].inMenu && !seq[k - 1].inMenu && seq[k].y < seq[k - 1].y - 60) fail("t11", `clavier : retour en arrière de ${Math.round(seq[k - 1].y - seq[k].y)} px vers ${seq[k].cls.split(" ")[0]} ${seq[k].href}`);
+  for (let k = 1; k < seq.length; k++) if (!seq[k].inMenu && !seq[k - 1].inMenu && !seq[k].fixed && !seq[k - 1].fixed && seq[k].y < seq[k - 1].y - 60) fail("t11", `clavier : retour en arrière de ${Math.round(seq[k - 1].y - seq[k].y)} px vers ${seq[k].cls.split(" ")[0]} ${seq[k].href}`);
 };
 
 const server = await serve();

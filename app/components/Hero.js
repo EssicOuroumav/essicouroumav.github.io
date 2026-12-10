@@ -47,9 +47,6 @@ export default function Hero() {
 
   return (
     <section id="top" className="nx" ref={rootRef}>
-      <p className="nx-headline">
-        {t.heroSmallL} <b>{t.heroRole}</b>
-      </p>
       <a className="nx-quote-mobile" href={`${profile.whatsapp}?text=${encodeURIComponent(t.quoteMsg)}`} target="_blank" rel="noopener noreferrer">
         <BrandIcon name="whatsapp" size={18} color="currentColor" /> {t.quote}
         <span className="sr-only"> {t.newTab}</span>
@@ -80,6 +77,14 @@ export default function Hero() {
 
       <div className="nx-panel">
         <div className="nx-left">
+          <a className="nx-founder" href={profile.civart} target="_blank" rel="noopener noreferrer">
+            <img src={withBase("/images/civart-logo.jpg")} alt="" width="160" height="160" />
+            <span>
+              {t.founderPre} <b>Civ&apos;Art</b>
+              <small>{t.founderSub}</small>
+            </span>
+            <span className="sr-only"> {t.newTab}</span>
+          </a>
           <p className="nx-tag">
             <Sparkles size={16} aria-hidden="true" /> {t.status}
           </p>

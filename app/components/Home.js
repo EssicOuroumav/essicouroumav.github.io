@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { fcfa, offerCards, offerOf, profile, projects, tools } from "../data";
 import { proofs, showcase, caseStudies } from "../stories";
 import { themeVars } from "../themes";
@@ -31,11 +31,14 @@ export function Proofs() {
       <ul>
         {facts.map((f) => (
           <li key={f.l.fr}>
-            <a href={withBase(f.href)}>
-              <span className="proof-status">{tr(f.status)}</span>
-              <small>{tr(f.tag)}</small>
+            <a href={withBase(f.href)} data-status={f.status.en.toLowerCase().replace(/\s+/g, "-")}>
+              <span className="proof-top">
+                <span className="proof-status">{tr(f.status)}</span>
+                <ArrowUpRight className="proof-arrow" size={18} aria-hidden="true" />
+              </span>
               <b>{tr(f.n)}</b>
-              <span>{tr(f.l)}</span>
+              <small>{tr(f.tag)}</small>
+              <span className="proof-desc">{tr(f.l)}</span>
             </a>
           </li>
         ))}
