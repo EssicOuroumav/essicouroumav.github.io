@@ -163,3 +163,7 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - Kateni présenté comme un projet d'analyse de données (Python, Streamlit), plus comme du machine learning.
 - Téléphone : menu, bouton Devis dès le premier écran, images de projets en 640 px (`node scripts/images.mjs`), contrastes et zones à toucher de 24 px (`tests/layout.test.mjs`, Chrome sans fenêtre).
 - Coordonnées à un seul endroit (`profile` dans `app/data.js`) : Gmail conservé, deux numéros libellés Personnel et Civ'Art. Les boutons de devis gardent le numéro personnel. La vCard est produite au build (`app/contact/cisse-vamourou.vcf/route.js`) ; `scripts/check.mjs` refuse tout autre e-mail ou numéro.
+
+## v12.3 (2026-12-10) : CV et cartes de preuves
+- CV PDF refait avec le nouveau titre et les deux numéros ; sa source est maintenant gardée (`docs/cv/cv.html`), PDF refait par `node scripts/cv.mjs` (Chrome sans fenêtre, A4).
+- Accueil : bande défilante remise, grand titre retiré, pastille Civ'Art dans le panneau violet, en-tête en une pastille. Cartes de preuves avec l'image du projet, étiquette en verre et couleur par nature de travail.

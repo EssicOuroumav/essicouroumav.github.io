@@ -32,13 +32,16 @@ export function Proofs() {
         {facts.map((f) => (
           <li key={f.l.fr}>
             <a href={withBase(f.href)} data-status={f.status.en.toLowerCase().replace(/\s+/g, "-")}>
-              <span className="proof-top">
+              <span className="proof-media">
+                <img src={withBase(byKey.get(f.href.split("/")[2]).image)} alt="" loading="lazy" width="640" height="400" {...responsive(byKey.get(f.href.split("/")[2]).image, "(max-width: 640px) 100vw, 320px")} />
                 <span className="proof-status">{tr(f.status)}</span>
                 <ArrowUpRight className="proof-arrow" size={18} aria-hidden="true" />
               </span>
-              <b>{tr(f.n)}</b>
-              <small>{tr(f.tag)}</small>
-              <span className="proof-desc">{tr(f.l)}</span>
+              <span className="proof-body">
+                <b>{tr(f.n)}</b>
+                <small>{tr(f.tag)}</small>
+                <span className="proof-desc">{tr(f.l)}</span>
+              </span>
             </a>
           </li>
         ))}

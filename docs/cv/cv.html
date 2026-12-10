@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- Source du CV public (public/cv/cv-cisse-vamourou.pdf).
+     Refaire le PDF : node scripts/cv.mjs (Chrome sans fenêtre, A4).
+     Pas de date de naissance, nationalité, situation ni référence. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>CV · Cissé Vamourou</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 210mm;
+    height: 297mm;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.45;
+    color: #1d1a26;
+    display: grid;
+    grid-template-columns: 67mm 1fr;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  aside {
+    background: #2a1f55;
+    color: #fff;
+    padding: 11mm 8mm 10mm;
+  }
+  .photo {
+    display: block;
+    width: 36mm;
+    height: 36mm;
+    margin: 0 auto 9mm;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  aside h2 {
+    margin: 6mm 0 2.4mm;
+    font-size: 9.5pt;
+    letter-spacing: 0.12em;
+    color: #c9bdf5;
+  }
+  aside h2:first-of-type { margin-top: 0; }
+  aside p { margin: 0 0 1.4mm; }
+  aside small { color: #c9bdf5; font-size: 8.5pt; }
+  main { padding: 13mm 11mm 10mm 11mm; }
+  h1 { margin: 0; font-size: 26pt; line-height: 1.1; letter-spacing: -0.01em; }
+  .role { margin: 2.4mm 0 3mm; font-size: 12pt; font-weight: 700; color: #6f52cc; }
+  .intro { margin: 0 0 5mm; }
+  main h2 {
+    margin: 6mm 0 2.6mm;
+    font-size: 9.5pt;
+    letter-spacing: 0.12em;
+    color: #6f52cc;
+  }
+  .job { margin-bottom: 4mm; }
+  .job-head { display: flex; justify-content: space-between; gap: 4mm; }
+  .job-head b { font-size: 10.5pt; }
+  .job-head span { color: #6b6578; font-weight: 600; white-space: nowrap; }
+  .where { margin: 0.4mm 0 1.2mm; color: #8a8496; }
+  .job p { margin: 0; }
+  .list p { margin: 0 0 1.6mm; }
+</style>
+</head>
+<body>
+<aside>
+  <img class="photo" src="../../public/images/cisse-avatar.jpg" alt="" />
+  <h2>CONTACT</h2>
+  <p>Abidjan, Côte d'Ivoire</p>
+  <p>+225 07 77 54 36 48 <small>(personnel)</small></p>
+  <p>+225 07 10 57 16 70 <small>(Civ'Art)</small></p>
+  <p>vamourou.ciisse@gmail.com</p>
+  <p>essicouroumav.github.io</p>
+  <p>behance.net/essicouroumav</p>
+
+  <h2>COMPÉTENCES</h2>
+  <p>Design produit et UI/UX</p>
+  <p>Développement agentique (Claude Code)</p>
+  <p>Sites et applications web et mobiles</p>
+  <p>Identité visuelle et design graphique</p>
+  <p>Motion design et vidéo</p>
+  <p>Planification éditoriale</p>
+  <p>Gestion de communautés</p>
+  <p>Suivi et reporting (Meta Business Suite)</p>
+
+  <h2>OUTILS</h2>
+  <p>Figma, Claude Code, Affinity, Canva, DaVinci Resolve, CapCut, Lovable, Microsoft 365</p>
+
+  <h2>LANGUES</h2>
+  <p>Français : courant</p>
+  <p>Anglais : moyen</p>
+
+  <h2>CENTRES D'INTÉRÊT</h2>
+  <p>Vie associative (bénévolat)</p>
+  <p>Nouvelles technologies</p>
+</aside>
+<main>
+  <h1>Cissé Vamourou</h1>
+  <p class="role">Designer produit · développement agentique</p>
+  <p class="intro">Je dessine l'interface, puis je la développe avec des agents IA (Claude Code) que je dirige et que je vérifie, jusqu'à la mise en ligne. Fondateur du studio Civ'Art à Abidjan, je crée aussi les identités visuelles et les vidéos qui accompagnent ces produits, et je gère depuis 2021 la communication digitale d'une ONG.</p>
+
+  <h2>EXPÉRIENCE</h2>
+  <div class="job">
+    <div class="job-head"><b>Fondateur</b><span>Aujourd'hui</span></div>
+    <p class="where">Civ'Art, studio créatif · Port-Bouët, Abidjan</p>
+    <p>Sites, applications, identités visuelles, vidéos et gestion des réseaux sociaux pour des marques, des ONG et des entrepreneurs.</p>
+  </div>
+  <div class="job">
+    <div class="job-head"><b>Designer graphique, motion designer et community manager</b><span>2021 – présent</span></div>
+    <p class="where">ONG AICHA (bénévole) · Port-Bouët, Abidjan</p>
+    <p>Affiches, carrousels et vidéos pour les campagnes de sensibilisation et de collecte de fonds. Gestion des communautés Facebook et Instagram, suivi des performances et appui à la communication institutionnelle.</p>
+  </div>
+  <div class="job">
+    <div class="job-head"><b>Assistant community manager</b><span>Fév. – avr. 2023</span></div>
+    <p class="where">Web Services · Yopougon, Abidjan</p>
+    <p>Promotion de l'image de marque, animation de communautés, analyse des audiences et veille de l'e-réputation.</p>
+  </div>
+
+  <h2>PROJETS CHOISIS</h2>
+  <div class="list">
+    <p><b>Markodience</b> : plateforme en ligne pour community managers, assistée par l'IA.</p>
+    <p><b>GESCOM</b> : outil de gestion de Civ'Art, utilisable hors connexion.</p>
+    <p><b>ONG AICHA</b> : site en trois langues, dons en ligne et espace d'administration.</p>
+    <p><b>IVERT</b> : diagnostic par photo des maladies du cacao et de l'anacarde, sans connexion.</p>
+    <p><b>PrixCI</b> : application mobile pour consulter et signaler les prix à Abidjan.</p>
+    <p><b>Kerya</b> : plateforme de formation au Prompt Engineering.</p>
+    <p><b>O'Braisé, P'KOS</b> : identités visuelles de restaurants.</p>
+  </div>
+
+  <h2>FORMATION</h2>
+  <div class="list">
+    <p><b>BTS Gestion Commerciale</b>, CBCG CI (2020 – 2022)</p>
+    <p><b>BAC série A2</b>, Cours Académique ZS (2018 – 2019)</p>
+  </div>
+
+  <h2>CERTIFICATIONS</h2>
+  <div class="list">
+    <p>Marketing Digital · Orange Digital Center / Coursera</p>
+    <p>Intelligence Artificielle · Orange Digital Center / Coursera</p>
+    <p>Appliquer l'IA : analyser les avis des clients · Cybastion IT Academy</p>
+    <p>Informatique et équipements mobiles · Cisco Networking Academy</p>
+  </div>
+</main>
+</body>
+</html>
