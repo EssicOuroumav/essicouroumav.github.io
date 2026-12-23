@@ -1,11 +1,10 @@
-import { JetBrains_Mono, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SITE_URL } from "./data";
 import { LangProvider } from "./i18n";
 
-const poppins = Poppins({ subsets: ["latin"], display: "swap", weight: ["400", "500", "600", "700", "800"], variable: "--font-sans" });
-const poppinsItalic = Poppins({ subsets: ["latin"], display: "swap", weight: "800", style: "italic", variable: "--font-italic", preload: false });
-const mono = JetBrains_Mono({ subsets: ["latin"], display: "swap", weight: ["400", "500"], variable: "--font-mono" });
+// Police hébergée dans le dépôt (licence OFL, app/fonts/OFL.txt) : le build ne dépend plus de Google Fonts.
+const bricolage = localFont({ src: "./fonts/bricolage-grotesque.woff2", weight: "400 700", display: "swap", variable: "--font-sans" });
 
 const title = "Cisse Vamourou · Designer produit · développement agentique · Abidjan";
 const description =
@@ -54,7 +53,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!==
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={`${poppins.variable} ${poppinsItalic.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={bricolage.variable} suppressHydrationWarning>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={csp} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
