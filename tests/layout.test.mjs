@@ -80,6 +80,7 @@ async function launch() {
   const close = async () => {
     ws.close();
     proc.kill();
+    proc.stderr.destroy();
     await rm(dir, { recursive: true, force: true }).catch(() => {});
   };
   return { send, once, close };

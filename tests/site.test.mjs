@@ -41,10 +41,11 @@ const visibleText = async (b, path, lang) => {
 const BG = { light: "rgb(241, 238, 248)", dark: "rgb(22, 17, 42)" };
 const colours = async (b, scheme) => {
   await b.media(scheme);
-  for (const w of [1440, 390])
-    for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/"]) {
-      await b.open(p, w);
-      await b.evaluate(revealAll);
+  for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/"]) {
+    await b.open(p, 1440);
+    for (const w of [1440, 390]) {
+      // Animations réduites : tout est affiché sans défiler (vérifié par a5).
+      await b.resize(w);
       const r = await b.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily }));
       if (r.bg !== BG[scheme]) fail("a4", `${p} ${scheme} ${w} px : fond ${r.bg} au lieu de ${BG[scheme]}`);
       if (!/^"?poppins/i.test(r.font)) fail("a4", `${p} : police ${r.font}`);
@@ -52,6 +53,7 @@ const colours = async (b, scheme) => {
       if (checked < 10) fail("a4", `${p} ${scheme} : trop peu de textes mesurés (${checked})`);
       for (const x of bad) fail("a4", `${p} ${scheme} ${w} px : contraste ${x}`);
     }
+  }
 };
 
 const tests = {
@@ -159,8 +161,9 @@ const tests = {
     // Rien ne dépasse, dans les deux langues
     for (const lang of ["fr", "en"]) {
       await b.evaluate((l) => localStorage.setItem("lang", l), lang);
+      await b.open("/", 1440);
       for (const w of [360, 390, 768, 1024, 1440, 1920]) {
-        await b.open("/", w);
+        await b.resize(w);
         for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a5", `${w} px ${lang} : ${x} dépasse de l'écran`);
       }
     }
@@ -270,9 +273,12 @@ const tests = {
     if (g.n !== 122) fail("a8", `galerie : ${g.n} visuels au lieu de 122`);
     if (g.mtn !== MTN) fail("a8", `affiches MTN avec mention d'exercice : ${g.mtn} au lieu de ${MTN}`);
     // Rien ne dépasse de l'écran, à quatre largeurs
-    for (const w of [360, 390, 768, 1440]) for (const p of ["/projets/", "/projets/gescom/", "/projets/obraise/", "/projets/novembre-bleu/", "/design-graphique/", "/mentions-legales/"]) {
-      await b.open(p, w);
-      for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a8", `${p} ${w} px : ${x} dépasse de l'écran`);
+    for (const p of ["/projets/", "/projets/gescom/", "/projets/obraise/", "/projets/novembre-bleu/", "/design-graphique/", "/mentions-legales/"]) {
+      await b.open(p, 1440);
+      for (const w of [360, 390, 768, 1440]) {
+        await b.resize(w);
+        for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a8", `${p} ${w} px : ${x} dépasse de l'écran`);
+      }
     }
   },
 

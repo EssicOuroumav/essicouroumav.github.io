@@ -110,6 +110,11 @@ export async function withBrowser(run) {
         if (!ready) throw new Error(`${path} : la langue choisie ne s'affiche pas`);
         await new Promise((r) => setTimeout(r, 300));
       },
+      // Même page, autre largeur : sans la recharger.
+      async resize(width, height = 900) {
+        await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+        await new Promise((r) => setTimeout(r, 200));
+      },
       async evaluate(fn, ...args) {
         const r = await send("Runtime.evaluate", { expression: `(${fn})(...${JSON.stringify(args)})`, returnByValue: true, awaitPromise: true });
         if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
@@ -123,6 +128,8 @@ export async function withBrowser(run) {
   } finally {
     proc.kill();
     await within(gone, 5000, "Arrêt de Chrome").catch(() => proc.kill("SIGKILL"));
+    // Un programme lancé par Chrome (mise à jour de Google) peut garder ce canal ouvert et empêcher Node de finir.
+    proc.stderr.destroy();
     await rm(dir, { recursive: true, force: true }).catch(() => {});
     server.close();
   }
