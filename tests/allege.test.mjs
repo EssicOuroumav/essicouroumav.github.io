@@ -337,7 +337,7 @@ const tests = {
     if (cv.pages !== 1) fail("a9", `CV : ${cv.pages} pages au lieu d'une`);
     if (cv.text.length < 1500) fail("a9", "CV : texte illisible dans le PDF");
     if (!cv.text.includes(profile.title.fr)) fail("a9", "CV sans le nouveau titre");
-    for (const w of ["Certifications", "ONG AICHA", "+225 07 77 54 36 48", "Wina Services"]) if (!cv.text.includes(w)) fail("a9", `CV sans « ${w} »`);
+    for (const w of ["Cissé Vamourou", "Certifications", "ONG AICHA", "+225 07 77 54 36 48", "Wina Services"]) if (!cv.text.includes(w)) fail("a9", `CV sans « ${w} »`);
     const ai = /claude|agentique|agents? IA|développement assisté/i.exec(cv.text);
     if (ai) fail("a9", `CV : « ${ai[0]} »`);
     if (/1997|célibataire|ivoirienne|nationalité|date de naissance|situation familiale|référence|0707725982|07 07 72 59 82/i.test(cv.text)) fail("a9", "CV : donnée personnelle exclue");
