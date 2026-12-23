@@ -355,9 +355,9 @@ const tests = {
     // Pages : contact et pied de page de l'accueil, mentions légales
     const home = page("");
     for (const [n, lab] of [[PERSO, "Personnel"], [CIV, "Civ&#x27;Art|Civ'Art"]]) {
-      const contact = (home.match(/<section id="contact"[\s\S]*?<\/section>/) || [""])[0];
       const foot = (home.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
-      for (const [zone, html] of [["contact", contact], ["pied de page", foot]]) {
+      // Numéros affichés une seule fois, dans le pied de page (lot accueil-allege).
+      for (const [zone, html] of [["pied de page", foot]]) {
         const m = html.match(new RegExp(`<a[^>]+href="https://wa\\.me/${n}"[^>]*>([\\s\\S]*?)</a>`));
         if (!m) fail("t12", `accueil ${zone} : lien wa.me/${n} absent`);
         else if (!new RegExp(lab).test(m[1])) fail("t12", `accueil ${zone} : lien wa.me/${n} sans libellé ${lab}`);
@@ -375,7 +375,7 @@ const tests = {
     const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("");
     if (!ld.includes(`+${PERSO}`) || !ld.includes(`+${CIV}`) || !ld.includes(MAIL)) fail("t12", "JSON-LD de l'accueil : e-mail et deux numéros attendus");
     // Boutons de devis : numéro personnel inchangé
-    for (const cls of ["btn-main", "offer-quote", "btn yellow"]) {
+    for (const cls of ["btn-main", "offer-quote", "btn-main brief-send"]) {
       const m = home.match(new RegExp(`<a class="${cls}" href="([^"]+)"`));
       if (!m || !m[1].startsWith(`https://wa.me/${PERSO}?text=`)) fail("t12", `bouton ${cls} : numéro personnel attendu`);
     }

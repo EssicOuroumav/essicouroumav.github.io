@@ -217,6 +217,43 @@ const tests = {
     if (!/34/.test(got.all)) fail("a6", "lien vers les 34 projets absent");
     if (got.old) fail("a6", "section des preuves encore présente");
   },
+
+  // Contact et pied de page sans répétition
+  async a7(b) {
+    for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/"]) {
+      const text = await visibleText(b, p, "fr");
+      for (const x of [profile.email, ...profile.phones.map((ph) => ph.display)]) {
+        const n = text.split(x).length - 1;
+        if (n !== 1) fail("a7", `${p} : « ${x} » écrit ${n} fois`);
+      }
+    }
+    for (const lang of ["fr", "en"]) {
+      const t = dict[lang];
+      await b.evaluate((l) => localStorage.setItem("lang", l), lang);
+      await b.open("/", 390);
+      const groups = await b.evaluate(() => [...document.querySelectorAll("#contact fieldset")].map((f) => f.querySelectorAll("button").length));
+      if (groups.join() !== `${t.briefNeeds.length},${t.briefTimes.length}`) fail("a7", `questions du contact : ${groups}`);
+      for (let i = 0; i < t.briefNeeds.length; i++)
+        for (let j = 0; j < t.briefTimes.length; j++) {
+          const href = await b.evaluate(async (x, y) => {
+            const f = document.querySelectorAll("#contact fieldset");
+            f[0].querySelectorAll("button")[x].click();
+            f[1].querySelectorAll("button")[y].click();
+            await new Promise((r) => setTimeout(r, 40));
+            return decodeURIComponent(document.querySelector("#contact .brief a").href);
+          }, i, j);
+          if (!href.startsWith(`${profile.whatsapp}?text=`) || !href.includes(t.briefNeeds[i].toLowerCase()) || !href.includes(t.briefTimes[j].toLowerCase())) fail("a7", `${lang} : message inattendu « ${href} »`);
+        }
+    }
+    await b.evaluate(() => localStorage.setItem("lang", "fr"));
+    await b.open("/", 390);
+    const r = await b.evaluate(() => ({
+      hrefs: [...document.querySelectorAll("#contact a, footer a")].map((a) => a.getAttribute("href")),
+      h: document.documentElement.scrollHeight - document.getElementById("contact").getBoundingClientRect().top - scrollY,
+    }));
+    for (const x of [`mailto:${profile.email}`, profile.tel, profile.cv, profile.vcard, profile.linkedin, profile.behance, profile.civart, "/mentions-legales/"]) if (!r.hrefs.includes(x)) fail("a7", `lien absent : ${x}`);
+    if (r.h >= 1500) fail("a7", `contact et pied de page : ${Math.round(r.h)} px à 390 px (moins de 1 500)`);
+  },
 };
 
 // Un Chrome par groupe, trois à la fois : chaque groupe garde sa langue et son thème pour lui.
