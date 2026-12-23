@@ -86,13 +86,13 @@ const tests = {
   },
   t2() {
     const home = page("");
-    const quote = home.match(/<a[^>]*class="[^"]*\bnx-quote-mobile\b[^"]*"[^>]*>([\s\S]*?)<\/a>/);
-    if (!quote) fail("t2", "lien « Devis gratuit » du premier écran mobile (.nx-quote-mobile) absent de l'accueil");
+    const quote = home.match(/<a[^>]*class="[^"]*\bbtn-main\b[^"]*"[^>]*>([\s\S]*?)<\/a>/);
+    if (!quote) fail("t2", "bouton de devis du premier écran (.btn-main) absent de l'accueil");
     else {
       if (!/href="https:\/\/wa\.me\/\d+\?text=/.test(quote[0])) fail("t2", "le lien du premier écran doit ouvrir WhatsApp avec un message prérempli");
-      if (!/Devis gratuit/.test(quote[1])) fail("t2", "le lien du premier écran doit dire « Devis gratuit »");
-      // Avant le portrait dans le HTML, donc au-dessus sur mobile.
-      if (home.indexOf("nx-quote-mobile") > home.indexOf("nx-portrait")) fail("t2", "le lien du premier écran doit précéder le portrait");
+      if (!/Demander un devis/.test(quote[1])) fail("t2", "le bouton du premier écran doit dire « Demander un devis »");
+      const top = home.slice(home.indexOf('<section id="top"'), home.indexOf("</section>", home.indexOf('<section id="top"')));
+      if ((top.match(/wa\.me/g) || []).length !== 1) fail("t2", "un seul bouton de devis attendu dans le premier écran");
     }
     for (const p of ["projets", "projets/markodience", "design-graphique", ""]) {
       const html = page(p);
@@ -107,11 +107,9 @@ const tests = {
     }
     const sheet = css();
     if (!/display:none/.test(rule(sheet, ".wa-float"))) fail("t2", "le bouton fixe doit être masqué par défaut (ordinateur)");
-    if (!/display:none/.test(rule(sheet, ".nx-quote-mobile"))) fail("t2", "le lien du premier écran mobile doit être masqué sur ordinateur");
     const m900 = mediaBlocks(sheet, 900);
     if (!/\.wa-float\{[^}]*display:(grid|flex|inline-flex)/.test(m900)) fail("t2", "le bouton fixe doit s'afficher sous 900 px");
     if (!/width:(4[89]|[5-9]\d)px/.test(rule(sheet, ".wa-float"))) fail("t2", "le bouton fixe doit mesurer au moins 48 px");
-    if (!/\.nx-quote-mobile\{[^}]*display:(grid|flex|inline-flex)/.test(m900)) fail("t2", "le lien du premier écran doit s'afficher sous 900 px");
   },
   t3() {
     const NEW_FR = "Designer & créateur de produits digitaux";
@@ -129,9 +127,6 @@ const tests = {
       const v = decode((head.match(re) || [])[1] || "");
       if (!/designer & créateur de produits digitaux/i.test(v)) fail("t3", `${label} sans le nouveau titre : « ${v} »`);
     }
-    // Haut de l'accueil : grand titre retiré à la demande du propriétaire (2026-12-10, trop de texte) ;
-    // il reste dans <title>, la description et les métadonnées contrôlées ci-dessus.
-    if (/class="nx-headline"/.test(home)) fail("t3", "le grand titre du haut de l'accueil doit rester retiré");
     // H1 et accroche : la marque et le produit, un seul interlocuteur (lot accueil-allege, sans parler d'IA).
     const h1 = ((home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "").replace(/<[^>]+>/g, "");
     if (!decode(h1).includes("Je crée la marque et le produit qui va avec")) fail("t3", "titre de l'accueil inattendu");
@@ -162,10 +157,8 @@ const tests = {
       i += 2 + len;
     }
     if (!size || size[0] !== 1200 || size[1] !== 630) fail("t3", `public/og.jpg doit mesurer 1200 × 630 (lu : ${size})`);
-    // Projet à la une : Markodience, lien vers sa page
-    const spot = (home.match(/<article class="nx-spot">([\s\S]*?)<\/article>/) || [])[1] || "";
-    if (!/Markodience/.test(spot)) fail("t3", "le projet à la une doit être Markodience");
-    if (!/href="\/projets\/markodience\/"/.test(spot)) fail("t3", "le bouton du projet à la une doit mener à /projets/markodience/");
+    // Haut de page : ni projet à la une, ni bande défilante (lot accueil-allege)
+    if (/nx-spot|class="marquee"/.test(home)) fail("t3", "projet à la une ou bande défilante encore présents");
   },
   t4() {
     const home = page("");
@@ -396,7 +389,7 @@ const tests = {
     const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("");
     if (!ld.includes(`+${PERSO}`) || !ld.includes(`+${CIV}`) || !ld.includes(MAIL)) fail("t12", "JSON-LD de l'accueil : e-mail et deux numéros attendus");
     // Boutons de devis : numéro personnel inchangé
-    for (const cls of ["nx-quote-mobile", "nx-quote", "offer-quote", "btn yellow"]) {
+    for (const cls of ["btn-main", "offer-quote", "btn yellow"]) {
       const m = home.match(new RegExp(`<a class="${cls}" href="([^"]+)"`));
       if (!m || !m[1].startsWith(`https://wa.me/${PERSO}?text=`)) fail("t12", `bouton ${cls} : numéro personnel attendu`);
     }

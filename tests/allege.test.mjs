@@ -129,6 +129,63 @@ const tests = {
   // Fond blanc crème
   a4: (b) => colours(b, "light"),
   a4sombre: (b) => colours(b, "dark"),
+
+  // Haut de l'accueil : le travail d'abord
+  async a5(b) {
+    const boxes = () => {
+      const r = (s) => {
+        const el = document.querySelector(s);
+        if (!el) return null;
+        const q = el.getBoundingClientRect();
+        return { x: q.left, y: q.top, r: q.right, b: q.bottom };
+      };
+      const shown = (el) => { const q = el.getBoundingClientRect(); return q.width > 0 && q.top < innerHeight && q.bottom > 0 && getComputedStyle(el).visibility !== "hidden"; };
+      return {
+        h1: r(".hero h1"), lead: r(".hero-bar p"), quote: r(".hero-bar a"), photo: r(".hero-photo"), work: r(".work-media"),
+        quotes: [...document.querySelectorAll('a[href*="wa.me"]:not(.wa-float)')].filter(shown).length,
+        scroll: document.documentElement.scrollWidth, inner: innerWidth, size: parseFloat(getComputedStyle(document.querySelector("h1")).fontSize),
+      };
+    };
+    for (const [w, h] of [[1440, 900], [390, 844]]) {
+      await b.open("/", w, h);
+      const v = await b.evaluate(boxes);
+      if (!v.h1 || !v.photo || !v.quote || !v.lead || !v.work) return fail("a5", `${w} px : premier écran incomplet (${JSON.stringify(v)})`);
+      if (v.h1.b > h || v.photo.y > h - 100 || v.quote.b > h) fail("a5", `${w} × ${h} : titre, portrait ou devis sous le premier écran`);
+      if (w === 1440 && (v.lead.b > h || v.work.y > h - 60)) fail("a5", `1440 × 900 : phrase ou images de projets sous le premier écran (images à ${Math.round(v.work.y)} px)`);
+      if (v.quotes !== 1) fail("a5", `${w} px : ${v.quotes} boutons de devis dans le premier écran`);
+      const want = w === 1440 ? 104 : 54;
+      if (Math.abs(v.size - want) > 1) fail("a5", `${w} px : titre de ${v.size} px au lieu de ${want}`);
+    }
+    for (const lang of ["fr", "en"]) {
+      await b.evaluate((l) => localStorage.setItem("lang", l), lang);
+      for (const w of [360, 390, 768, 1024, 1440, 1920]) {
+        await b.open("/", w);
+        const v = await b.evaluate(boxes);
+        if (v.scroll !== v.inner) fail("a5", `${w} px ${lang} : débordement (${v.scroll})`);
+        for (const n of ["h1", "lead", "quote"]) if (v.photo.x < v[n].r - 0.5 && v[n].x < v.photo.r - 0.5 && v.photo.y < v[n].b - 0.5 && v[n].y < v.photo.b - 0.5) fail("a5", `${w} px ${lang} : le portrait recouvre ${n}`);
+      }
+    }
+    await b.evaluate(() => localStorage.setItem("lang", "fr"));
+    if (/nx-|marquee|top-clock/.test(read("out/index.html"))) fail("a5", "ancien décor du haut de page encore présent");
+    // Menu, langue et thème au clavier
+    await b.open("/", 390, 844);
+    const act = (s) => b.evaluate((q) => { document.querySelector(q).focus(); }, s);
+    await act(".menu-btn");
+    await b.key("Enter", "Enter", 13);
+    const state = () => b.evaluate(() => ({ open: document.querySelector(".menu-btn").getAttribute("aria-expanded"), hidden: document.getElementById("menu-panel").hidden, focus: document.activeElement.className + document.activeElement.tagName, inMenu: !!document.activeElement.closest("#menu-panel") }));
+    let s = await state();
+    if (s.open !== "true" || s.hidden || !s.inMenu) fail("a5", `menu : ouverture au clavier ratée (${JSON.stringify(s)})`);
+    await b.key("Escape", "Escape", 27);
+    s = await state();
+    if (s.open !== "false" || !s.hidden || !/menu-btn/.test(s.focus)) fail("a5", `menu : Échap ne ferme pas (${JSON.stringify(s)})`);
+    await act('.lang button[aria-pressed="false"]');
+    await b.key("Enter", "Enter", 13);
+    if ((await b.evaluate(() => document.documentElement.lang)) !== "en") fail("a5", "langue : le bouton EN ne change rien");
+    await act(".icon-btn");
+    await b.key("Enter", "Enter", 13);
+    if ((await b.evaluate(() => document.documentElement.dataset.theme)) !== "dark") fail("a5", "thème : le bouton ne change rien");
+    await b.evaluate(() => localStorage.clear());
+  },
 };
 
 // Un Chrome par groupe, trois à la fois : chaque groupe garde sa langue et son thème pour lui.
