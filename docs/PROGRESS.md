@@ -176,3 +176,4 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - `npm run check` lance aussi Chrome sans fenêtre (`tests/navigateur.mjs`) ; toutes les attentes sont bornées.
 - Titre de profil : « Designer & créateur de produits digitaux » (EN « Designer & creator of digital products »), écrit une seule fois dans `app/data.js` (`profile.title`). Il remplace celui de la v12.1.
 - L'IA et Claude ne sont plus cités autour du profil (accueil, métadonnées, outils, rôles). L'IA reste décrite quand c'est la fonction du produit (IVERT, Markodience, Kerya) et dans les certifications. `scripts/check.mjs` échoue si « agentique » ou « Claude » revient dans `out/`.
+- Offres : aucun prix affiché ni publié dans les données structurées (choix du propriétaire) ; chaque offre garde son devis WhatsApp.
