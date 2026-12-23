@@ -1,8 +1,7 @@
 "use client";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { offerCards, offerOf, profile, projects, tools } from "../data";
-import { proofs, showcase, caseStudies } from "../stories";
-import { themeVars } from "../themes";
+import { offerCards, profile, projects, tools } from "../data";
+import { showcase } from "../stories";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { responsive } from "../images";
@@ -51,51 +50,40 @@ export function Proofs() {
   );
 }
 
-// Projets phares : un grand panneau par projet, chacun dans son univers de couleurs.
+// Les projets choisis : grandes images, puis le nom, la nature et le statut réel de chacun.
 export function Showcase() {
   const { t, tr } = useLang();
   return (
-    <section id="work" className="sec">
-      <SectionHead index={2} kicker={t.workKicker} title={t.workH} intro={t.workP}>
-        <a className="btn line" href={withBase("/projets/")}>
-          {t.allProjects.replace("{n}", projects.length)} <ArrowRight size={18} aria-hidden="true" />
-        </a>
-      </SectionHead>
-      <div className="show">
-        {showcase.map((key, i) => {
+    <section id="work" className="wrap work" aria-labelledby="work-h">
+      <h2 id="work-h" className="sr-only">
+        {t.workKicker}
+      </h2>
+      <div className="work-grid">
+        {showcase.map(({ key, status }) => {
           const p = byKey.get(key);
           const title = tr(p.title);
           return (
-            <article key={key} className={i % 2 ? "show-item is-flip" : "show-item"} style={themeVars(key)}>
-              <div className="show-text">
-                <p className="show-meta mono">
-                  0{i + 1} · {t.offers[offerOf(p.category)]}
-                </p>
-                <h3>
-                  <a href={detailHref(p)}>{title}</a>
-                </h3>
-                <p className="show-tag">{tr(caseStudies[key].tagline)}</p>
-                {proofs[key] && (
-                  <p className="show-proof">
-                    <b>{tr(proofs[key].n)}</b> {tr(proofs[key].l)}
-                  </p>
-                )}
-                <a className="show-btn" href={detailHref(p)}>
-                  {t.viewDetails} <ArrowRight size={18} aria-hidden="true" />
-                  <span className="sr-only"> : {title}</span>
-                </a>
-              </div>
-              <a className="show-media" href={detailHref(p)} tabIndex={-1} aria-hidden="true" data-cursor="view">
-                <ProjectVisual p={p} title={title} hoverTarget=".show-item" />
+            <article key={key} className="work-item">
+              <a href={detailHref(p)} data-cursor="view" aria-labelledby={`w-${key}`}>
+                <div className="work-media">
+                  <ProjectVisual p={p} title={title} hoverTarget=".work-item" />
+                </div>
+                <div className="work-cap" id={`w-${key}`}>
+                  <h3>{title}</h3>
+                  <span>{tr(p.kind)}</span>
+                  <span className="work-status">{tr(status)}</span>
+                </div>
               </a>
             </article>
           );
         })}
       </div>
+      <a className="link-strong" href={withBase("/projets/")}>
+        {t.allProjects.replace("{n}", projects.length)}
+      </a>
     </section>
   );
 }
-
 
 export function Pillars() {
   const { t, tr } = useLang();

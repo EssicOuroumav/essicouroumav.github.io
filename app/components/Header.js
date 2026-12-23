@@ -4,11 +4,10 @@ import { Menu, X } from "lucide-react";
 import { profile } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
-import { LangSwitch, LiveClock, ThemeToggle } from "./ui";
+import { LangSwitch, ThemeToggle } from "./ui";
 
 const links = ["/#top", "/projets/", "/design-graphique/", "/#journey", "/#contact"];
 
-// Barre du haut : une seule pastille (nom, onglets, langue, thème, contact).
 // Menu des petits écrans (sous 900 px) : bouton qui ouvre un panneau avec tous les liens.
 function MobileMenu() {
   const { t } = useLang();
@@ -78,28 +77,23 @@ function MobileMenu() {
   );
 }
 
+// En-tête : le nom (retour à l'accueil), trois liens, la langue, le thème et le contact.
 export default function Header() {
   const { t } = useLang();
   return (
     <header className="top">
       <div className="top-bar">
-        <a href={withBase("/")} className="top-id">
-          <img className="top-avatar" src={withBase(profile.photo)} alt="" width="80" height="80" />
-          <span className="wordmark">
-            cisse<b>vamourou</b>
-          </span>
+        <a href={withBase("/")} className="top-name">
+          {profile.name}
         </a>
         <nav className="top-nav" aria-label={t.menuLabel}>
-          {links.slice(0, 4).map((href, i) => (
-            <a key={href} className="top-link" href={withBase(i === 0 ? "/" : href)}>
-              {t.nav[i]}
+          {links.slice(1, 4).map((href, i) => (
+            <a key={href} className="top-link" href={withBase(href)}>
+              {t.nav[i + 1]}
             </a>
           ))}
         </nav>
         <div className="top-right">
-          <span className="top-clock mono">
-            ABJ <LiveClock timeZone={profile.timeZone} />
-          </span>
           <LangSwitch />
           <ThemeToggle />
           <a className="top-cta" href={withBase(links[4])}>

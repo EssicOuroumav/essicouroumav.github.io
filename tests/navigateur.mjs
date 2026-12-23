@@ -113,7 +113,7 @@ export async function withBrowser(run) {
         return r.result.value;
       },
       async key(key, code = key, vk = 0) {
-        for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode: vk });
+        for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode: vk, ...(key === "Enter" && type === "keyDown" ? { text: "\r" } : {}) });
       },
     });
     ws.close();
@@ -124,6 +124,25 @@ export async function withBrowser(run) {
     server.close();
   }
 }
+
+// Éléments visibles qui dépassent de l'écran. La page rogne ce qui dépasse (overflow-x: clip),
+// donc sa largeur de défilement ne dit rien : on mesure le bord de chaque élément.
+export const outside = () => {
+  const out = [];
+  for (const el of document.querySelectorAll("body *")) {
+    if (el.closest(".sr-only, script, style, svg")) continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || (r.right <= innerWidth + 0.5 && r.left >= -0.5)) continue;
+    // Ignorés : rangées qui défilent, images recadrées, éléments fixes (curseur, bouton WhatsApp).
+    let inside = getComputedStyle(el).position === "fixed";
+    for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (/auto|scroll|hidden/.test(s.overflowX) || s.position === "fixed") inside = true;
+    }
+    if (!inside) out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} (${Math.round(r.left)} à ${Math.round(r.right)} px)`);
+  }
+  return out;
+};
 
 // Fait défiler toute la page pour déclencher les apparitions au défilement, puis revient en haut.
 export const revealAll = () =>

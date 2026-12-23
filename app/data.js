@@ -19,22 +19,11 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/cisse-vamourou-a5a689132/",
   photo: "/images/cisse-avatar.jpg",
   experienceYears: 3,
-  coords: "5.36° N · 4.01° W",
-  timeZone: "Africa/Abidjan",
 };
 export const waLink = (phone) => `https://wa.me/${phone.number.slice(1)}`;
 // Numéro personnel : boutons « Devis gratuit » et « Envoyer sur WhatsApp » (comportement inchangé).
 profile.whatsapp = waLink(profile.phones[0]);
 profile.tel = `tel:${profile.phones[0].number}`;
-
-// Bande défilante sous le haut de l'accueil : les métiers, en boucle.
-export const marqueeItems = [
-  { fr: "Design graphique", en: "Graphic design" },
-  { fr: "Design UI/UX", en: "UI/UX design" },
-  { fr: "Sites et applications web", en: "Web design & development" },
-  { fr: "Motion design & vidéo", en: "Motion design & video" },
-  { fr: "Gestion des réseaux sociaux", en: "Social media management" },
-];
 
 // Filtres de la grille de projets, dans l'ordre d'affichage.
 export const categories = ["web", "uiux", "motion", "branding", "print"];
@@ -66,11 +55,13 @@ export const offerCards = [
 
 // visual : "browser" = capture de site dans un cadre de navigateur ; "image" = visuel plein cadre ;
 // "brand" = logo sur fond de couleur ; "video" = boucle muette (video + poster dans public/videos/).
+// kind : nature du projet en quelques mots, affichée sous son nom sur les cartes.
 // featured : affiché dans l'index de l'accueil.
 const MEGA = "https://mega.nz/folder/raAhBDbS#qW3neTURkLv3MXl07_U2Hw";
 
-const motion = (key, title, client, fr, en, featured = false) => ({
+const motion = (key, kind, title, client, fr, en, featured = false) => ({
   key,
+  kind,
   title,
   client,
   category: "motion",
@@ -86,6 +77,7 @@ const motion = (key, title, client, fr, en, featured = false) => ({
 export const projects = [
   {
     key: "markodience",
+    kind: { fr: "Plateforme pour community managers", en: "Platform for community managers" },
     title: "Markodience",
     client: "SaaS",
     category: "web",
@@ -102,6 +94,7 @@ export const projects = [
   },
   {
     key: "gescom",
+    kind: { fr: "Logiciel de gestion d'un studio", en: "Studio management software" },
     title: "GESCOM",
     client: "Civ'Art",
     category: "web",
@@ -118,6 +111,7 @@ export const projects = [
   },
   {
     key: "aquapay",
+    kind: { fr: "Recharge d'eau prépayée", en: "Prepaid water top-up" },
     title: "AquaPay",
     client: { fr: "Eau prépayée", en: "Prepaid water" },
     category: "web",
@@ -134,6 +128,7 @@ export const projects = [
   },
   {
     key: "aquapay-web",
+    kind: { fr: "Site et espace client", en: "Website and customer area" },
     title: { fr: "AquaPay, site web", en: "AquaPay website" },
     client: { fr: "Eau prépayée", en: "Prepaid water" },
     category: "web",
@@ -149,6 +144,7 @@ export const projects = [
   },
   {
     key: "coupure-af",
+    kind: { fr: "Suivi des coupures d'électricité", en: "Power outage tracking" },
     title: "Coupure AF",
     client: "Dashboard",
     category: "uiux",
@@ -162,10 +158,11 @@ export const projects = [
     },
     links: { figma: "https://www.figma.com/design/3hiEXTUINIDBVY7tBaggld/Projet-nike?node-id=1104-532" },
   },
-  motion("novembre-bleu", "Novembre Bleu", "ONG AICHA", "Campagne de sensibilisation au dépistage du cancer de la prostate pour Novembre Bleu : signes d'alerte, consultation, mobilisation des hommes.", "Prostate cancer screening awareness campaign for Blue November: warning signs, seeing a doctor, getting men involved.", true),
-  motion("octobre-rose", "La Minute Rose", "ONG AICHA", "Film de sensibilisation au dépistage du cancer du sein pour Octobre Rose.", "Breast cancer screening awareness film for Pink October.", true),
+  motion("novembre-bleu", { fr: "Campagne de santé en vidéo", en: "Health campaign on video" }, "Novembre Bleu", "ONG AICHA", "Campagne de sensibilisation au dépistage du cancer de la prostate pour Novembre Bleu : signes d'alerte, consultation, mobilisation des hommes.", "Prostate cancer screening awareness campaign for Blue November: warning signs, seeing a doctor, getting men involved.", true),
+  motion("octobre-rose", { fr: "Film pour Octobre Rose", en: "Pink October film" }, "La Minute Rose", "ONG AICHA", "Film de sensibilisation au dépistage du cancer du sein pour Octobre Rose.", "Breast cancer screening awareness film for Pink October.", true),
   {
     key: "ivert",
+    kind: { fr: "Diagnostic des maladies du cacao", en: "Cocoa disease diagnosis" },
     title: "IVERT",
     client: "Agritech",
     category: "web",
@@ -182,6 +179,7 @@ export const projects = [
   },
   {
     key: "ardoize",
+    kind: { fr: "Caisse et carnet de dettes", en: "Shop till and credit book" },
     title: "Ardoize",
     client: { fr: "Caisse de boutique", en: "Shop till" },
     category: "web",
@@ -197,6 +195,7 @@ export const projects = [
   },
   {
     key: "obraise",
+    kind: { fr: "Identité d'un restaurant", en: "Restaurant identity" },
     title: "O'Braisé chez Camara",
     client: "Restaurant",
     category: "branding",
@@ -210,9 +209,10 @@ export const projects = [
     },
     links: { behance: "https://www.behance.net/gallery/256437501/IDENTITE-VISUELLE-0BRAISE-CHEZ-CAMARA" },
   },
-  motion("civart", "Civ'Art Studio", "Civ'Art", "Film de présentation du studio : motion design, vidéo et identité.", "Studio showreel: motion design, video and identity.", true),
+  motion("civart", { fr: "Film de présentation du studio", en: "Studio showreel" }, "Civ'Art Studio", "Civ'Art", "Film de présentation du studio : motion design, vidéo et identité.", "Studio showreel: motion design, video and identity.", true),
   {
     key: "ong-aicha",
+    kind: { fr: "Site associatif en trois langues", en: "Non-profit site in three languages" },
     title: "ONG AICHA",
     client: "ONG",
     category: "web",
@@ -229,6 +229,7 @@ export const projects = [
   },
   {
     key: "verdi",
+    kind: { fr: "Charte d'un restaurant-café", en: "Café-restaurant guidelines" },
     title: "VERDI",
     client: { fr: "Restaurant-café", en: "Café-restaurant" },
     category: "branding",
@@ -244,6 +245,7 @@ export const projects = [
   },
   {
     key: "kerya",
+    kind: { fr: "Plateforme de formation en ligne", en: "Online training platform" },
     title: "Kerya",
     client: "EdTech",
     category: "web",
@@ -258,6 +260,7 @@ export const projects = [
   },
   {
     key: "ivert-dechets",
+    kind: { fr: "Application de tri des déchets", en: "Waste sorting app" },
     title: "IVERT Recyclage",
     client: "GreenTech",
     category: "uiux",
@@ -272,6 +275,7 @@ export const projects = [
   },
   {
     key: "essic-fitness",
+    kind: { fr: "Site de coaching sportif", en: "Fitness coaching site" },
     title: "Essic Fitness+",
     client: "Sport",
     category: "uiux",
@@ -289,6 +293,7 @@ export const projects = [
   },
   {
     key: "prixci",
+    kind: { fr: "Prix des denrées et transports", en: "Food and transport prices" },
     title: "PrixCI",
     client: "Civic tech",
     category: "web",
@@ -305,6 +310,7 @@ export const projects = [
   },
   {
     key: "kateni",
+    kind: { fr: "Analyse de données sportives", en: "Sports data analysis" },
     title: "Kateni",
     client: "Data",
     category: "web",
@@ -319,17 +325,18 @@ export const projects = [
     },
     links: { github: "https://github.com/EssicOuroumav/kateni" },
   },
-  motion("vague-rose", "Vague Rose", "ONG AICHA", "Campagne vidéo Octobre Rose : « Femmes, prenez soin de vous ».", "Pink October video campaign: \"Women, take care of yourselves\"."),
-  motion("spot-depigmentation", "Spot dépigmentation", "ONG AICHA", "Spot de sensibilisation aux risques de la dépigmentation de la peau.", "Awareness spot on the risks of skin bleaching."),
-  motion("ong-aicha-don", "Faire un don", "ONG AICHA", "Vidéo de promotion du don en ligne sur le site de l'ONG.", "Promo video for online donations on the NGO website."),
-  motion("nova-dermax-nouvel-an", "Promo Nouvel An", "Nova Dermax", "Vidéo promotionnelle des offres du Nouvel An de Nova Dermax, centre de soins esthétiques.", "New Year offers promo video for Nova Dermax, an aesthetic care centre."),
-  motion("nova-dermax-services", "Nos soins", "Nova Dermax", "Présentation vidéo des soins esthétiques de Nova Dermax.", "Video showcase of Nova Dermax aesthetic treatments."),
-  motion("gomycode", "GOMYCODE", "GOMYCODE", "Vidéo de présentation des formations GOMYCODE.", "Video showcasing GOMYCODE's training programs."),
-  motion("odc-portail", "Portail ODC", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation du portail de formations Orange Digital Center.", "Motion design presenting the Orange Digital Center training portal."),
-  motion("mtn-skills-academy", "MTN Skills Academy", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation des cours gratuits de MTN Skills Academy.", "Motion design presenting MTN Skills Academy's free courses."),
-  motion("adyen", "Adyen", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation d'une plateforme de paiements.", "Motion design presenting a payments platform."),
+  motion("vague-rose", { fr: "Campagne vidéo de prévention", en: "Prevention video campaign" }, "Vague Rose", "ONG AICHA", "Campagne vidéo Octobre Rose : « Femmes, prenez soin de vous ».", "Pink October video campaign: \"Women, take care of yourselves\"."),
+  motion("spot-depigmentation", { fr: "Spot de sensibilisation", en: "Awareness spot" }, "Spot dépigmentation", "ONG AICHA", "Spot de sensibilisation aux risques de la dépigmentation de la peau.", "Awareness spot on the risks of skin bleaching."),
+  motion("ong-aicha-don", { fr: "Vidéo pour les dons en ligne", en: "Online donations video" }, "Faire un don", "ONG AICHA", "Vidéo de promotion du don en ligne sur le site de l'ONG.", "Promo video for online donations on the NGO website."),
+  motion("nova-dermax-nouvel-an", { fr: "Vidéo promotionnelle", en: "Promotional video" }, "Promo Nouvel An", "Nova Dermax", "Vidéo promotionnelle des offres du Nouvel An de Nova Dermax, centre de soins esthétiques.", "New Year offers promo video for Nova Dermax, an aesthetic care centre."),
+  motion("nova-dermax-services", { fr: "Vidéo de présentation des soins", en: "Treatments showcase video" }, "Nos soins", "Nova Dermax", "Présentation vidéo des soins esthétiques de Nova Dermax.", "Video showcase of Nova Dermax aesthetic treatments."),
+  motion("gomycode", { fr: "Vidéo de présentation", en: "Showcase video" }, "GOMYCODE", "GOMYCODE", "Vidéo de présentation des formations GOMYCODE.", "Video showcasing GOMYCODE's training programs."),
+  motion("odc-portail", { fr: "Motion design, projet personnel", en: "Motion design, personal project" }, "Portail ODC", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation du portail de formations Orange Digital Center.", "Motion design presenting the Orange Digital Center training portal."),
+  motion("mtn-skills-academy", { fr: "Motion design, projet personnel", en: "Motion design, personal project" }, "MTN Skills Academy", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation des cours gratuits de MTN Skills Academy.", "Motion design presenting MTN Skills Academy's free courses."),
+  motion("adyen", { fr: "Motion design, projet personnel", en: "Motion design, personal project" }, "Adyen", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation d'une plateforme de paiements.", "Motion design presenting a payments platform."),
   {
     key: "versatile-branding",
+    kind: { fr: "Système visuel d'un centre de soins", en: "Care centre visual system" },
     title: "Versatile Branding",
     client: "Nova Dermax",
     category: "branding",
@@ -344,6 +351,7 @@ export const projects = [
   },
   {
     key: "beauty-shop",
+    kind: { fr: "Packaging de cosmétiques", en: "Cosmetics packaging" },
     title: "The Beauty Shop",
     client: "Cosmétique",
     category: "branding",
@@ -358,6 +366,7 @@ export const projects = [
   },
   {
     key: "ekm",
+    kind: { fr: "Campagne d'une marque de parfums", en: "Fragrance brand campaign" },
     title: "EKM Senteurs de Luxe",
     client: "Parfumerie",
     category: "print",
@@ -372,6 +381,7 @@ export const projects = [
   },
   {
     key: "pkos",
+    kind: { fr: "Identité d'une sandwicherie", en: "Sandwich shop identity" },
     title: "P'KOS Sandwich",
     client: "Restaurant",
     category: "branding",
@@ -386,6 +396,7 @@ export const projects = [
   },
   {
     key: "jid",
+    kind: { fr: "Affiches et programme d'un congrès", en: "Congress posters and programme" },
     title: { fr: "Congrès JID 2025", en: "JID 2025 congress" },
     client: { fr: "Congrès de dermatologie", en: "Dermatology congress" },
     category: "print",
@@ -400,6 +411,7 @@ export const projects = [
   },
   {
     key: "print-medical",
+    kind: { fr: "Affiches et supports imprimés", en: "Posters and print materials" },
     title: { fr: "Formations médicales", en: "Medical training" },
     client: "Santé",
     category: "print",
@@ -414,6 +426,7 @@ export const projects = [
   },
   {
     key: "covers",
+    kind: { fr: "Couvertures d'e-books", en: "E-book covers" },
     title: "Modern Covers",
     client: "Édition",
     category: "print",

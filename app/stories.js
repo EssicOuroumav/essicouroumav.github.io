@@ -418,4 +418,10 @@ export const proofs = {
 
 // Projets les plus aboutis, affichés en premier ; les autres suivent.
 export const chosen = ["markodience", "obraise", "gescom", "novembre-bleu", "ong-aicha", "aquapay", "ivert", "ardoize", "pkos", "jid", "prixci", "octobre-rose", "kerya", "coupure-af", "verdi", "civart"];
-export const showcase = ["markodience", "pkos", "gescom", "novembre-bleu"];
+// Accueil : quatre projets, chacun avec sa nature réelle (client, essai, en ligne, bénévolat).
+export const showcase = [
+  { key: "obraise", status: { fr: "Client", en: "Client" } },
+  { key: "aquapay", status: { fr: "En test", en: "In testing" } },
+  { key: "markodience", status: { fr: "En ligne", en: "Live" } },
+  { key: "novembre-bleu", status: { fr: "Bénévolat", en: "Volunteer" } },
+];

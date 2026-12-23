@@ -35,7 +35,6 @@ export default async function Page({ params }) {
       <Motion />
       <Cursor />
       <Header />
-      <div className="page-band" aria-hidden="true" />
       <main>
         <ProjectDetail slug={slug} />
         <Contact />
