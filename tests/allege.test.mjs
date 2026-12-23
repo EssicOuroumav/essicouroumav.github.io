@@ -2,7 +2,7 @@
 // `node tests/allege.test.mjs` lance tout ; `node tests/allege.test.mjs a4` lance un seul groupe.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
-import { contrastReport, revealAll, withBrowser } from "./navigateur.mjs";
+import { contrastReport, outside, revealAll, withBrowser } from "./navigateur.mjs";
 
 const OUT = "out";
 const only = process.argv[2];
@@ -161,7 +161,7 @@ const tests = {
       for (const w of [360, 390, 768, 1024, 1440, 1920]) {
         await b.open("/", w);
         const v = await b.evaluate(boxes);
-        if (v.scroll !== v.inner) fail("a5", `${w} px ${lang} : débordement (${v.scroll})`);
+        for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a5", `${w} px ${lang} : ${x} dépasse de l'écran`);
         for (const n of ["h1", "lead", "quote"]) if (v.photo.x < v[n].r - 0.5 && v[n].x < v.photo.r - 0.5 && v.photo.y < v[n].b - 0.5 && v[n].y < v.photo.b - 0.5) fail("a5", `${w} px ${lang} : le portrait recouvre ${n}`);
       }
     }

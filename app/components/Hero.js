@@ -9,7 +9,10 @@ export default function Hero() {
   return (
     <section id="top" className="hero">
       <div className="hero-top">
-        <h1>{t.heroTitle}</h1>
+        <h1>
+          <span className="sr-only">{profile.name} : </span>
+          {t.heroTitle}
+        </h1>
         <div className="hero-photo">
           <img src={withBase("/images/cisse-cutout.webp")} alt={profile.name} width="900" height="880" fetchPriority="high" />
         </div>

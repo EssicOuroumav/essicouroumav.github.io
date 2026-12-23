@@ -6,7 +6,7 @@ import { readFile, writeFile, stat, mkdtemp, rm } from "node:fs/promises";
 import { join, extname } from "node:path";
 import { tmpdir } from "node:os";
 import { spawn } from "node:child_process";
-import { contrastReport, revealAll } from "./navigateur.mjs";
+import { contrastReport, outside, revealAll } from "./navigateur.mjs";
 
 const OUT = "out";
 const only = process.argv[2];
@@ -107,8 +107,6 @@ const heroBoxes = () => {
   return {
     photo: rect(document.querySelector(".hero-photo")),
     text: [...document.querySelectorAll(".hero h1, .hero-bar p, .hero-bar a, .top-name, .top-right > *")].filter((el) => el.getBoundingClientRect().width > 0).map(rect),
-    scroll: document.documentElement.scrollWidth,
-    inner: window.innerWidth,
   };
 };
 
@@ -144,12 +142,12 @@ const tests = {
   async t10(b, base) {
     for (const w of [360, 390, 768, 900, 1024, 1180, 1440, 1920]) {
       await open(b, `${base}/`, w);
-      const { photo, text, scroll, inner } = await evaluate(b, heroBoxes);
+      const { photo, text } = await evaluate(b, heroBoxes);
       if (text.length < 5) fail("t10", `${w} px : premier écran incomplet`);
       text.forEach((t, i) => {
         for (const o of [photo, ...text.slice(i + 1)]) if (overlaps(o, t)) fail("t10", `${w} px : « ${o.name} » chevauche « ${t.name} »`);
       });
-      if (scroll !== inner) fail("t10", `${w} px : largeur de défilement ${scroll} ≠ fenêtre ${inner}`);
+      for (const x of (await evaluate(b, outside)).slice(0, 5)) fail("t10", `${w} px : ${x} dépasse de l'écran`);
     }
   },
 };

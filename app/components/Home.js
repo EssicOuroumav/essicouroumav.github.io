@@ -64,15 +64,15 @@ export function Showcase() {
           const title = tr(p.title);
           return (
             <article key={key} className="work-item">
-              <a href={detailHref(p)} data-cursor="view">
-                <span className="work-media">
+              <a href={detailHref(p)} data-cursor="view" aria-labelledby={`w-${key}`}>
+                <div className="work-media">
                   <ProjectVisual p={p} title={title} hoverTarget=".work-item" />
-                </span>
-                <span className="work-cap">
+                </div>
+                <div className="work-cap" id={`w-${key}`}>
                   <h3>{title}</h3>
                   <span>{tr(p.kind)}</span>
                   <span className="work-status">{tr(status)}</span>
-                </span>
+                </div>
               </a>
             </article>
           );
