@@ -5,6 +5,7 @@ export const SITE_URL = "https://essicouroumav.github.io";
 
 export const profile = {
   name: "Cisse Vamourou",
+  title: { fr: "Designer & créateur de produits digitaux", en: "Designer & creator of digital products" },
   email: "vamourou.ciisse@gmail.com",
   // Deux numéros, chacun avec son libellé. Le premier (personnel) sert aux boutons de devis.
   phones: [
@@ -103,7 +104,7 @@ export const projects = [
     featured: true,
     image: "/images/projects/markodience-site.jpg",
     logo: "/images/logos/markodience.png",
-    tags: ["Next.js", "Supabase", "IA"],
+    tags: ["Next.js", "Supabase", "Vercel"],
     desc: {
       fr: "Plateforme pour community managers : stratégie de marque, ligne éditoriale, audit et reporting assistés par l'IA.",
       en: "Platform for community managers: brand strategy, editorial planning, audits and reporting assisted by AI.",
@@ -259,7 +260,7 @@ export const projects = [
     category: "web",
     visual: "image",
     image: "/images/projects/kerya-site.jpg",
-    tags: ["Vibe coding", "IA", "Vercel"],
+    tags: [{ fr: "Formation en ligne", en: "Online training" }, "Prompt Engineering", "Vercel"],
     desc: {
       fr: "Plateforme de formation au Prompt Engineering : 9 modules, environ 12 h de contenu, exercices corrigés par l'IA.",
       en: "Prompt Engineering training platform: 9 modules, about 12 hours of content, AI-graded exercises.",
@@ -439,7 +440,6 @@ export const projects = [
 ];
 
 export const tools = [
-  { key: "claude", name: "Claude Code", logo: "/images/tools/claude.png", desc: { fr: "Sites et applications avec l'IA", en: "AI-assisted websites and apps" } },
   { key: "figma", name: "Figma", logo: "/images/tools/figma.png", desc: { fr: "Maquettes UI/UX et prototypes", en: "UI/UX mockups and prototypes" } },
   { key: "photoshop", name: "Photoshop", logo: "/images/tools/photoshop.png", desc: { fr: "Retouche photo et visuels publicitaires", en: "Photo retouching and ad visuals" } },
   { key: "aftereffects", name: "After Effects", logo: "/images/tools/after-effects.png", desc: { fr: "Animation et motion design", en: "Animation and motion design" } },

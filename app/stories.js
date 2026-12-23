@@ -1,6 +1,6 @@
 // Récits détaillés (faits tirés de la documentation de chaque projet ; rien d'inventé).
 // tagline : accroche ; facts : rôle, année, statut ; chapters : situation, choix, difficulté, aujourd'hui ; features : fonctions.
-const role = { fr: "Conception, design et développement assisté par l'IA", en: "Concept, design and AI-assisted development" };
+const role = { fr: "Conception, design et développement", en: "Concept, design and development" };
 
 export const caseStudies = {
   markodience: {
@@ -219,7 +219,7 @@ export const caseStudies = {
   },
   "ivert": {
     tagline: { fr: "Une photo, un premier avis, sans réseau.", en: "One photo, a first opinion, no network." },
-    facts: { role: { fr: "Conception, design et développement assisté par l'IA", en: "Concept, design and AI-assisted development" }, year: "2026", status: { fr: "En développement", en: "In development" } },
+    facts: { role: { fr: "Conception, design et développement", en: "Concept, design and development" }, year: "2026", status: { fr: "En développement", en: "In development" } },
     chapters: [
       { h: { fr: "La maladie n'attend pas le réseau.", en: "Disease does not wait for a signal." }, p: { fr: "Dans une plantation, la connexion manque souvent au moment où l'on remarque une tache sur une cabosse. Le modèle d'IA est donc installé dans le téléphone : la photo est analysée sur place.", en: "On a farm, there is often no connection when you notice a spot on a pod. So the AI model lives on the phone: the photo is analysed on the spot." } },
       { h: { fr: "Savoir dire « je ne sais pas ».", en: "Knowing how to say “I don't know”." }, p: { fr: "Une IA peut se tromper avec assurance. L'application écarte les photos qui ne ressemblent pas à la culture, au lieu de donner une réponse au hasard.", en: "An AI can be confidently wrong. The app rejects photos that do not look like the crop instead of giving a random answer." } },
@@ -242,7 +242,7 @@ export const caseStudies = {
   },
   "ardoize": {
     tagline: { fr: "Ton argent, au clair.", en: "Your money, made clear." },
-    facts: { role: { fr: "Conception, design et développement assisté par l'IA", en: "Concept, design and AI-assisted development" }, year: "2026", status: { fr: "En développement, essais sur téléphone", en: "In development, tested on a phone" } },
+    facts: { role: { fr: "Conception, design et développement", en: "Concept, design and development" }, year: "2026", status: { fr: "En développement, essais sur téléphone", en: "In development, tested on a phone" } },
     chapters: [
       { h: { fr: "Le cahier ne dit pas tout.", en: "The notebook does not tell everything." }, p: { fr: "Dans une boutique de quartier, les dettes sont notées dans un cahier. Il ne rappelle pas qui relancer et ne dit pas ce que chaque produit rapporte. Ardoize réunit la caisse, le stock et les dettes.", en: "In a neighbourhood shop, debts are written in a notebook. It does not say who to remind or what each product earns. Ardoize brings the till, the stock and the debts together." } },
       { h: { fr: "Plus rapide que le stylo.", en: "Faster than a pen." }, p: { fr: "Si noter une vente prend trop de temps, le boutiquier revient au cahier. L'écran de caisse part donc des produits les plus vendus : une vente se fait en 4 touches, 2,2 secondes lors de l'essai sur un Samsung S21 sans réseau.", en: "If recording a sale takes too long, the shopkeeper goes back to the notebook. So the till starts with best-selling products: a sale takes 4 taps, 2.2 seconds when tested offline on a Samsung S21." } },
@@ -269,7 +269,7 @@ export const caseStudies = {
   },
   "prixci": {
     tagline: { fr: "Savoir combien payer avant d'aller au marché.", en: "Know what to pay before going to market." },
-    facts: { role: { fr: "Conception, design et développement assisté par l'IA", en: "Concept, design and AI-assisted development" }, year: "2026", status: { fr: "En développement, essais sur téléphone", en: "In development, tested on a phone" } },
+    facts: { role: { fr: "Conception, design et développement", en: "Concept, design and development" }, year: "2026", status: { fr: "En développement, essais sur téléphone", en: "In development, tested on a phone" } },
     chapters: [
       { h: { fr: "Une application vide ne sert à rien.", en: "An empty app is useless." }, p: { fr: "Les applications participatives démarrent sans contenu. PrixCI embarque donc des prix de référence : elle est utile avant le premier signalement.", en: "Crowd-sourced apps start empty. So PrixCI ships with reference prices: it is useful before the first report." } },
       { h: { fr: "Faire confiance, mais vérifier.", en: "Trust, but verify." }, p: { fr: "Un signalement isolé peut être faux. Un prix devient visible après confirmation par plusieurs personnes, et une information contestée est masquée.", en: "A single report can be wrong. A price becomes visible after several people confirm it, and disputed information is hidden." } },
@@ -290,7 +290,7 @@ export const caseStudies = {
   },
   "kerya": {
     tagline: { fr: "Apprendre à parler à l'IA, en pratiquant.", en: "Learning to talk to AI by doing." },
-    facts: { role: { fr: "Conception, design et développement assisté par l'IA", en: "Concept, design and AI-assisted development" }, status: { fr: "En ligne", en: "Live" } },
+    facts: { role: { fr: "Conception, design et développement", en: "Concept, design and development" }, status: { fr: "En ligne", en: "Live" } },
     chapters: [
       { h: { fr: "Lire ne suffit pas.", en: "Reading is not enough." }, p: { fr: "On n'apprend pas à écrire une bonne consigne en lisant une définition. Chaque notion mène à un exercice, corrigé par l'IA.", en: "You do not learn to write a good prompt by reading a definition. Each concept leads to an exercise, graded by AI." } },
       { h: { fr: "Un chemin, du débutant à l'avancé.", en: "A path from beginner to advanced." }, p: { fr: "Neuf modules se suivent, des bases jusqu'à l'audit et à la sécurité des prompts, avec un projet final.", en: "Nine modules follow one another, from the basics to auditing and securing prompts, with a final project." } },

@@ -1,14 +1,14 @@
 import localFont from "next/font/local";
 import "./globals.css";
-import { SITE_URL } from "./data";
+import { SITE_URL, profile } from "./data";
 import { LangProvider } from "./i18n";
 
 // Police hébergée dans le dépôt (licence OFL, app/fonts/OFL.txt) : le build ne dépend plus de Google Fonts.
 const bricolage = localFont({ src: "./fonts/bricolage-grotesque.woff2", weight: "400 700", display: "swap", variable: "--font-sans" });
 
-const title = "Cisse Vamourou · Designer produit · développement agentique · Abidjan";
+const title = `${profile.name} · ${profile.title.fr} · Abidjan`;
 const description =
-  "Cisse Vamourou, designer produit et développement agentique à Abidjan : création de site web et d'application mobile, conçus puis construits avec des agents IA que je dirige. Aussi identité visuelle, logo et motion design en Côte d'Ivoire.";
+  "Cisse Vamourou, designer & créateur de produits digitaux à Abidjan : logo et identité visuelle, site web, application mobile et motion design, de l'idée à la mise en ligne, en Côte d'Ivoire.";
 
 export const metadata = {
   title,
@@ -21,7 +21,7 @@ export const metadata = {
     description,
     locale: "fr_FR",
     alternateLocale: ["en_US"],
-    images: [{ url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: "Cisse Vamourou, designer produit · développement agentique" }],
+    images: [{ url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: `${profile.name}, ${profile.title.fr}` }],
   },
   twitter: { card: "summary_large_image", title, description, images: [`${SITE_URL}/og.jpg`] },
 };

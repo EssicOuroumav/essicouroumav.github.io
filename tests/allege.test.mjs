@@ -15,6 +15,19 @@ if (existsSync(OUT)) list(OUT);
 const textFiles = files.filter((f) => [".html", ".txt", ".js", ".css", ".xml", ".vcf", ".json"].includes(extname(f)));
 const read = (f) => readFileSync(f, "utf8");
 
+// Texte réellement affiché, dans la langue demandée, sans la liste des certifications.
+const visibleText = async (b, path, lang) => {
+  await b.open(path, 1280);
+  await b.evaluate((l) => localStorage.setItem("lang", l), lang);
+  await b.open(path, 1280);
+  const text = await b.evaluate(() => {
+    document.querySelectorAll(".certs").forEach((n) => n.remove());
+    return document.body.innerText;
+  });
+  await b.evaluate(() => localStorage.setItem("lang", "fr"));
+  return text;
+};
+
 const tests = {
   // Police hébergée dans le site
   async a1(b) {
@@ -39,6 +52,35 @@ const tests = {
     if (!/bricolage/i.test(r.family)) fail("a1", `police du h1 : ${r.family}`);
     if (!r.loaded) fail("a1", "la police du h1 n'est pas chargée");
     if (r.missing.length) fail("a1", `caractères absents de la police : ${r.missing.join(" ")}`);
+  },
+
+  // Plus d'IA autour du profil, nouveau titre
+  async a2(b) {
+    const TITLE = "Designer & créateur de produits digitaux";
+    for (const lang of ["fr", "en"]) {
+      const text = await visibleText(b, "/", lang);
+      const bad = text.match(/\bIA\b|\bAI\b|[Aa]gent|[Cc]laude/);
+      if (bad) fail("a2", `accueil ${lang} : « ${text.slice(Math.max(0, bad.index - 30), bad.index + 30).replace(/\s+/g, " ")} »`);
+      const h1 = lang === "fr" ? "Je crée la marque et le produit qui va avec" : "I create the brand and the product that goes with it";
+      if (!text.replace(/\s+/g, " ").includes(h1)) fail("a2", `accueil ${lang} : titre « ${h1} » absent`);
+    }
+    for (const f of files) if (/claude/i.test(f)) fail("a2", `fichier au nom de Claude : ${f}`);
+    for (const f of [...textFiles, "README.md"]) {
+      const m = read(f).match(/claude|agentique|agentic/i);
+      if (m) fail("a2", `« ${m[0]} » dans ${f}`);
+    }
+    const home = read("out/index.html").replace(/&amp;/g, "&");
+    for (const [n, re] of Object.entries({ title: /<title>([^<]*)/, description: /name="description" content="([^"]*)/, "og:title": /property="og:title" content="([^"]*)/, "twitter:title": /name="twitter:title" content="([^"]*)/, "JSON-LD": /"jobTitle":"([^"]*)/ }))
+      if (!(home.match(re)?.[1] || "").toLowerCase().includes(TITLE.toLowerCase())) fail("a2", `${n} sans le nouveau titre`);
+    if (!read("out/contact/cisse-vamourou.vcf").includes(`TITLE:${TITLE}`)) fail("a2", "vCard sans le nouveau titre");
+    const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+    for (const slug of ["ivert", "markodience", "kerya"]) if (!/\bIA\b/.test(strip(read(`out/projets/${slug}/index.html`)))) fail("a2", `projets/${slug} n'explique plus la fonction d'IA`);
+    for (const slug of readdirSync("out/projets").filter((d) => existsSync(`out/projets/${d}/index.html`))) {
+      const role = read(`out/projets/${slug}/index.html`).match(/<dt>Mon rôle<\/dt><dd>([^<]*)/)?.[1] || "";
+      if (/\bIA\b/.test(role)) fail("a2", `projets/${slug} : rôle « ${role} »`);
+    }
+    const check = read("scripts/check.mjs");
+    if (!/\[\/agentique/.test(check) || !/\[\/claude/.test(check)) fail("a2", "scripts/check.mjs ne refuse pas « agentique » et « Claude »");
   },
 };
 

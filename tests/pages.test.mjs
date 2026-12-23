@@ -114,7 +114,7 @@ const tests = {
     if (!/\.nx-quote-mobile\{[^}]*display:(grid|flex|inline-flex)/.test(m900)) fail("t2", "le lien du premier écran doit s'afficher sous 900 px");
   },
   t3() {
-    const NEW_FR = "Designer produit · développement agentique";
+    const NEW_FR = "Designer & créateur de produits digitaux";
     const home = page("");
     const head = home.slice(0, home.indexOf("</head>"));
     const decode = (x) => x.replace(/&amp;/g, "&").replace(/&#x27;/g, "'");
@@ -127,28 +127,25 @@ const tests = {
       ["twitter:title", /<meta name="twitter:title" content="([^"]*)"/],
     ]) {
       const v = decode((head.match(re) || [])[1] || "");
-      if (!/designer produit/i.test(v) || !/agentique/i.test(v)) fail("t3", `${label} sans le nouveau titre : « ${v} »`);
+      if (!/designer & créateur de produits digitaux/i.test(v)) fail("t3", `${label} sans le nouveau titre : « ${v} »`);
     }
     // Haut de l'accueil : grand titre retiré à la demande du propriétaire (2026-12-10, trop de texte) ;
     // il reste dans <title>, la description et les métadonnées contrôlées ci-dessus.
     if (/class="nx-headline"/.test(home)) fail("t3", "le grand titre du haut de l'accueil doit rester retiré");
-    // H1 et accroche : conception puis construction avec des agents IA, l'humain reste aux commandes
+    // H1 et accroche : la marque et le produit, un seul interlocuteur (lot accueil-allege, sans parler d'IA).
     const h1 = ((home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "").replace(/<[^>]+>/g, "");
-    const lead = ((home.match(/<p class="nx-lead">([\s\S]*?)<\/p>/) || [])[1] || "").replace(/<[^>]+>/g, "");
-    const both = decode(h1 + " " + lead);
-    if (!/conçois|dessine/i.test(both)) fail("t3", "le h1 ou l'accroche doit dire que je conçois l'interface");
-    if (!/agents? IA/i.test(both) || !/Claude Code/.test(both)) fail("t3", "l'accroche doit nommer les agents IA (Claude Code)");
-    if (!/mise en ligne|en ligne/i.test(both)) fail("t3", "l'accroche doit aller jusqu'à la mise en ligne");
+    if (!decode(h1).includes("Je crée la marque et le produit qui va avec")) fail("t3", "titre de l'accueil inattendu");
+    if (!decode(home).includes("un seul interlocuteur à Abidjan, de l'idée à la mise en ligne")) fail("t3", "accroche de l'accueil inattendue");
     // Ancien titre absent partout
     const files = [];
     const list = (dir) => readdirSync(dir).forEach((n) => (statSync(join(dir, n)).isDirectory() ? list(join(dir, n)) : files.push(join(dir, n))));
     list(OUT);
     for (const f of files.filter((f) => /\.(html|txt|js|xml|vcf)$/.test(f)).concat(["README.md"])) {
       const tx = readFileSync(f, "utf8");
-      if (/créateur de produits digitaux|creator of digital products/.test(tx)) fail("t3", `ancien titre encore présent dans ${f}`);
+      if (/agentique|agentic/i.test(tx)) fail("t3", `ancien titre encore présent dans ${f}`);
     }
     const vcf = readFileSync(join(OUT, "contact/cisse-vamourou.vcf"), "utf8"); // produite depuis profile (t12)
-    if (!/TITLE:Designer produit · développement agentique/.test(vcf)) fail("t3", "la vCard doit porter le nouveau titre");
+    if (!/TITLE:Designer & créateur de produits digitaux/.test(vcf)) fail("t3", "la vCard doit porter le nouveau titre");
     if (!readFileSync("README.md", "utf8").includes(NEW_FR)) fail("t3", "le README doit reprendre le nouveau titre");
     // Image de partage refaite, 1200 × 630
     const og = readFileSync("public/og.jpg");
@@ -272,7 +269,7 @@ const tests = {
     if (!person) fail("t7", "accueil : Person absent du JSON-LD");
     else {
       if (person.name !== "Cisse Vamourou") fail("t7", "Person : nom attendu « Cisse Vamourou »");
-      if (!/Designer produit/.test(person.jobTitle || "")) fail("t7", "Person : titre absent");
+      if (person.jobTitle !== "Designer & créateur de produits digitaux") fail("t7", "Person : titre absent");
       if (!/^https:\/\/essicouroumav\.github\.io/.test(person.url || "")) fail("t7", "Person : url absente");
       const same = (person.sameAs || []).join(" ");
       if (!/linkedin\.com/.test(same) || !/behance\.net/.test(same)) fail("t7", "Person : sameAs LinkedIn et Behance attendus");
@@ -430,7 +427,7 @@ const tests = {
     // Journal
     const log = readFileSync("docs/PROGRESS.md", "utf8");
     const tail = log.slice(log.lastIndexOf("positionnement-mobile"));
-    if (!log.includes("positionnement-mobile") || !/Markodience/.test(tail) || !/Designer produit · développement agentique/.test(tail) || !/services/.test(tail)) fail("t12", "docs/PROGRESS.md : section du lot positionnement-mobile avec Markodience à la une, le nouveau titre et le tableau services retiré");
+    if (!log.includes("positionnement-mobile") || !/Markodience/.test(tail) || !/Designer & créateur de produits digitaux/.test(tail) || !/services/.test(tail)) fail("t12", "docs/PROGRESS.md : section du lot positionnement-mobile avec Markodience à la une, le nouveau titre et le tableau services retiré");
     // Contrôle des anciennes valeurs dans scripts/check.mjs
     const check = readFileSync("scripts/check.mjs", "utf8");
     if (!/profile\.phones/.test(check) || !/profile\.email/.test(check)) fail("t12", "scripts/check.mjs doit refuser tout e-mail ou numéro autre que ceux de profile");
