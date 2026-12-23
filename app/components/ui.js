@@ -61,61 +61,6 @@ export function LangSwitch() {
   );
 }
 
-// Apparitions au défilement (GSAP). Sans effet si l'utilisateur préfère réduire les animations.
-export function Motion() {
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let ctx;
-    let cancelled = false;
-    (async () => {
-      const { gsap } = await import("gsap");
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-      if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
-      ctx = gsap.context(() => {
-        gsap.utils.toArray("[data-reveal]").forEach((el) => {
-          gsap.from(el, {
-            y: 32,
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
-          });
-        });
-        gsap.utils.toArray("[data-count]").forEach((el) => {
-          const end = Number(el.dataset.count);
-          const obj = { v: 0 };
-          gsap.to(obj, {
-            v: end,
-            duration: 1.4,
-            ease: "power2.out",
-            scrollTrigger: { trigger: el, start: "top 95%", once: true },
-            onUpdate: () => (el.textContent = Math.round(obj.v)),
-          });
-        });
-      });
-    })();
-    return () => {
-      cancelled = true;
-      ctx?.revert();
-    };
-  }, []);
-  return null;
-}
-
-// Heure locale d'Abidjan, mise à jour chaque minute (vide au rendu statique pour éviter un décalage).
-export function LiveClock({ timeZone }) {
-  const [now, setNow] = useState("");
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone });
-    const tick = () => setNow(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, 30000);
-    return () => clearInterval(id);
-  }, [timeZone]);
-  return <time suppressHydrationWarning>{now || "--:--"}</time>;
-}
-
 // Vidéo muette en boucle : lancée quand elle est à l'écran (ou au survol de son parent), en pause sinon.
 export function LoopVideo({ src, poster, className, hoverTarget }) {
   const ref = useRef(null);

@@ -1,15 +1,14 @@
-import { JetBrains_Mono, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import { SITE_URL } from "./data";
+import { SITE_URL, profile } from "./data";
 import { LangProvider } from "./i18n";
 
-const poppins = Poppins({ subsets: ["latin"], display: "swap", weight: ["400", "500", "600", "700", "800"], variable: "--font-sans" });
-const poppinsItalic = Poppins({ subsets: ["latin"], display: "swap", weight: "800", style: "italic", variable: "--font-italic", preload: false });
-const mono = JetBrains_Mono({ subsets: ["latin"], display: "swap", weight: ["400", "500"], variable: "--font-mono" });
+// Police hébergée dans le dépôt (licence OFL, app/fonts/OFL.txt) : le build ne dépend plus de Google Fonts.
+const bricolage = localFont({ src: "./fonts/bricolage-grotesque.woff2", weight: "400 700", display: "swap", variable: "--font-sans" });
 
-const title = "Cisse Vamourou · Designer produit · développement agentique · Abidjan";
+const title = `${profile.name} · ${profile.title.fr} · Abidjan`;
 const description =
-  "Cisse Vamourou, designer produit et développement agentique à Abidjan : création de site web et d'application mobile, conçus puis construits avec des agents IA que je dirige. Aussi identité visuelle, logo et motion design en Côte d'Ivoire.";
+  "Cisse Vamourou, designer & créateur de produits digitaux à Abidjan : logo et identité visuelle, site web, application mobile et motion design, de l'idée à la mise en ligne, en Côte d'Ivoire.";
 
 export const metadata = {
   title,
@@ -22,15 +21,15 @@ export const metadata = {
     description,
     locale: "fr_FR",
     alternateLocale: ["en_US"],
-    images: [{ url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: "Cisse Vamourou, designer produit · développement agentique" }],
+    images: [{ url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: `${profile.name}, ${profile.title.fr}` }],
   },
   twitter: { card: "summary_large_image", title, description, images: [`${SITE_URL}/og.jpg`] },
 };
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#EDE4F7" },
-    { media: "(prefers-color-scheme: dark)", color: "#1A1030" },
+    { media: "(prefers-color-scheme: light)", color: "#fdfbf7" },
+    { media: "(prefers-color-scheme: dark)", color: "#16112a" },
   ],
 };
 
@@ -54,7 +53,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!==
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={`${poppins.variable} ${poppinsItalic.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={bricolage.variable} suppressHydrationWarning>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={csp} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />

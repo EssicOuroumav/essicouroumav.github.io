@@ -5,6 +5,7 @@ export const SITE_URL = "https://essicouroumav.github.io";
 
 export const profile = {
   name: "Cisse Vamourou",
+  title: { fr: "Designer & créateur de produits digitaux", en: "Designer & creator of digital products" },
   email: "vamourou.ciisse@gmail.com",
   // Deux numéros, chacun avec son libellé. Le premier (personnel) sert aux boutons de devis.
   phones: [
@@ -18,22 +19,11 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/cisse-vamourou-a5a689132/",
   photo: "/images/cisse-avatar.jpg",
   experienceYears: 3,
-  coords: "5.36° N · 4.01° W",
-  timeZone: "Africa/Abidjan",
 };
 export const waLink = (phone) => `https://wa.me/${phone.number.slice(1)}`;
 // Numéro personnel : boutons « Devis gratuit » et « Envoyer sur WhatsApp » (comportement inchangé).
 profile.whatsapp = waLink(profile.phones[0]);
 profile.tel = `tel:${profile.phones[0].number}`;
-
-// Bande défilante sous le haut de l'accueil : les métiers, en boucle.
-export const marqueeItems = [
-  { fr: "Design graphique", en: "Graphic design" },
-  { fr: "Design UI/UX", en: "UI/UX design" },
-  { fr: "Sites et applications web", en: "Web design & development" },
-  { fr: "Motion design & vidéo", en: "Motion design & video" },
-  { fr: "Gestion des réseaux sociaux", en: "Social media management" },
-];
 
 // Filtres de la grille de projets, dans l'ordre d'affichage.
 export const categories = ["web", "uiux", "motion", "branding", "print"];
@@ -41,46 +31,34 @@ export const categories = ["web", "uiux", "motion", "branding", "print"];
 export const offers = { brand: ["branding", "print"], product: ["web", "uiux"], motion: ["motion"] };
 export const offerOf = (category) => Object.keys(offers).find((o) => offers[o].includes(category));
 
-// Montant en FCFA au format français : espaces insécables entre milliers et avant FCFA (30 000 FCFA).
-export const fcfa = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")}\u00a0FCFA`;
-
-// Les trois offres de l'accueil (« Mes trois offres ») : titre, texte, image et liens.
+// Les trois offres de l'accueil : ce que le client reçoit, et où en voir des exemples. Sans prix (choix du propriétaire).
 export const offerCards = [
   {
     h: { fr: "La marque", en: "The brand" },
-    p: { fr: "Vous lancez une activité, ou votre image ne vous ressemble plus. Vous repartez avec un logo, une charte et vos supports imprimés.", en: "You are launching a business, or your image no longer fits. You get a logo, guidelines and your printed materials." },
-    img: "/images/projects/skill-design.jpg",
-    // Prix « à partir de », catalogue Civ'Art 2026.
-    prices: [{ l: { fr: "Identité visuelle dès", en: "Visual identity from" }, from: 30000 }],
-    links: [["/design-graphique/", { fr: "Voir les visuels", en: "See the visuals" }], ["/projets/#brand", { fr: "Voir les identités", en: "See the identities" }]],
+    p: { fr: "Un logo, une charte et vos supports imprimés, pour lancer votre activité ou renouveler votre image.", en: "A logo, guidelines and printed materials, to launch your business or renew your image." },
+    link: ["/projets/#brand", { fr: "Voir les identités", en: "See the identities" }],
   },
   {
     h: { fr: "Le produit", en: "The product" },
-    p: { fr: "Vous voulez vendre, informer ou gérer en ligne. Vous repartez avec un site ou une application, conçu, développé et mis en ligne.", en: "You want to sell, inform or manage online. You get a website or app, designed, built and launched." },
-    img: "/images/projects/aquapay-app.jpg",
-    prices: [
-      { l: { fr: "Site dès", en: "Website from" }, from: 85000 },
-      { l: { fr: "Logiciel dès", en: "Software from" }, from: 100000 },
-      { l: { fr: "Application dès", en: "App from" }, from: 400000 },
-    ],
-    links: [["/projets/#product", { fr: "Voir les produits", en: "See the products" }], ["/projets/markodience/", { fr: "Exemple : Markodience", en: "Example: Markodience" }]],
+    p: { fr: "Un site ou une application pour vendre, informer ou gérer, conçu, développé et mis en ligne.", en: "A website or app to sell, inform or manage, designed, built and launched." },
+    link: ["/projets/#product", { fr: "Voir les produits", en: "See the products" }],
   },
   {
     h: { fr: "Le mouvement", en: "The motion" },
-    p: { fr: "Vous avez un message à faire passer sur les réseaux. Vous repartez avec un film, un motion design ou une série de carrousels.", en: "You have a message to share on social media. You get a film, a motion design piece or a carousel series." },
-    img: "/images/projects/skill-social.jpg",
-    prices: [{ l: { fr: "Prix selon la durée, devis gratuit", en: "Price depends on length, free quote" } }],
-    links: [["/projets/#motion", { fr: "Voir les vidéos", en: "See the videos" }], ["/design-graphique/#carrousels", { fr: "Voir les carrousels", en: "See the carousels" }]],
+    p: { fr: "Un film, un motion design ou une série de carrousels pour faire passer votre message.", en: "A film, a motion design piece or a carousel series to get your message across." },
+    link: ["/projets/#motion", { fr: "Voir les vidéos", en: "See the videos" }],
   },
 ];
 
 // visual : "browser" = capture de site dans un cadre de navigateur ; "image" = visuel plein cadre ;
 // "brand" = logo sur fond de couleur ; "video" = boucle muette (video + poster dans public/videos/).
+// kind : nature du projet en quelques mots, affichée sous son nom sur les cartes.
 // featured : affiché dans l'index de l'accueil.
 const MEGA = "https://mega.nz/folder/raAhBDbS#qW3neTURkLv3MXl07_U2Hw";
 
-const motion = (key, title, client, fr, en, featured = false) => ({
+const motion = (key, kind, title, client, fr, en, featured = false) => ({
   key,
+  kind,
   title,
   client,
   category: "motion",
@@ -96,6 +74,7 @@ const motion = (key, title, client, fr, en, featured = false) => ({
 export const projects = [
   {
     key: "markodience",
+    kind: { fr: "Plateforme pour community managers", en: "Platform for community managers" },
     title: "Markodience",
     client: "SaaS",
     category: "web",
@@ -103,7 +82,7 @@ export const projects = [
     featured: true,
     image: "/images/projects/markodience-site.jpg",
     logo: "/images/logos/markodience.png",
-    tags: ["Next.js", "Supabase", "IA"],
+    tags: ["Next.js", "Supabase", "Vercel"],
     desc: {
       fr: "Plateforme pour community managers : stratégie de marque, ligne éditoriale, audit et reporting assistés par l'IA.",
       en: "Platform for community managers: brand strategy, editorial planning, audits and reporting assisted by AI.",
@@ -112,6 +91,7 @@ export const projects = [
   },
   {
     key: "gescom",
+    kind: { fr: "Logiciel de gestion d'un studio", en: "Studio management software" },
     title: "GESCOM",
     client: "Civ'Art",
     category: "web",
@@ -128,6 +108,7 @@ export const projects = [
   },
   {
     key: "aquapay",
+    kind: { fr: "Recharge d'eau prépayée", en: "Prepaid water top-up" },
     title: "AquaPay",
     client: { fr: "Eau prépayée", en: "Prepaid water" },
     category: "web",
@@ -144,6 +125,7 @@ export const projects = [
   },
   {
     key: "aquapay-web",
+    kind: { fr: "Site et espace client", en: "Website and customer area" },
     title: { fr: "AquaPay, site web", en: "AquaPay website" },
     client: { fr: "Eau prépayée", en: "Prepaid water" },
     category: "web",
@@ -159,6 +141,7 @@ export const projects = [
   },
   {
     key: "coupure-af",
+    kind: { fr: "Suivi des coupures d'électricité", en: "Power outage tracking" },
     title: "Coupure AF",
     client: "Dashboard",
     category: "uiux",
@@ -172,10 +155,11 @@ export const projects = [
     },
     links: { figma: "https://www.figma.com/design/3hiEXTUINIDBVY7tBaggld/Projet-nike?node-id=1104-532" },
   },
-  motion("novembre-bleu", "Novembre Bleu", "ONG AICHA", "Campagne de sensibilisation au dépistage du cancer de la prostate pour Novembre Bleu : signes d'alerte, consultation, mobilisation des hommes.", "Prostate cancer screening awareness campaign for Blue November: warning signs, seeing a doctor, getting men involved.", true),
-  motion("octobre-rose", "La Minute Rose", "ONG AICHA", "Film de sensibilisation au dépistage du cancer du sein pour Octobre Rose.", "Breast cancer screening awareness film for Pink October.", true),
+  motion("novembre-bleu", { fr: "Campagne de santé en vidéo", en: "Health campaign on video" }, "Novembre Bleu", "ONG AICHA", "Campagne de sensibilisation au dépistage du cancer de la prostate pour Novembre Bleu : signes d'alerte, consultation, mobilisation des hommes.", "Prostate cancer screening awareness campaign for Blue November: warning signs, seeing a doctor, getting men involved.", true),
+  motion("octobre-rose", { fr: "Film pour Octobre Rose", en: "Pink October film" }, "La Minute Rose", "ONG AICHA", "Film de sensibilisation au dépistage du cancer du sein pour Octobre Rose.", "Breast cancer screening awareness film for Pink October.", true),
   {
     key: "ivert",
+    kind: { fr: "Diagnostic des maladies du cacao", en: "Cocoa disease diagnosis" },
     title: "IVERT",
     client: "Agritech",
     category: "web",
@@ -192,6 +176,7 @@ export const projects = [
   },
   {
     key: "ardoize",
+    kind: { fr: "Caisse et carnet de dettes", en: "Shop till and credit book" },
     title: "Ardoize",
     client: { fr: "Caisse de boutique", en: "Shop till" },
     category: "web",
@@ -207,6 +192,7 @@ export const projects = [
   },
   {
     key: "obraise",
+    kind: { fr: "Identité d'un restaurant", en: "Restaurant identity" },
     title: "O'Braisé chez Camara",
     client: "Restaurant",
     category: "branding",
@@ -220,9 +206,10 @@ export const projects = [
     },
     links: { behance: "https://www.behance.net/gallery/256437501/IDENTITE-VISUELLE-0BRAISE-CHEZ-CAMARA" },
   },
-  motion("civart", "Civ'Art Studio", "Civ'Art", "Film de présentation du studio : motion design, vidéo et identité.", "Studio showreel: motion design, video and identity.", true),
+  motion("civart", { fr: "Film de présentation du studio", en: "Studio showreel" }, "Civ'Art Studio", "Civ'Art", "Film de présentation du studio : motion design, vidéo et identité.", "Studio showreel: motion design, video and identity.", true),
   {
     key: "ong-aicha",
+    kind: { fr: "Site associatif en trois langues", en: "Non-profit site in three languages" },
     title: "ONG AICHA",
     client: "ONG",
     category: "web",
@@ -239,6 +226,7 @@ export const projects = [
   },
   {
     key: "verdi",
+    kind: { fr: "Charte d'un restaurant-café", en: "Café-restaurant guidelines" },
     title: "VERDI",
     client: { fr: "Restaurant-café", en: "Café-restaurant" },
     category: "branding",
@@ -254,12 +242,13 @@ export const projects = [
   },
   {
     key: "kerya",
+    kind: { fr: "Plateforme de formation en ligne", en: "Online training platform" },
     title: "Kerya",
     client: "EdTech",
     category: "web",
     visual: "image",
     image: "/images/projects/kerya-site.jpg",
-    tags: ["Vibe coding", "IA", "Vercel"],
+    tags: [{ fr: "Formation en ligne", en: "Online training" }, "Prompt Engineering", "Vercel"],
     desc: {
       fr: "Plateforme de formation au Prompt Engineering : 9 modules, environ 12 h de contenu, exercices corrigés par l'IA.",
       en: "Prompt Engineering training platform: 9 modules, about 12 hours of content, AI-graded exercises.",
@@ -268,6 +257,7 @@ export const projects = [
   },
   {
     key: "ivert-dechets",
+    kind: { fr: "Application de tri des déchets", en: "Waste sorting app" },
     title: "IVERT Recyclage",
     client: "GreenTech",
     category: "uiux",
@@ -282,6 +272,7 @@ export const projects = [
   },
   {
     key: "essic-fitness",
+    kind: { fr: "Site de coaching sportif", en: "Fitness coaching site" },
     title: "Essic Fitness+",
     client: "Sport",
     category: "uiux",
@@ -299,6 +290,7 @@ export const projects = [
   },
   {
     key: "prixci",
+    kind: { fr: "Prix des denrées et transports", en: "Food and transport prices" },
     title: "PrixCI",
     client: "Civic tech",
     category: "web",
@@ -315,6 +307,7 @@ export const projects = [
   },
   {
     key: "kateni",
+    kind: { fr: "Analyse de données sportives", en: "Sports data analysis" },
     title: "Kateni",
     client: "Data",
     category: "web",
@@ -329,17 +322,18 @@ export const projects = [
     },
     links: { github: "https://github.com/EssicOuroumav/kateni" },
   },
-  motion("vague-rose", "Vague Rose", "ONG AICHA", "Campagne vidéo Octobre Rose : « Femmes, prenez soin de vous ».", "Pink October video campaign: \"Women, take care of yourselves\"."),
-  motion("spot-depigmentation", "Spot dépigmentation", "ONG AICHA", "Spot de sensibilisation aux risques de la dépigmentation de la peau.", "Awareness spot on the risks of skin bleaching."),
-  motion("ong-aicha-don", "Faire un don", "ONG AICHA", "Vidéo de promotion du don en ligne sur le site de l'ONG.", "Promo video for online donations on the NGO website."),
-  motion("nova-dermax-nouvel-an", "Promo Nouvel An", "Nova Dermax", "Vidéo promotionnelle des offres du Nouvel An de Nova Dermax, centre de soins esthétiques.", "New Year offers promo video for Nova Dermax, an aesthetic care centre."),
-  motion("nova-dermax-services", "Nos soins", "Nova Dermax", "Présentation vidéo des soins esthétiques de Nova Dermax.", "Video showcase of Nova Dermax aesthetic treatments."),
-  motion("gomycode", "GOMYCODE", "GOMYCODE", "Vidéo de présentation des formations GOMYCODE.", "Video showcasing GOMYCODE's training programs."),
-  motion("odc-portail", "Portail ODC", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation du portail de formations Orange Digital Center.", "Motion design presenting the Orange Digital Center training portal."),
-  motion("mtn-skills-academy", "MTN Skills Academy", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation des cours gratuits de MTN Skills Academy.", "Motion design presenting MTN Skills Academy's free courses."),
-  motion("adyen", "Adyen", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation d'une plateforme de paiements.", "Motion design presenting a payments platform."),
+  motion("vague-rose", { fr: "Campagne vidéo de prévention", en: "Prevention video campaign" }, "Vague Rose", "ONG AICHA", "Campagne vidéo Octobre Rose : « Femmes, prenez soin de vous ».", "Pink October video campaign: \"Women, take care of yourselves\"."),
+  motion("spot-depigmentation", { fr: "Spot de sensibilisation", en: "Awareness spot" }, "Spot dépigmentation", "ONG AICHA", "Spot de sensibilisation aux risques de la dépigmentation de la peau.", "Awareness spot on the risks of skin bleaching."),
+  motion("ong-aicha-don", { fr: "Vidéo pour les dons en ligne", en: "Online donations video" }, "Faire un don", "ONG AICHA", "Vidéo de promotion du don en ligne sur le site de l'ONG.", "Promo video for online donations on the NGO website."),
+  motion("nova-dermax-nouvel-an", { fr: "Vidéo promotionnelle", en: "Promotional video" }, "Promo Nouvel An", "Nova Dermax", "Vidéo promotionnelle des offres du Nouvel An de Nova Dermax, centre de soins esthétiques.", "New Year offers promo video for Nova Dermax, an aesthetic care centre."),
+  motion("nova-dermax-services", { fr: "Vidéo de présentation des soins", en: "Treatments showcase video" }, "Nos soins", "Nova Dermax", "Présentation vidéo des soins esthétiques de Nova Dermax.", "Video showcase of Nova Dermax aesthetic treatments."),
+  motion("gomycode", { fr: "Vidéo de présentation", en: "Showcase video" }, "GOMYCODE", "GOMYCODE", "Vidéo de présentation des formations GOMYCODE.", "Video showcasing GOMYCODE's training programs."),
+  motion("odc-portail", { fr: "Motion design, projet personnel", en: "Motion design, personal project" }, "Portail ODC", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation du portail de formations Orange Digital Center.", "Motion design presenting the Orange Digital Center training portal."),
+  motion("mtn-skills-academy", { fr: "Motion design, projet personnel", en: "Motion design, personal project" }, "MTN Skills Academy", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation des cours gratuits de MTN Skills Academy.", "Motion design presenting MTN Skills Academy's free courses."),
+  motion("adyen", { fr: "Motion design, projet personnel", en: "Motion design, personal project" }, "Adyen", { fr: "Projet personnel", en: "Personal project" }, "Motion design de présentation d'une plateforme de paiements.", "Motion design presenting a payments platform."),
   {
     key: "versatile-branding",
+    kind: { fr: "Système visuel d'un centre de soins", en: "Care centre visual system" },
     title: "Versatile Branding",
     client: "Nova Dermax",
     category: "branding",
@@ -354,6 +348,7 @@ export const projects = [
   },
   {
     key: "beauty-shop",
+    kind: { fr: "Packaging de cosmétiques", en: "Cosmetics packaging" },
     title: "The Beauty Shop",
     client: "Cosmétique",
     category: "branding",
@@ -368,6 +363,7 @@ export const projects = [
   },
   {
     key: "ekm",
+    kind: { fr: "Campagne d'une marque de parfums", en: "Fragrance brand campaign" },
     title: "EKM Senteurs de Luxe",
     client: "Parfumerie",
     category: "print",
@@ -382,6 +378,7 @@ export const projects = [
   },
   {
     key: "pkos",
+    kind: { fr: "Identité d'une sandwicherie", en: "Sandwich shop identity" },
     title: "P'KOS Sandwich",
     client: "Restaurant",
     category: "branding",
@@ -396,6 +393,7 @@ export const projects = [
   },
   {
     key: "jid",
+    kind: { fr: "Affiches et programme d'un congrès", en: "Congress posters and programme" },
     title: { fr: "Congrès JID 2025", en: "JID 2025 congress" },
     client: { fr: "Congrès de dermatologie", en: "Dermatology congress" },
     category: "print",
@@ -410,6 +408,7 @@ export const projects = [
   },
   {
     key: "print-medical",
+    kind: { fr: "Affiches et supports imprimés", en: "Posters and print materials" },
     title: { fr: "Formations médicales", en: "Medical training" },
     client: "Santé",
     category: "print",
@@ -424,6 +423,7 @@ export const projects = [
   },
   {
     key: "covers",
+    kind: { fr: "Couvertures d'e-books", en: "E-book covers" },
     title: "Modern Covers",
     client: "Édition",
     category: "print",
@@ -439,7 +439,6 @@ export const projects = [
 ];
 
 export const tools = [
-  { key: "claude", name: "Claude Code", logo: "/images/tools/claude.png", desc: { fr: "Sites et applications avec l'IA", en: "AI-assisted websites and apps" } },
   { key: "figma", name: "Figma", logo: "/images/tools/figma.png", desc: { fr: "Maquettes UI/UX et prototypes", en: "UI/UX mockups and prototypes" } },
   { key: "photoshop", name: "Photoshop", logo: "/images/tools/photoshop.png", desc: { fr: "Retouche photo et visuels publicitaires", en: "Photo retouching and ad visuals" } },
   { key: "aftereffects", name: "After Effects", logo: "/images/tools/after-effects.png", desc: { fr: "Animation et motion design", en: "Animation and motion design" } },
@@ -450,56 +449,11 @@ export const tools = [
   { key: "meta", name: "Meta Ads", logo: "/images/tools/meta-ads.png", desc: { fr: "Campagnes Facebook et Instagram", en: "Facebook and Instagram campaigns" } },
 ];
 
+// Parcours résumé en trois lignes ; formation et certifications sont dans le CV (docs/cv/cv.html).
 export const journey = [
-  {
-    when: { fr: "Aujourd'hui", en: "Present" },
-    title: { fr: "Fondateur de Civ'Art", en: "Founder of Civ'Art" },
-    place: { fr: "Studio créatif, Port-Bouët (Abidjan)", en: "Creative studio, Port-Bouët (Abidjan)" },
-    desc: {
-      fr: "Identités visuelles, sites, vidéos et gestion des réseaux sociaux pour des marques, des ONG et des entrepreneurs (Nova Dermax, O'Braisé chez Camara, ONG AICHA…), avec GESCOM, l'outil de gestion du studio.",
-      en: "Visual identities, websites, videos and social media management for brands, NGOs and entrepreneurs (Nova Dermax, O'Braisé chez Camara, ONG AICHA…), with GESCOM, the studio's management tool.",
-    },
-  },
-  {
-    when: { fr: "2021 – aujourd'hui", en: "2021 – present" },
-    title: { fr: "Designer graphique & Community Manager", en: "Graphic Designer & Community Manager" },
-    place: { fr: "ONG AICHA, Port-Bouët (bénévolat)", en: "ONG AICHA, Port-Bouët (volunteer)" },
-    desc: {
-      fr: "Vidéos, affiches et carrousels pour les campagnes de sensibilisation et de collecte de fonds, gestion des communautés Facebook et Instagram, rapports de performance.",
-      en: "Videos, posters and carousels for awareness and fundraising campaigns, Facebook and Instagram community management, performance reports.",
-    },
-  },
-  {
-    when: { fr: "Fév. – avr. 2023", en: "Feb. – Apr. 2023" },
-    title: { fr: "Assistant Community Manager", en: "Assistant Community Manager" },
-    place: { fr: "Web Services, Yopougon", en: "Web Services, Yopougon" },
-    desc: {
-      fr: "Promotion de l'image de marque, création et fidélisation de communautés, analyse des audiences et veille de l'e-réputation.",
-      en: "Brand promotion, community building and retention, audience analysis and e-reputation monitoring.",
-    },
-  },
-  {
-    when: { fr: "Projets", en: "Projects" },
-    title: { fr: "Kerya et Wina Services", en: "Kerya and Wina Services" },
-    place: { fr: "Plateforme de formation (Kerya) · programme de coaching (Wina Services)", en: "Training platform (Kerya) · coaching program (Wina Services)" },
-    desc: {
-      fr: "Conception d'une plateforme de formation au Prompt Engineering, et supports de branding personnel et contenus pédagogiques pour un programme de coaching en 6 modules.",
-      en: "Built a Prompt Engineering training platform, and created personal branding materials and course content for a 6-module coaching program.",
-    },
-  },
-  {
-    when: { fr: "2020 – 2022", en: "2020 – 2022" },
-    title: { fr: "BTS Gestion Commerciale", en: "BTS in Business Management" },
-    place: { fr: "CBCG CI", en: "CBCG CI" },
-    desc: { fr: "", en: "" },
-  },
-];
-
-export const certifications = [
-  { fr: "Marketing Digital, Orange Digital Center / Coursera", en: "Digital Marketing, Orange Digital Center / Coursera" },
-  { fr: "Intelligence Artificielle, Orange Digital Center / Coursera", en: "Artificial Intelligence, Orange Digital Center / Coursera" },
-  { fr: "Appliquer l'IA : analyser les avis des clients, Cybastion IT Academy", en: "Applied AI: analysing customer reviews, Cybastion IT Academy" },
-  { fr: "Informatique & équipements mobiles, Cisco Networking Academy", en: "IT & mobile devices, Cisco Networking Academy" },
+  { when: { fr: "Aujourd'hui", en: "Present" }, title: { fr: "Fondateur de Civ'Art", en: "Founder of Civ'Art" }, place: { fr: "Studio créatif, Port-Bouët (Abidjan)", en: "Creative studio, Port-Bouët (Abidjan)" } },
+  { when: { fr: "2021 – aujourd'hui", en: "2021 – present" }, title: { fr: "Designer graphique et community manager", en: "Graphic designer and community manager" }, place: { fr: "ONG AICHA, Port-Bouët (bénévolat)", en: "ONG AICHA, Port-Bouët (volunteer)" } },
+  { when: { fr: "Fév. – avr. 2023", en: "Feb. – Apr. 2023" }, title: { fr: "Assistant community manager", en: "Assistant community manager" }, place: { fr: "Web Services, Yopougon", en: "Web Services, Yopougon" } },
 ];
 
 // Récit des projets phares sur leur page détail : le défi, la réponse, le résultat.

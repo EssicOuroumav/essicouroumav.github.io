@@ -69,8 +69,9 @@ if (!existsSync(OUT)) {
     [/0707725982|07 07 72 59 82/, "téléphone de la référence"],
     [/Kourouma/, "nom de la référence"],
     [/sk-ant-|ghp_|gho_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY/, "secret"],
-    // Ancien titre de profil, remplacé par « Designer produit · développement agentique ».
-    [/créateur de produits digitaux|creator of digital products/, "ancien titre de profil"],
+    // Lot accueil-allege : l'IA n'est plus un argument autour du profil.
+    [/agentique|agentic/i, "ancien titre de profil"],
+    [/claude/i, "mention de Claude"],
   ];
   // Emoji et symboles typographiques utilisés comme icônes (règle : vraies icônes uniquement).
   const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}•✓✔×]/u;

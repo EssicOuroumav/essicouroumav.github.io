@@ -1,14 +1,13 @@
 // Données structurées (JSON-LD) lues par les moteurs de recherche.
-import { SITE_URL, fcfa, offerCards, profile } from "./data";
+import { SITE_URL, profile } from "./data";
 
 const fr = (v) => (v && typeof v === "object" ? v.fr : v);
-const amounts = offerCards.flatMap((o) => o.prices.map((p) => p.from).filter(Boolean));
 
 const person = {
   "@type": "Person",
   "@id": `${SITE_URL}/#person`,
   name: profile.name,
-  jobTitle: "Designer produit · développement agentique",
+  jobTitle: profile.title.fr,
   url: `${SITE_URL}/`,
   image: `${SITE_URL}${profile.photo}`,
   email: profile.email,
@@ -33,7 +32,6 @@ export const homeJsonLd = {
       telephone: profile.phones[1].number,
       areaServed: { "@type": "Country", name: "Côte d'Ivoire" },
       address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
-      priceRange: `${fcfa(Math.min(...amounts))} – ${fcfa(Math.max(...amounts))}`,
       sameAs: [profile.civart],
     },
   ],

@@ -167,3 +167,22 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 ## v12.3 (2026-12-10) : CV et cartes de preuves
 - CV PDF refait avec le nouveau titre et les deux numéros ; sa source est maintenant gardée (`docs/cv/cv.html`), PDF refait par `node scripts/cv.mjs` (Chrome sans fenêtre, A4).
 - Accueil : bande défilante remise, grand titre retiré, pastille Civ'Art dans le panneau violet, en-tête en une pastille. Cartes de preuves avec l'image du projet, étiquette en verre et couleur par nature de travail.
+
+## Lot « accueil-allege » (23 décembre 2026)
+
+- **Police** : Bricolage Grotesque est hébergée dans `app/fonts/` (licence OFL à côté), un seul fichier de 77 Ko.
+  Le build ne demande plus rien à Google. Pour le revérifier :
+  `rm -rf .next out && HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 npm run build` (essai du 23/12 : réussi).
+- `npm run check` lance aussi Chrome sans fenêtre (`tests/navigateur.mjs`) ; toutes les attentes sont bornées.
+- Titre de profil : « Designer & créateur de produits digitaux » (EN « Designer & creator of digital products »), écrit une seule fois dans `app/data.js` (`profile.title`). Il remplace celui de la v12.1.
+- L'IA et Claude ne sont plus cités autour du profil (accueil, métadonnées, outils, rôles). L'IA reste décrite quand c'est la fonction du produit (IVERT, Markodience, Kerya) et dans les certifications. `scripts/check.mjs` échoue si « agentique » ou « Claude » revient dans `out/`.
+- Offres : aucun prix affiché ni publié dans les données structurées (choix du propriétaire) ; chaque offre garde son devis WhatsApp.
+- Couleurs : fond blanc crème `#fdfbf7`, encre `#1a1714`, cartes blanches à bordure fine ; le halo et les ombres violettes sont retirés. Le mode sombre est gardé.
+- Accueil (direction B, `docs/design/direction-B.png`) : en-tête simple, grand titre, portrait dans son cadre violet, une phrase, un seul bouton « Demander un devis », puis quatre grands projets. Bande défilante, heure, pastilles et projet à la une retirés.
+- Accueil allégé : quatre projets cités une seule fois, trois offres en texte, méthode, outils sur une ligne, parcours en trois lignes. Cartes de preuves et certifications retirées de l'accueil (formation et certifications restent dans le CV).
+- Contact : deux questions, un bouton WhatsApp, e-mail, appel, CV. Les deux numéros ne sont écrits que dans le pied de page, sur toutes les pages.
+- Page Projets : deux projets par ligne sur téléphone, un seul lien par carte. Pages de projet et galerie au même style, sans étiquettes en capitales. Animations d'apparition, gsap et textes inutilisés retirés.
+- CV (`docs/cv/cv.html`, une page A4) et image de partage (1200 × 630, `docs/design/og.html`) refaits à la direction B : nouveau titre, aucune mention d'IA. À refaire par `node scripts/cv.mjs` et `node scripts/og.mjs`. Le titre actuel est « Designer & créateur de produits digitaux » : ceux des sections v12 et v12.1 sont remplacés.
+- Contrôle final : build, `check.mjs`, `pages.test.mjs`, `allege.test.mjs` et `layout.test.mjs` conformes (code 0). `layout.test.mjs` ne fait pas partie de `.claude/verifier.sh` : le lancer à la main (`node tests/layout.test.mjs`). Captures des 4 pages, ordinateur et téléphone : `docs/captures/accueil-allege/`.
+- Mesures : accueil de 13 511 à 5 517 px sur téléphone (390 px) et de 8 697 à 4 020 px sur ordinateur (1440 px) ; page Projets de 16 073 à environ 5 100 px sur téléphone.
+- Méthode : `overflow-x: clip` sur la page rend `scrollWidth` muet ; un débordement se mesure élément par élément (`outside` dans `tests/navigateur.mjs`). Une police variable devient un dessin dans un PDF de Chrome : utiliser des graisses fixes pour garder un texte copiable.
