@@ -82,6 +82,24 @@ const tests = {
     const check = read("scripts/check.mjs");
     if (!/\[\/agentique/.test(check) || !/\[\/claude/.test(check)) fail("a2", "scripts/check.mjs ne refuse pas « agentique » et « Claude »");
   },
+
+  // Plus aucun prix affiché
+  async a3(b) {
+    const fr = await visibleText(b, "/", "fr");
+    const en = await visibleText(b, "/", "en");
+    const badFr = fr.match(/FCFA|(?:^|\s)dès\s|Tarifs|Acompte/);
+    const badEn = en.match(/FCFA|from\s+[\d.,]+|deposit|[Pp]rices?\b/);
+    if (badFr) fail("a3", `accueil FR : « ${badFr[0].trim()} »`);
+    if (badEn) fail("a3", `accueil EN : « ${badEn[0].trim()} »`);
+    const home = read("out/index.html");
+    if (/priceRange/.test(home)) fail("a3", "priceRange encore dans les données structurées");
+    const amount = home.match(/\b(30|85|100|400)(?:[\s\u00a0\u202f]|&nbsp;)?000\b/);
+    if (amount) fail("a3", `montant « ${amount[0]} » dans out/index.html`);
+    const quotes = [...home.matchAll(/<a class="offer-quote" href="(https:\/\/wa\.me\/\d+\?text=[^"]+)"/g)].map((m) => decodeURIComponent(m[1]));
+    for (const o of ["La marque", "Le produit", "Le mouvement"]) if (!quotes.some((q) => q.includes(`« ${o} »`))) fail("a3", `offre « ${o} » sans lien de devis qui la nomme`);
+    if (!/prix/.test(read("out/projets/prixci/index.html"))) fail("a3", "PrixCI ne parle plus de prix");
+    if (!/200 FCFA/.test(read("app/designs.js"))) fail("a3", "visuel MTN retiré de la galerie");
+  },
 };
 
 await withBrowser(async (b) => {

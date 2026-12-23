@@ -211,42 +211,18 @@ const tests = {
     if (now !== before) fail("t5", "la section « Mes trois offres » a changé à l'écran");
   },
   t6() {
-    const NB = "\u00a0";
-    const home = page("");
-    const sec = (home.match(/<section id="skills"[\s\S]*?<\/section>/) || [""])[0];
+    // Offres sans prix (lot accueil-allege) : trois offres, chacune avec son devis WhatsApp qui la nomme.
+    const sec = (page("").match(/<section id="skills"[\s\S]*?<\/section>/) || [""])[0];
     const cards = [...sec.matchAll(/<article[\s\S]*?<\/article>/g)].map((m) => m[0]);
     if (cards.length !== 3) fail("t6", `3 offres attendues, ${cards.length} trouvées`);
-    const strip = (x) => x.replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-    const expect = [
-      ["La marque", [`30${NB}000${NB}FCFA`]],
-      ["Le produit", [`85${NB}000${NB}FCFA`, `100${NB}000${NB}FCFA`, `400${NB}000${NB}FCFA`]],
-      ["Le mouvement", ["selon la durée", "devis gratuit"]],
-    ];
-    cards.forEach((c, i) => {
-      const [title, needs] = expect[i] || ["?", []];
-      const price = (c.match(/<div class="offer-buy">[\s\S]*?<\/div>/) || [""])[0];
-      if (!price) return fail("t6", `offre « ${title} » sans bloc de prix`);
-      for (const n of needs) if (!price.includes(n)) fail("t6", `offre « ${title} » : « ${n.replace(/\u00a0/g, "·")} » absent (espace insécable attendu)`);
-      const href = (price.match(/href="(https:\/\/wa\.me\/2250777543648\?text=[^"]+)"/) || [])[1];
+    ["La marque", "Le produit", "Le mouvement"].forEach((title, i) => {
+      const href = ((cards[i] || "").match(/href="(https:\/\/wa\.me\/2250777543648\?text=[^"]+)"/) || [])[1];
       if (!href) return fail("t6", `offre « ${title} » : bouton de devis WhatsApp absent`);
       const msg = decodeURIComponent(href.split("text=")[1].replace(/&amp;/g, "&"));
       if (!msg.includes(title)) fail("t6", `offre « ${title} » : le message prérempli ne nomme pas l'offre (${msg})`);
     });
-    const note = strip(sec).replace(/\u00a0/g, " ");
-    if (!note.includes("Tarifs indicatifs en FCFA. Le prix final figure sur votre devis. Acompte de 50 %, solde à la livraison, par Wave ou Mobile Money.")) fail("t6", "mention des tarifs absente ou différente");
-    const enNote = (dict.en.offerNote || "");
-    if (!/FCFA/.test(enNote) || !/50/.test(enNote)) fail("t6", "mention des tarifs en anglais absente (FCFA, acompte 50 %)");
-    // Montants écrits une seule fois, dans app/data.js.
-    for (const f of readdirSync("app").filter((x) => x.endsWith(".js")).map((x) => join("app", x)).concat(readdirSync("app/components").map((x) => join("app/components", x)))) {
-      const src = readFileSync(f, "utf8");
-      for (const n of ["30000", "85000", "100000", "400000", "30 000", "85 000", "100 000", "400 000"]) {
-        // Les minuteurs (setInterval(tick, 30000)) ne sont pas des prix : leurs lignes sont ignorées.
-        const body = src.split("\n").filter((l) => !/set(Interval|Timeout)\(/.test(l)).join("\n");
-        if (body.includes(n) && f !== join("app", "data.js")) fail("t6", `montant ${n} écrit hors de app/data.js : ${f}`);
-      }
-    }
-    const data = readFileSync("app/data.js", "utf8");
-    for (const n of [30000, 85000, 100000, 400000]) if ((data.match(new RegExp(`\\b${n}\\b`, "g")) || []).length !== 1) fail("t6", `montant ${n} : une seule occurrence attendue dans app/data.js`);
+    const src = readFileSync("app/data.js", "utf8") + readFileSync("app/dict.js", "utf8") + readFileSync("app/seo.js", "utf8");
+    if (/fcfa\(|prices:|priceRange|offerNote/.test(src)) fail("t6", "le code contient encore les prix des offres");
   },
   t7() {
     const home = page("");
@@ -282,7 +258,7 @@ const tests = {
       const a = civ.address || {};
       if (a.addressLocality !== "Abidjan") fail("t7", "ProfessionalService : adresse Abidjan absente");
       if (a.streetAddress) fail("t7", "ProfessionalService : pas de rue dans l'adresse");
-      if (!/FCFA/.test(civ.priceRange || "")) fail("t7", "ProfessionalService : priceRange en FCFA absent");
+      if (civ.priceRange) fail("t7", "ProfessionalService : priceRange ne doit plus être publié");
     }
     // Une fiche CreativeWork par page projet.
     const dir = join(OUT, "projets");
