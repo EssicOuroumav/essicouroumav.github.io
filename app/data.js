@@ -31,25 +31,22 @@ export const categories = ["web", "uiux", "motion", "branding", "print"];
 export const offers = { brand: ["branding", "print"], product: ["web", "uiux"], motion: ["motion"] };
 export const offerOf = (category) => Object.keys(offers).find((o) => offers[o].includes(category));
 
-// Les trois offres de l'accueil (« Mes trois offres ») : titre, texte, image et liens.
+// Les trois offres de l'accueil : ce que le client reçoit, et où en voir des exemples. Sans prix (choix du propriétaire).
 export const offerCards = [
   {
     h: { fr: "La marque", en: "The brand" },
-    p: { fr: "Vous lancez une activité, ou votre image ne vous ressemble plus. Vous repartez avec un logo, une charte et vos supports imprimés.", en: "You are launching a business, or your image no longer fits. You get a logo, guidelines and your printed materials." },
-    img: "/images/projects/skill-design.jpg",
-    links: [["/design-graphique/", { fr: "Voir les visuels", en: "See the visuals" }], ["/projets/#brand", { fr: "Voir les identités", en: "See the identities" }]],
+    p: { fr: "Un logo, une charte et vos supports imprimés, pour lancer votre activité ou renouveler votre image.", en: "A logo, guidelines and printed materials, to launch your business or renew your image." },
+    link: ["/projets/#brand", { fr: "Voir les identités", en: "See the identities" }],
   },
   {
     h: { fr: "Le produit", en: "The product" },
-    p: { fr: "Vous voulez vendre, informer ou gérer en ligne. Vous repartez avec un site ou une application, conçu, développé et mis en ligne.", en: "You want to sell, inform or manage online. You get a website or app, designed, built and launched." },
-    img: "/images/projects/aquapay-app.jpg",
-    links: [["/projets/#product", { fr: "Voir les produits", en: "See the products" }], ["/projets/markodience/", { fr: "Exemple : Markodience", en: "Example: Markodience" }]],
+    p: { fr: "Un site ou une application pour vendre, informer ou gérer, conçu, développé et mis en ligne.", en: "A website or app to sell, inform or manage, designed, built and launched." },
+    link: ["/projets/#product", { fr: "Voir les produits", en: "See the products" }],
   },
   {
     h: { fr: "Le mouvement", en: "The motion" },
-    p: { fr: "Vous avez un message à faire passer sur les réseaux. Vous repartez avec un film, un motion design ou une série de carrousels.", en: "You have a message to share on social media. You get a film, a motion design piece or a carousel series." },
-    img: "/images/projects/skill-social.jpg",
-    links: [["/projets/#motion", { fr: "Voir les vidéos", en: "See the videos" }], ["/design-graphique/#carrousels", { fr: "Voir les carrousels", en: "See the carousels" }]],
+    p: { fr: "Un film, un motion design ou une série de carrousels pour faire passer votre message.", en: "A film, a motion design piece or a carousel series to get your message across." },
+    link: ["/projets/#motion", { fr: "Voir les vidéos", en: "See the videos" }],
   },
 ];
 
@@ -452,56 +449,11 @@ export const tools = [
   { key: "meta", name: "Meta Ads", logo: "/images/tools/meta-ads.png", desc: { fr: "Campagnes Facebook et Instagram", en: "Facebook and Instagram campaigns" } },
 ];
 
+// Parcours résumé en trois lignes ; formation et certifications sont dans le CV (docs/cv/cv.html).
 export const journey = [
-  {
-    when: { fr: "Aujourd'hui", en: "Present" },
-    title: { fr: "Fondateur de Civ'Art", en: "Founder of Civ'Art" },
-    place: { fr: "Studio créatif, Port-Bouët (Abidjan)", en: "Creative studio, Port-Bouët (Abidjan)" },
-    desc: {
-      fr: "Identités visuelles, sites, vidéos et gestion des réseaux sociaux pour des marques, des ONG et des entrepreneurs (Nova Dermax, O'Braisé chez Camara, ONG AICHA…), avec GESCOM, l'outil de gestion du studio.",
-      en: "Visual identities, websites, videos and social media management for brands, NGOs and entrepreneurs (Nova Dermax, O'Braisé chez Camara, ONG AICHA…), with GESCOM, the studio's management tool.",
-    },
-  },
-  {
-    when: { fr: "2021 – aujourd'hui", en: "2021 – present" },
-    title: { fr: "Designer graphique & Community Manager", en: "Graphic Designer & Community Manager" },
-    place: { fr: "ONG AICHA, Port-Bouët (bénévolat)", en: "ONG AICHA, Port-Bouët (volunteer)" },
-    desc: {
-      fr: "Vidéos, affiches et carrousels pour les campagnes de sensibilisation et de collecte de fonds, gestion des communautés Facebook et Instagram, rapports de performance.",
-      en: "Videos, posters and carousels for awareness and fundraising campaigns, Facebook and Instagram community management, performance reports.",
-    },
-  },
-  {
-    when: { fr: "Fév. – avr. 2023", en: "Feb. – Apr. 2023" },
-    title: { fr: "Assistant Community Manager", en: "Assistant Community Manager" },
-    place: { fr: "Web Services, Yopougon", en: "Web Services, Yopougon" },
-    desc: {
-      fr: "Promotion de l'image de marque, création et fidélisation de communautés, analyse des audiences et veille de l'e-réputation.",
-      en: "Brand promotion, community building and retention, audience analysis and e-reputation monitoring.",
-    },
-  },
-  {
-    when: { fr: "Projets", en: "Projects" },
-    title: { fr: "Kerya et Wina Services", en: "Kerya and Wina Services" },
-    place: { fr: "Plateforme de formation (Kerya) · programme de coaching (Wina Services)", en: "Training platform (Kerya) · coaching program (Wina Services)" },
-    desc: {
-      fr: "Conception d'une plateforme de formation au Prompt Engineering, et supports de branding personnel et contenus pédagogiques pour un programme de coaching en 6 modules.",
-      en: "Built a Prompt Engineering training platform, and created personal branding materials and course content for a 6-module coaching program.",
-    },
-  },
-  {
-    when: { fr: "2020 – 2022", en: "2020 – 2022" },
-    title: { fr: "BTS Gestion Commerciale", en: "BTS in Business Management" },
-    place: { fr: "CBCG CI", en: "CBCG CI" },
-    desc: { fr: "", en: "" },
-  },
-];
-
-export const certifications = [
-  { fr: "Marketing Digital, Orange Digital Center / Coursera", en: "Digital Marketing, Orange Digital Center / Coursera" },
-  { fr: "Intelligence Artificielle, Orange Digital Center / Coursera", en: "Artificial Intelligence, Orange Digital Center / Coursera" },
-  { fr: "Appliquer l'IA : analyser les avis des clients, Cybastion IT Academy", en: "Applied AI: analysing customer reviews, Cybastion IT Academy" },
-  { fr: "Informatique & équipements mobiles, Cisco Networking Academy", en: "IT & mobile devices, Cisco Networking Academy" },
+  { when: { fr: "Aujourd'hui", en: "Present" }, title: { fr: "Fondateur de Civ'Art", en: "Founder of Civ'Art" }, place: { fr: "Studio créatif, Port-Bouët (Abidjan)", en: "Creative studio, Port-Bouët (Abidjan)" } },
+  { when: { fr: "2021 – aujourd'hui", en: "2021 – present" }, title: { fr: "Designer graphique et community manager", en: "Graphic designer and community manager" }, place: { fr: "ONG AICHA, Port-Bouët (bénévolat)", en: "ONG AICHA, Port-Bouët (volunteer)" } },
+  { when: { fr: "Fév. – avr. 2023", en: "Feb. – Apr. 2023" }, title: { fr: "Assistant community manager", en: "Assistant community manager" }, place: { fr: "Web Services, Yopougon", en: "Web Services, Yopougon" } },
 ];
 
 // Récit des projets phares sur leur page détail : le défi, la réponse, le résultat.

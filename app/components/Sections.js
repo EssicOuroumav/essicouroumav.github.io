@@ -2,60 +2,10 @@
 import { useState } from "react";
 import { Download, Mail, Phone, UserPlus } from "lucide-react";
 
-import { certifications, journey, profile, waLink } from "../data";
+import { profile, waLink } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { BrandIcon } from "./ui";
-
-// En-tête de section : index mono « 01 / 05 », surtitre, grand titre, introduction.
-export function SectionHead({ index, total = 5, kicker, title, intro, children }) {
-  return (
-    <div className="sec-head" data-reveal>
-      <p className="kicker mono">
-        <span>
-          {String(index).padStart(2, "0")} / {String(total).padStart(2, "0")}
-        </span>
-        {kicker}
-      </p>
-      <div className="sec-head-row">
-        <h2>{title}</h2>
-        {children}
-      </div>
-      {intro && <p className="sec-intro">{intro}</p>}
-    </div>
-  );
-}
-
-export function Journey() {
-  const { t, tr } = useLang();
-  return (
-    <section id="journey" className="sec">
-      <SectionHead index={4} kicker={t.jKicker} title={t.jH} intro={t.jP} />
-      <div className="journey">
-        <ol className="timeline">
-          {journey.map((j, i) => (
-            <li key={i} data-reveal>
-              <span className="mono when">{tr(j.when)}</span>
-              <div>
-                <h3>{tr(j.title)}</h3>
-                <p className="where">{tr(j.place)}</p>
-                {tr(j.desc) && <p className="what">{tr(j.desc)}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
-        <aside className="certs" data-reveal>
-          <h3 className="mono">{t.certH}</h3>
-          <ul>
-            {certifications.map((c, i) => (
-              <li key={i}>{tr(c)}</li>
-            ))}
-          </ul>
-        </aside>
-      </div>
-    </section>
-  );
-}
 
 export function Contact() {
   const { t, tr } = useLang();
