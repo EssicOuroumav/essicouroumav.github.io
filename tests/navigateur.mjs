@@ -98,6 +98,13 @@ export async function withBrowser(run) {
         const again = new Promise((ok) => waiting.push({ method: "Page.loadEventFired", ok }));
         await send("Page.navigate", { url: base + path });
         await within(again, 30000, `Chargement de ${path}`);
+        // La langue gardée s'applique après le chargement : on attend qu'elle soit affichée.
+        const ready = await this.evaluate(async () => {
+          const want = localStorage.getItem("lang") || "fr";
+          for (let i = 0; i < 200 && document.documentElement.lang !== want; i++) await new Promise((r) => setTimeout(r, 50));
+          return document.documentElement.lang === want;
+        });
+        if (!ready) throw new Error(`${path} : la langue choisie ne s'affiche pas`);
         await new Promise((r) => setTimeout(r, 300));
       },
       async evaluate(fn, ...args) {
@@ -117,3 +124,86 @@ export async function withBrowser(run) {
     server.close();
   }
 }
+
+// Fait défiler toute la page pour déclencher les apparitions au défilement, puis revient en haut.
+export const revealAll = () =>
+  new Promise(async (ok) => {
+    const st = document.createElement("style");
+    st.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}";
+    document.head.append(st);
+    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
+      scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    await new Promise((r) => setTimeout(r, 600));
+    scrollTo(0, 0);
+    ok(true);
+  });
+
+// Contraste de chaque texte visible : couleur calculée posée sur le fond opaque le plus proche.
+// Texte posé sur une image ou un dégradé : non mesurable ainsi, compté à part.
+export const contrastReport = (all = 0) => {
+  const parse = (c) => {
+    const m = c.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+    return [r, g, b, a];
+  };
+  const over = (top, under) => {
+    const a = top[3];
+    return [0, 1, 2].map((i) => top[i] * a + under[i] * (1 - a)).concat(1);
+  };
+  const lum = ([r, g, b]) => {
+    const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const ratio = (a, b) => {
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05);
+  };
+  const bgOf = (el) => {
+    const layers = [];
+    for (let n = el; n; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (s.backgroundImage !== "none") return null;
+      const c = parse(s.backgroundColor);
+      if (c && c[3] > 0) {
+        layers.push(c);
+        if (c[3] >= 1) break;
+      }
+    }
+    let bg = [255, 255, 255, 1];
+    for (const l of layers.reverse()) bg = over(l, bg);
+    return bg;
+  };
+  const bad = [];
+  let checked = 0, skipped = 0;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const seen = new Set();
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    const el = t.parentElement;
+    if (!t.textContent.trim() || seen.has(el)) continue;
+    seen.add(el);
+    if (el.closest("[aria-hidden='true'], .sr-only, script, style, noscript")) continue;
+    const s = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    if (s.visibility === "hidden" || r.width < 1 || r.height < 1) continue;
+    let op = 1;
+    for (let n = el; n; n = n.parentElement) op *= +getComputedStyle(n).opacity;
+    if (op === 0) continue;
+    const bg = bgOf(el);
+    if (!bg) {
+      skipped++;
+      continue;
+    }
+    const fg = parse(s.color);
+    const col = over([fg[0], fg[1], fg[2], fg[3] * op], bg);
+    const size = parseFloat(s.fontSize);
+    const large = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700);
+    const need = all || (large ? 3 : 4.5);
+    const cr = ratio(col, bg);
+    checked++;
+    if (cr < need - 0.005) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} « ${t.textContent.trim().slice(0, 30)} » ${cr.toFixed(2)}:1 (min ${need})`);
+  }
+  return { bad, checked, skipped };
+};

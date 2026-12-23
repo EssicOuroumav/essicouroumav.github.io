@@ -6,6 +6,7 @@ import { readFile, writeFile, stat, mkdtemp, rm } from "node:fs/promises";
 import { join, extname } from "node:path";
 import { tmpdir } from "node:os";
 import { spawn } from "node:child_process";
+import { contrastReport, revealAll } from "./navigateur.mjs";
 
 const OUT = "out";
 const only = process.argv[2];
@@ -117,89 +118,6 @@ const heroBoxes = () => {
   return { deco, text, scroll: document.documentElement.scrollWidth, inner: window.innerWidth };
 };
 
-// Fait défiler toute la page pour déclencher les apparitions au défilement, puis revient en haut.
-const revealAll = () =>
-  new Promise(async (ok) => {
-    const st = document.createElement("style");
-    st.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}";
-    document.head.append(st);
-    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
-      scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 60));
-    }
-    await new Promise((r) => setTimeout(r, 600));
-    scrollTo(0, 0);
-    ok(true);
-  });
-
-// Contraste de chaque texte visible : couleur calculée posée sur le fond opaque le plus proche.
-// Texte posé sur une image ou un dégradé : non mesurable ainsi, compté à part.
-const contrastReport = () => {
-  const parse = (c) => {
-    const m = c.match(/rgba?\(([^)]+)\)/);
-    if (!m) return null;
-    const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
-    return [r, g, b, a];
-  };
-  const over = (top, under) => {
-    const a = top[3];
-    return [0, 1, 2].map((i) => top[i] * a + under[i] * (1 - a)).concat(1);
-  };
-  const lum = ([r, g, b]) => {
-    const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
-  };
-  const ratio = (a, b) => {
-    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
-    return (x + 0.05) / (y + 0.05);
-  };
-  const bgOf = (el) => {
-    const layers = [];
-    for (let n = el; n; n = n.parentElement) {
-      const s = getComputedStyle(n);
-      if (s.backgroundImage !== "none") return null;
-      const c = parse(s.backgroundColor);
-      if (c && c[3] > 0) {
-        layers.push(c);
-        if (c[3] >= 1) break;
-      }
-    }
-    let bg = [255, 255, 255, 1];
-    for (const l of layers.reverse()) bg = over(l, bg);
-    return bg;
-  };
-  const bad = [];
-  let checked = 0, skipped = 0;
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  const seen = new Set();
-  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
-    const el = t.parentElement;
-    if (!t.textContent.trim() || seen.has(el)) continue;
-    seen.add(el);
-    if (el.closest("[aria-hidden='true'], .sr-only, script, style, noscript")) continue;
-    const s = getComputedStyle(el);
-    const r = el.getBoundingClientRect();
-    if (s.visibility === "hidden" || r.width < 1 || r.height < 1) continue;
-    let op = 1;
-    for (let n = el; n; n = n.parentElement) op *= +getComputedStyle(n).opacity;
-    if (op === 0) continue;
-    const bg = bgOf(el);
-    if (!bg) {
-      skipped++;
-      continue;
-    }
-    const fg = parse(s.color);
-    const col = over([fg[0], fg[1], fg[2], fg[3] * op], bg);
-    const size = parseFloat(s.fontSize);
-    const large = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700);
-    const need = large ? 3 : 4.5;
-    const cr = ratio(col, bg);
-    checked++;
-    if (cr < need - 0.005) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} « ${t.textContent.trim().slice(0, 30)} » ${cr.toFixed(2)}:1 (min ${need})`);
-  }
-  return { bad, checked, skipped };
-};
-
 // Liens et boutons visibles plus petits que 24 × 24 px (sauf liens au fil d'une phrase).
 const smallTargets = () => {
   const out = [];
@@ -252,7 +170,7 @@ const tests = {
 tests.t11 = async (b, base) => {
   const { readdir } = await import("node:fs/promises");
   const slug = (await readdir(join(OUT, "projets"), { withFileTypes: true })).find((d) => d.isDirectory()).name;
-  const pages = ["/", `/projets/${slug}/`, "/design-graphique/"];
+  const pages = ["/", "/projets/", `/projets/${slug}/`, "/design-graphique/", "/mentions-legales/"];
   for (const scheme of ["light", "dark"]) {
     await b.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: scheme }, { name: "prefers-reduced-motion", value: "reduce" }] });
     for (const w of [375, 1280]) {

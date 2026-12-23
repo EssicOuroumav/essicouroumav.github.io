@@ -1,25 +1,19 @@
-/* Palette de la vidéo de référence : rouge profond, blanc chaud, jaune. Contrastes du texte >= 4,5:1. */
-/* Palette et typographie inspirées de la référence « Nexora » : blanc, lavande, violet, noir.
-   Contrastes du texte >= 4,5:1 (texte blanc sur le violet #6f52cc). */
+/* Direction B, « le travail d'abord » : blanc crème, encre, un violet réservé au portrait et au bouton principal.
+   Contrastes du texte >= 4,5:1 (contrôlés par tests/allege.test.mjs). */
 :root,
 [data-theme="light"] {
-  --bg: #f1eef8;
+  --bg: #fdfbf7;
   --card: #ffffff;
-  --surface: rgba(255, 255, 255, 0.7);
-  --surface-2: #e8e2f6;
-  --ink: #141118;
-  --muted: #5c566b;
-  --line: rgba(20, 17, 24, 0.1);
+  --surface: #ffffff;
+  --surface-2: #f3efe7;
+  --ink: #1a1714;
+  --muted: #635c52;
+  --line: #e4ddd1;
+  --control: #8d8578;
   --accent-text: #5b3fc4;
-  --hero-ink: #141118;
-  --hero-muted: #4e485c;
-  --glass: rgba(255, 255, 255, 0.7);
-  --glass-line: rgba(255, 255, 255, 0.9);
-  --glass-hi: rgba(255, 255, 255, 1);
-  --orb1: #d9cff6;
-  --orb2: #b9a6f0;
-  --orb3: #ffffff;
-  --shadow: 0 24px 50px -30px rgba(60, 40, 120, 0.35);
+  --hero-ink: #1a1714;
+  --glass: #ffffff;
+  --glass-line: #e4ddd1;
   color-scheme: light;
 }
 
@@ -33,22 +27,17 @@
   --line: rgba(243, 240, 250, 0.12);
   --accent-text: #b9a6f5;
   --hero-ink: #f3f0fa;
-  --hero-muted: #cfc8e2;
   --glass: rgba(255, 255, 255, 0.08);
   --glass-line: rgba(255, 255, 255, 0.16);
-  --glass-hi: rgba(255, 255, 255, 0.28);
-  --orb1: #3a2a6e;
-  --orb2: #5b3fc4;
-  --orb3: #1f1838;
-  --shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8);
+  --control: #8a80a8;
   color-scheme: dark;
 }
 
 :root {
   --accent: #6f52cc;
   --accent-strong: #5b3fc4;
-  --accent-soft: #ece6fb;
-  --sky: #d6ccf5;
+  --accent-soft: #f3efe7;
+  --gutter: clamp(20px, 3.9vw, 56px);
   --night: #16112a;
   --white: #ffffff;
   --display: var(--font-sans), system-ui, sans-serif;
@@ -83,23 +72,6 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   transition: background 0.4s ease, color 0.4s ease;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(50% 45% at 85% 10%, color-mix(in srgb, var(--orb1) 70%, transparent), transparent 70%), var(--bg);
-}
-
-.glass,
-.tool,
-.certs,
-.filters button,
-.btn.line {
-  box-shadow: inset 0 1px 0 var(--glass-hi), 0 18px 40px -24px rgba(40, 28, 80, 0.35);
 }
 
 img,
@@ -240,7 +212,6 @@ h3 {
 .btn.dark {
   background: var(--accent);
   color: #fff;
-  box-shadow: 0 14px 30px -12px rgba(111, 82, 204, 0.6);
 }
 
 .btn.dark:hover {
@@ -352,7 +323,6 @@ h3 {
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 8px 24px -14px rgba(40, 28, 80, 0.35);
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -385,7 +355,6 @@ h3 {
   border-radius: 999px;
   background: var(--glass);
   border: 1px solid var(--glass-line);
-  box-shadow: 0 8px 24px -14px rgba(40, 28, 80, 0.35);
   font-family: var(--display);
   font-size: 13px;
   font-weight: 500;
@@ -402,7 +371,6 @@ h3 {
 
 .founder-pill:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px -14px rgba(111, 82, 204, 0.6);
 }
 
 .brand-sub:hover b {
@@ -468,7 +436,6 @@ h3 {
   height: 12px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(111, 82, 204, 0.2);
 }
 
 .lang {
@@ -511,7 +478,7 @@ h3 {
   padding: 100px 40px 40px;
   border-radius: 36px;
   background: var(--card);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -592,7 +559,6 @@ h3 {
   width: 100%;
   transform-origin: 50% 90%;
   transform: translate3d(calc(var(--px) * 14px), calc(var(--py) * 6px), 0) rotateY(calc(var(--px) * 16deg)) rotateX(calc(var(--py) * -8deg));
-  filter: drop-shadow(calc(var(--px) * -24px) 30px 40px rgba(40, 28, 80, 0.3));
 }
 
 /* Parallaxe : chaque couche du décor bouge à sa propre profondeur selon le curseur */
@@ -659,7 +625,6 @@ h3 {
   color: var(--ink);
   font-size: 13px;
   font-weight: 500;
-  box-shadow: 0 14px 30px -16px rgba(40, 28, 80, 0.45);
   border: 1px solid var(--line);
   animation: floaty 6s ease-in-out infinite;
 }
@@ -1099,7 +1064,6 @@ main {
   overflow: hidden;
   background: var(--card);
   border: 1px solid var(--line);
-  box-shadow: 0 18px 36px -28px rgba(40, 28, 80, 0.45);
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease;
 }
 
@@ -1109,12 +1073,10 @@ main {
 
 .carousel .pcard.is-active {
   transform: translateY(-18px) scale(1.03);
-  box-shadow: 0 30px 50px -30px rgba(40, 28, 80, 0.55);
 }
 
 .cards-grid .pcard:hover {
   transform: translateY(-6px);
-  box-shadow: 0 30px 50px -30px rgba(40, 28, 80, 0.55);
 }
 
 .pcard-media {
@@ -1311,7 +1273,6 @@ main {
   border-radius: 24px;
   overflow: hidden;
   background: var(--tint);
-  box-shadow: 0 30px 60px -40px rgba(40, 28, 80, 0.6);
 }
 
 .pd-side {
@@ -2095,7 +2056,6 @@ main {
 
 .skill:hover {
   transform: translateY(-6px);
-  box-shadow: 0 30px 50px -30px rgba(40, 28, 80, 0.55);
 }
 
 .skill-media img {
@@ -2204,13 +2164,11 @@ main {
   font: inherit;
   text-align: left;
   cursor: zoom-in;
-  box-shadow: 0 18px 36px -30px rgba(40, 28, 80, 0.45);
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease;
 }
 
 .dg-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 30px 50px -30px rgba(40, 28, 80, 0.55);
 }
 
 .dg-media {
@@ -3215,7 +3173,6 @@ main {
   border-radius: 24px;
   background: var(--card);
   border: 1px solid var(--glass-line);
-  box-shadow: 0 24px 60px -20px rgba(40, 28, 80, 0.45);
 }
 
 .menu-panel[hidden] {
@@ -3418,7 +3375,6 @@ main {
   border-radius: 999px;
   background: color-mix(in srgb, var(--card) 88%, transparent);
   border: 1px solid var(--line);
-  box-shadow: 0 18px 40px -26px rgba(40, 28, 80, 0.4);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -3637,7 +3593,6 @@ main {
   background:
     radial-gradient(120% 60% at 50% 115%, color-mix(in srgb, var(--dot, var(--accent)) 14%, transparent), transparent 70%),
     var(--card);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 20px 40px -34px rgba(40, 28, 80, 0.45);
   overflow: hidden;
   isolation: isolate;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
@@ -3646,7 +3601,6 @@ main {
 .proofs a:hover {
   transform: translateY(-6px);
   border-color: color-mix(in srgb, var(--dot, var(--accent)) 45%, transparent);
-  box-shadow: 0 34px 60px -36px color-mix(in srgb, var(--dot, var(--accent)) 70%, transparent);
 }
 
 .proofs .proof-media {
@@ -3705,7 +3659,6 @@ main {
   height: 8px;
   border-radius: 50%;
   background: var(--dot, var(--accent));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--accent)) 22%, transparent);
 }
 
 .proofs .proof-arrow {
@@ -3793,4 +3746,18 @@ main {
   .proofs b {
     font-size: 28px;
   }
+}
+
+/* Choix du contact : cartes blanches, encre quand c'est choisi */
+.brief button,
+.brief button:hover {
+  border-color: var(--control);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.brief button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }

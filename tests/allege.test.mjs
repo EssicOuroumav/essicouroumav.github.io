@@ -2,7 +2,7 @@
 // `node tests/allege.test.mjs` lance tout ; `node tests/allege.test.mjs a4` lance un seul groupe.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
-import { withBrowser } from "./navigateur.mjs";
+import { contrastReport, revealAll, withBrowser } from "./navigateur.mjs";
 
 const OUT = "out";
 const only = process.argv[2];
@@ -26,6 +26,31 @@ const visibleText = async (b, path, lang) => {
   });
   await b.evaluate(() => localStorage.setItem("lang", "fr"));
   return text;
+};
+
+// Fond, cartes et contrastes de cinq pages, dans un thème.
+const colours = async (b, scheme) => {
+  const pages = ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/"];
+  await b.media(scheme);
+  for (const p of pages) {
+    await b.open(p, 1280);
+    await b.evaluate(revealAll);
+    const r = await b.evaluate(() => {
+      const cs = (el, x) => getComputedStyle(el, x);
+      const layers = [document.documentElement, document.body, document.querySelector("main")].flatMap((el) => [null, "::before", "::after"].map((x) => cs(el, x))).filter((s) => s.display !== "none");
+      return {
+        bg: cs(document.body).backgroundColor,
+        gradient: layers.some((s) => /gradient/.test(s.backgroundImage)),
+        cards: [...document.querySelectorAll(".nx, .offers article, .pcard, .brief button[aria-pressed='false']")].map((el) => [String(el.className || el.tagName), cs(el).backgroundColor, parseFloat(cs(el).borderTopWidth)]),
+      };
+    });
+    if (scheme === "light" && r.bg !== "rgb(253, 251, 247)") fail("a4", `${p} : fond ${r.bg}`);
+    if (r.gradient) fail("a4", `${p} ${scheme} : dégradé peint sur le fond`);
+    if (scheme === "light") for (const [n, bg, bw] of r.cards) if (bg !== "rgb(255, 255, 255)" || !(bw >= 1)) fail("a4", `${p} : carte ${n} ${bg}, bordure ${bw}px`);
+    const { bad, checked } = await b.evaluate(contrastReport, 4.5);
+    if (checked < 10) fail("a4", `${p} ${scheme} : trop peu de textes mesurés (${checked})`);
+    for (const x of bad) fail("a4", `${p} ${scheme} : contraste ${x}`);
+  }
 };
 
 const tests = {
@@ -100,11 +125,18 @@ const tests = {
     if (!/prix/.test(read("out/projets/prixci/index.html"))) fail("a3", "PrixCI ne parle plus de prix");
     if (!/200 FCFA/.test(read("app/designs.js"))) fail("a3", "visuel MTN retiré de la galerie");
   },
+
+  // Fond blanc crème
+  a4: (b) => colours(b, "light"),
+  a4sombre: (b) => colours(b, "dark"),
 };
 
-await withBrowser(async (b) => {
-  for (const [id, run] of Object.entries(tests)) if (!only || only === id) await run(b);
-});
+// Un Chrome par groupe, trois à la fois : chaque groupe garde sa langue et son thème pour lui.
+const queue = Object.entries(tests).filter(([id]) => !only || id.replace("sombre", "") === only);
+await Promise.all([0, 1, 2].map(async () => {
+  for (let next = queue.shift(); next; next = queue.shift()) await withBrowser(next[1]);
+}));
+errors.sort();
 
 if (errors.length) {
   console.error(`Accueil allégé : ${errors.length} problème(s)\n- ${errors.join("\n- ")}`);
