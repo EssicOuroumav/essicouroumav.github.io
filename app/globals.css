@@ -1,5 +1,5 @@
 /* Palette de la vidéo de référence : rouge profond, blanc chaud, jaune. Contrastes du texte >= 4,5:1. */
-/* Palette et typographie inspirées de la référence « Nexora » : blanc, lavande, violet, noir ; police Poppins.
+/* Palette et typographie inspirées de la référence « Nexora » : blanc, lavande, violet, noir.
    Contrastes du texte >= 4,5:1 (texte blanc sur le violet #6f52cc). */
 :root,
 [data-theme="light"] {
@@ -141,7 +141,6 @@ h3 {
 }
 
 .mono {
-  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -186,7 +185,7 @@ h3 {
   display: grid;
   place-items: center;
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 12px;
   text-transform: uppercase;
   color: #fff;
@@ -226,7 +225,7 @@ h3 {
   border-radius: 999px;
   border: 1px solid transparent;
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 15px;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -348,7 +347,7 @@ h3 {
   background: var(--glass);
   border: 1px solid var(--glass-line);
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -364,7 +363,6 @@ h3 {
 }
 
 .pill.clock {
-  font-family: var(--font-mono), monospace;
   font-weight: 500;
 }
 
@@ -462,7 +460,7 @@ h3 {
 }
 
 .wordmark b {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .wordmark-dot {
@@ -487,7 +485,7 @@ h3 {
   color: var(--hero-ink);
   font: inherit;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   padding: 6px 10px;
   border-radius: 999px;
   cursor: pointer;
@@ -525,7 +523,7 @@ h3 {
   z-index: 3;
   margin: 0 0 28px;
   font-size: clamp(28px, 3vw, 48px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
   text-align: center;
@@ -533,7 +531,7 @@ h3 {
 }
 
 .nx-headline b {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--accent-text);
 }
 
@@ -553,19 +551,17 @@ h3 {
 }
 
 .nx-word .it {
-  font-family: var(--font-italic), var(--font-sans), sans-serif;
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  font-style: italic;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(17px, 1.5vw, 26px);
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 
 .nx-word .big {
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(30px, 3vw, 48px);
   letter-spacing: -0.03em;
   color: var(--accent);
@@ -963,7 +959,7 @@ h3 {
   gap: 34px;
   padding: 20px 0 20px 34px;
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(20px, 2.4vw, 32px);
   line-height: 1;
   white-space: nowrap;
@@ -1032,7 +1028,7 @@ main {
 .sec-head h2,
 .pp-title {
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(34px, 5vw, 72px);
   line-height: 0.88;
   letter-spacing: -0.035em;
@@ -1290,7 +1286,7 @@ main {
   margin: 0;
   color: var(--ink);
   font-size: clamp(36px, 5vw, 64px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
@@ -1367,7 +1363,7 @@ main {
   color: var(--ink);
   margin: 6px 0 26px;
   font-size: clamp(26px, 3vw, 38px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -1647,7 +1643,7 @@ main {
 .show-item h3 {
   margin: 0;
   font-size: clamp(34px, 4.6vw, 68px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
 }
@@ -1735,7 +1731,7 @@ main {
 .proofs b {
   display: block;
   font-size: clamp(26px, 2.8vw, 42px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.035em;
   color: var(--accent-text);
@@ -2015,7 +2011,7 @@ main {
 .pd-impact b {
   display: block;
   font-size: clamp(34px, 4vw, 52px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
   color: var(--accent-text);
@@ -2136,7 +2132,7 @@ main {
 .dg-cat-head h2 {
   margin: 0;
   font-size: clamp(26px, 3vw, 38px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
@@ -2507,7 +2503,7 @@ main {
 
 .tool h3 {
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 18px;
 }
 
@@ -2547,7 +2543,7 @@ main {
 
 .timeline h3 {
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(18px, 1.6vw, 22px);
 }
 
@@ -2600,7 +2596,7 @@ main {
 
 .contact h2 {
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(34px, 5.2vw, 80px);
   line-height: 0.88;
   letter-spacing: -0.035em;
@@ -2630,7 +2626,7 @@ main {
 
 .foot-big {
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(30px, 5vw, 76px);
   line-height: 0.9;
   letter-spacing: -0.035em;
@@ -2817,7 +2813,7 @@ main {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
   cursor: pointer;
 }
@@ -2910,7 +2906,7 @@ main {
 
 .tile h3 {
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(20px, 1.8vw, 26px);
   letter-spacing: -0.02em;
 }
@@ -2930,7 +2926,7 @@ main {
 
 .simple h1 {
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(32px, 4.6vw, 56px);
   margin-bottom: 40px;
 }
