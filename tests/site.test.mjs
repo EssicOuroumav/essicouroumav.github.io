@@ -236,6 +236,8 @@ const tests = {
       }
       return out;
     });
+    // L'ancienne vignette de « Vague Rose » était presque vide.
+    if (createHash("sha1").update(readFileSync("out/videos/vague-rose.jpg")).digest("hex") === "a1b2561d97a807f598de5251f728386314dcdb74") fail("a8", "Vague Rose : ancienne vignette presque vide");
     if (projects.length !== 34) fail("a8", `${projects.length} projets au lieu de 34`);
     const wantClicks = [["Tous", null], ["La marque", "brand"], ["Le produit", "product"], ["Le mouvement", "motion"]].map(([l, o]) => `${l} ${count(o)}:${count(o)}`);
     if (r.clicks.map(([l, n]) => `${l}:${n}`).join() !== wantClicks.join()) fail("a8", `filtres : ${JSON.stringify(r.clicks)}`);
