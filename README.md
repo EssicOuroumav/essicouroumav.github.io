@@ -1,6 +1,6 @@
 # Portfolio de Cisse Vamourou
 
-Designer produit · développement agentique, Abidjan : conception d'interfaces, sites et applications construits avec des agents IA, identité visuelle et motion design.
+Designer & créateur de produits digitaux, Abidjan : identité visuelle, sites, applications et motion design, de l'idée à la mise en ligne.
 En ligne : https://essicouroumav.github.io
 
 ## Modifier le contenu

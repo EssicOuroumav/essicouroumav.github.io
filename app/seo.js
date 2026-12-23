@@ -8,7 +8,7 @@ const person = {
   "@type": "Person",
   "@id": `${SITE_URL}/#person`,
   name: profile.name,
-  jobTitle: "Designer produit · développement agentique",
+  jobTitle: profile.title.fr,
   url: `${SITE_URL}/`,
   image: `${SITE_URL}${profile.photo}`,
   email: profile.email,

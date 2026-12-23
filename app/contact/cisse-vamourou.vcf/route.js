@@ -11,7 +11,7 @@ export function GET() {
     `N:${last};${first};;;`,
     `FN:${profile.name}`,
     "ORG:Civ'Art",
-    "TITLE:Designer produit · développement agentique",
+    `TITLE:${profile.title.fr}`,
     ...profile.phones.flatMap((ph, i) => [`item${i + 1}.TEL;TYPE=CELL:${ph.number}`, `item${i + 1}.X-ABLabel:${ph.label.fr}`]),
     `EMAIL:${profile.email}`,
     `URL:${SITE_URL}`,
