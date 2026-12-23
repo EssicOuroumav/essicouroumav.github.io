@@ -478,6 +478,7 @@ h3 {
   padding: 100px 40px 40px;
   border-radius: 36px;
   background: var(--card);
+  border: 1px solid var(--line);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -558,7 +559,6 @@ h3 {
   width: 100%;
   transform-origin: 50% 90%;
   transform: translate3d(calc(var(--px) * 14px), calc(var(--py) * 6px), 0) rotateY(calc(var(--px) * 16deg)) rotateX(calc(var(--py) * -8deg));
-  filter: drop-shadow(calc(var(--px) * -24px) 30px 40px rgba(40, 28, 80, 0.3));
 }
 
 /* Parallaxe : chaque couche du décor bouge à sa propre profondeur selon le curseur */
@@ -3601,7 +3601,6 @@ main {
 .proofs a:hover {
   transform: translateY(-6px);
   border-color: color-mix(in srgb, var(--dot, var(--accent)) 45%, transparent);
-  box-shadow: 0 34px 60px -36px color-mix(in srgb, var(--dot, var(--accent)) 70%, transparent);
 }
 
 .proofs .proof-media {
@@ -3660,7 +3659,6 @@ main {
   height: 8px;
   border-radius: 50%;
   background: var(--dot, var(--accent));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--accent)) 22%, transparent);
 }
 
 .proofs .proof-arrow {

@@ -135,7 +135,7 @@ export const revealAll = () =>
 
 // Contraste de chaque texte visible : couleur calculée posée sur le fond opaque le plus proche.
 // Texte posé sur une image ou un dégradé : non mesurable ainsi, compté à part.
-export const contrastReport = () => {
+export const contrastReport = (all = 0) => {
   const parse = (c) => {
     const m = c.match(/rgba?\(([^)]+)\)/);
     if (!m) return null;
@@ -193,7 +193,7 @@ export const contrastReport = () => {
     const col = over([fg[0], fg[1], fg[2], fg[3] * op], bg);
     const size = parseFloat(s.fontSize);
     const large = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700);
-    const need = large ? 3 : 4.5;
+    const need = all || (large ? 3 : 4.5);
     const cr = ratio(col, bg);
     checked++;
     if (cr < need - 0.005) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} « ${t.textContent.trim().slice(0, 30)} » ${cr.toFixed(2)}:1 (min ${need})`);
