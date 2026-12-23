@@ -2814,7 +2814,7 @@ main {
 
 .hero-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  grid-template-columns: minmax(0, 1fr) min(400px, 36vw);
   gap: 56px;
   align-items: end;
 }
