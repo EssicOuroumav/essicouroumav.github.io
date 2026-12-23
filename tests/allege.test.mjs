@@ -2,6 +2,9 @@
 // `node tests/allege.test.mjs` lance tout ; `node tests/allege.test.mjs a4` lance un seul groupe.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
+import { dict } from "../app/dict.js";
+import { offers, profile, projects } from "../app/data.js";
+import { caseStudies } from "../app/stories.js";
 import { contrastReport, outside, revealAll, withBrowser } from "./navigateur.mjs";
 
 const OUT = "out";
@@ -185,6 +188,34 @@ const tests = {
     await b.key("Enter", "Enter", 13);
     if ((await b.evaluate(() => document.documentElement.dataset.theme)) !== "dark") fail("a5", "thème : le bouton ne change rien");
     await b.evaluate(() => localStorage.clear());
+  },
+
+  // Accueil allégé : chaque projet une seule fois
+  async a6(b) {
+    for (const lang of ["fr", "en"]) {
+      const text = (await visibleText(b, "/", lang)).replace(/\s+/g, " ");
+      const names = new Set(projects.map((p) => (typeof p.title === "object" ? p.title[lang] : p.title)));
+      for (const n of names) if (text.split(n).length > 2) fail("a6", `${lang} : « ${n} » écrit ${text.split(n).length - 1} fois`);
+      const words = text.split(" ").filter((w) => /[\p{L}\d]/u.test(w)).length;
+      if (words > 500) fail("a6", `${lang} : ${words} mots visibles (500 au plus)`);
+    }
+    for (const [w, max] of [[390, 8500], [1440, 6500]]) {
+      await b.open("/", w);
+      const h = await b.evaluate(() => document.documentElement.scrollHeight);
+      if (h >= max) fail("a6", `${w} px : accueil de ${h} px (moins de ${max})`);
+    }
+    const got = await b.evaluate(() => ({
+      cards: [...document.querySelectorAll("#work article")].map((a) => a.innerText.replace(/\s+/g, " ")),
+      ids: ["work", "skills", "journey", "contact"].filter((i) => !document.getElementById(i)?.matches("section")),
+      all: [...document.querySelectorAll('#work a[href="/projets/"]')].map((a) => a.innerText).join(),
+      old: !!document.querySelector(".proofs"),
+    }));
+    const want = [["O'Braisé chez Camara", "Client"], ["AquaPay", "En test"], ["Markodience", "En ligne"], ["Novembre Bleu", "Bénévolat"]];
+    want.forEach(([n, s], i) => { if (!got.cards[i]?.includes(n) || !got.cards[i].endsWith(s)) fail("a6", `projet ${i + 1} : « ${got.cards[i]} » au lieu de ${n}, ${s}`); });
+    if (got.cards.length !== 4) fail("a6", `${got.cards.length} projets choisis au lieu de 4`);
+    if (got.ids.length) fail("a6", `sections absentes : ${got.ids.join(", ")}`);
+    if (!/34/.test(got.all)) fail("a6", "lien vers les 34 projets absent");
+    if (got.old) fail("a6", "section des preuves encore présente");
   },
 };
 
