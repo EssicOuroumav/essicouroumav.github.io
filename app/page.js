@@ -1,7 +1,7 @@
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import { Method, Pillars, Proofs, Showcase } from "./components/Home";
-import { Contact, Footer, Journey } from "./components/Sections";
+import { Journey, Method, Offers, Showcase } from "./components/Home";
+import { Contact, Footer } from "./components/Sections";
 import { Cursor, Motion, WhatsAppFloat } from "./components/ui";
 import { homeJsonLd, ldJson } from "./seo";
 
@@ -15,8 +15,7 @@ export default function Home() {
       <main>
         <Hero />
         <Showcase />
-        <Proofs />
-        <Pillars />
+        <Offers />
         <Method />
         <Journey />
         <Contact />
