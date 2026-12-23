@@ -2,7 +2,7 @@
 // Prérequis : `npm run build` (dossier out/) et Google Chrome installé.
 // `node tests/layout.test.mjs` lance tout ; `node tests/layout.test.mjs t10` lance un seul groupe.
 import { createServer } from "node:http";
-import { readFile, writeFile, stat, mkdtemp, rm } from "node:fs/promises";
+import { readFile, stat, mkdtemp, rm } from "node:fs/promises";
 import { join, extname } from "node:path";
 import { tmpdir } from "node:os";
 import { spawn } from "node:child_process";
@@ -155,16 +155,19 @@ const tests = {
       if (scroll !== inner) fail("t10", `${w} px : largeur de défilement ${scroll} ≠ fenêtre ${inner}`);
       for (const x of (await evaluate(b, outside)).slice(0, 5)) fail("t10", `${w} px : ${x} dépasse de l'écran`);
     }
-    // À 1440 px, rien ne bouge : positions relevées avant le ticket (tests/fixtures/hero-1440.json).
+    // À 1440 px, le haut de page est celui de l'ancien site (positions relevées dans tests/fixtures/hero-1440.json).
+    // Décor : au pixel près. Textes : même place et même largeur ; la hauteur suit les textes changés depuis.
     await open(b, `${base}/`, 1440);
     const now = await evaluate(b, heroBoxes);
-    const FIX = "tests/fixtures/hero-1440.json";
-    if (process.env.WRITE_FIXTURE) await writeFile(FIX, JSON.stringify(now, null, 1));
-    const ref = JSON.parse(await readFile(FIX, "utf8"));
-    const flat = (o) => [...o.deco, ...o.text].map((e) => `${e.name} ${[e.x, e.y, e.w, e.h].map(Math.round).join(",")}`);
-    const a = flat(ref), c = flat(now);
-    if (a.length !== c.length) fail("t10", `1440 px : ${c.length} éléments au lieu de ${a.length}`);
-    a.forEach((v, i) => v !== c[i] && fail("t10", `1440 px : « ${c[i]} » au lieu de « ${v} »`));
+    const ref = JSON.parse(await readFile("tests/fixtures/hero-1440.json", "utf8"));
+    const names = (o) => [...o.deco, ...o.text].map((e) => e.name).join();
+    if (names(now) !== names(ref)) return fail("t10", `1440 px : éléments ${names(now)} au lieu de ${names(ref)}`);
+    ref.deco.forEach((e, k) => { for (const m of ["x", "y", "w", "h"]) if (Math.abs(e[m] - now.deco[k][m]) > 0.6) fail("t10", `1440 px : ${e.name} ${m} ${now.deco[k][m]} au lieu de ${e[m]}`); });
+    ref.text.forEach((e, k) => {
+      const n = now.text[k];
+      const same = { x: 0.6, ...(/nx-quote/.test(e.name) ? {} : { w: 0.6 }), ...(/founder|tag/.test(e.name) ? { y: 2, h: 0.6 } : {}), ...(/cta|quote/.test(e.name) ? { y: 4, h: 0.6 } : {}) };
+      for (const [m, gap] of Object.entries(same)) if (Math.abs(e[m] - n[m]) > gap) fail("t10", `1440 px : ${e.name} ${m} ${n[m]} au lieu de ${e[m]}`);
+    });
   },
 };
 

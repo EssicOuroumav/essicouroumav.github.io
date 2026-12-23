@@ -22,6 +22,8 @@ export const imageWidths = {
   "/images/projects/pkos.jpg": 1600,
   "/images/projects/print-medical.jpg": 1100,
   "/images/projects/prixci-app.jpg": 1600,
+  "/images/projects/skill-design.jpg": 1600,
+  "/images/projects/skill-social.jpg": 1600,
   "/images/projects/verdi.jpg": 1100,
   "/images/projects/versatile-branding.jpg": 1100,
   "/images/cases/aquapay-1.webp": 1400,

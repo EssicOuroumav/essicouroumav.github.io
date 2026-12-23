@@ -1,7 +1,7 @@
 import Header from "../../components/Header";
 import ProjectDetail from "../../components/ProjectDetail";
 import { Contact, Footer } from "../../components/Sections";
-import { Cursor, WhatsAppFloat } from "../../components/ui";
+import { Cursor, Motion, WhatsAppFloat } from "../../components/ui";
 import { SITE_URL, projects } from "../../data";
 import { ldJson, projectJsonLd } from "../../seo";
 
@@ -32,8 +32,10 @@ export default async function Page({ params }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(projectJsonLd(p))} />
+      <Motion />
       <Cursor />
       <Header />
+      <div className="page-band" aria-hidden="true" />
       <main>
         <ProjectDetail slug={slug} />
         <Contact />

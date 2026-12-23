@@ -139,7 +139,7 @@ const tests = {
       for (const w of [1440, 390]) {
         await b.open("/", w);
         // Animations réduites : tout doit être visible sans défiler.
-        if (motion !== "reduce") await b.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 80)); } await new Promise((r) => setTimeout(r, 1200)); });
+        if (motion !== "reduce") await b.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 80)); } await new Promise((r) => setTimeout(r, 1200)); });
         const bad = await b.evaluate((list) => {
           const seen = (el) => { const r = el.getBoundingClientRect(); let o = 1; for (let n = el; n; n = n.parentElement) o *= +getComputedStyle(n).opacity; return r.width > 0 && r.height > 0 && o > 0.95 && getComputedStyle(el).visibility !== "hidden"; };
           return [...list.filter((q) => !document.querySelector(q) || !seen(document.querySelector(q))), ...[...document.querySelectorAll("[data-reveal]")].filter((el) => !seen(el)).map((el) => `[data-reveal] ${el.className}`)];
@@ -187,6 +187,7 @@ const tests = {
 
   // Contact : message WhatsApp et liens
   async a7(b) {
+    await b.open("/", 390);
     for (const lang of ["fr", "en"]) {
       const t = dict[lang];
       await b.evaluate((l) => localStorage.setItem("lang", l), lang);
