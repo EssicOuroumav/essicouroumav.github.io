@@ -167,3 +167,10 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 ## v12.3 (2026-12-10) : CV et cartes de preuves
 - CV PDF refait avec le nouveau titre et les deux numéros ; sa source est maintenant gardée (`docs/cv/cv.html`), PDF refait par `node scripts/cv.mjs` (Chrome sans fenêtre, A4).
 - Accueil : bande défilante remise, grand titre retiré, pastille Civ'Art dans le panneau violet, en-tête en une pastille. Cartes de preuves avec l'image du projet, étiquette en verre et couleur par nature de travail.
+
+## Lot « accueil-allege » (23 décembre 2026)
+
+- **Police** : Bricolage Grotesque est hébergée dans `app/fonts/` (licence OFL à côté), un seul fichier de 77 Ko.
+  Le build ne demande plus rien à Google. Pour le revérifier :
+  `rm -rf .next out && HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 npm run build` (essai du 23/12 : réussi).
+- `npm run check` lance aussi Chrome sans fenêtre (`tests/navigateur.mjs`) ; toutes les attentes sont bornées.
