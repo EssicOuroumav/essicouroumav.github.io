@@ -71,6 +71,7 @@ export async function withBrowser(run) {
         return;
       }
       if (m.method === "Runtime.exceptionThrown") logs.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+      if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") logs.push(m.params.args.map((a) => a.value ?? a.description).join(" "));
       if (m.method === "Log.entryAdded" && m.params.entry.level === "error") logs.push(`${m.params.entry.text} ${m.params.entry.url || ""}`);
       for (let i = waiting.length - 1; i >= 0; i--) if (waiting[i].method === m.method) waiting.splice(i, 1)[0].ok();
     });

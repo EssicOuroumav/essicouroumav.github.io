@@ -297,10 +297,11 @@ const tests = {
     let i = 2;
     while (!(og[i + 1] >= 0xc0 && og[i + 1] <= 0xc2)) i += 2 + og.readUInt16BE(i + 2);
     if (og.readUInt16BE(i + 7) !== 1200 || og.readUInt16BE(i + 5) !== 630) fail("a9", "og.jpg n'est pas en 1200 × 630");
-// CV et image de partage gardés tels quels (choix du propriétaire, 23/12/2026).
+    // CV et image de partage gardés tels quels (choix du propriétaire, 23/12/2026).
     for (const [f, h] of [["public/og.jpg", "dab38ff8ea6df4e2d45ccca675df16026bd00306"], ["public/cv/cv-cisse-vamourou.pdf", "44ef0064647da2e822373ffaeba2cfb5b3e89b73"]]) if (createHash("sha1").update(readFileSync(f)).digest("hex") !== h) fail("a9", `${f} a changé`);
     const shots = existsSync("docs/captures/design-precedent") ? readdirSync("docs/captures/design-precedent").filter((f) => f.endsWith(".jpg")) : [];
-    if (shots.length !== 8) fail("a9", `captures : ${shots.length} au lieu de 8`);
+    const distinct = new Set(shots.map((f) => createHash("sha1").update(readFileSync(`docs/captures/design-precedent/${f}`)).digest("hex"))).size;
+    if (distinct !== 8) fail("a9", `captures différentes : ${distinct} au lieu de 8`);
     const log = read("docs/PROGRESS.md").split("## Lot « design-precedent »")[1] || "";
     if (!/cb749cf/.test(log) || !/Designer & créateur de produits digitaux/.test(log) || !/aucun prix/i.test(log)) fail("a9", "journal : section design-precedent incomplète");
     if (/Designer produit · développement agentique/.test(read("docs/PROGRESS.md").split("Lot « accueil-allege »")[1] || "x")) fail("a9", "journal : ancien titre dans la section du lot");
