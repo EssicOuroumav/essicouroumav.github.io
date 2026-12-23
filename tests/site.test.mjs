@@ -13,8 +13,6 @@ const OUT = "out";
 // Affiches réalisées pour la sélection MTN Academy, toutes signalées comme exercice.
 const MTN = 2;
 const only = process.argv[2];
-// Empreinte de l'ancienne image de partage, avec l'ancien titre
-const OLD_OG = "60778ad76a646848e0511bd793105e519518a999";
 const errors = [];
 const fail = (id, msg) => errors.push(`[${id}] ${msg}`);
 
@@ -41,7 +39,7 @@ const visibleText = async (b, path, lang) => {
 const BG = { light: "rgb(241, 238, 248)", dark: "rgb(22, 17, 42)" };
 const colours = async (b, scheme) => {
   await b.media(scheme);
-  for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/"]) {
+  for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/", "/404.html"]) {
     await b.open(p, 1440);
     for (const w of [1440, 390]) {
       // Animations réduites : tout est affiché sans défiler (vérifié par a5).
@@ -50,7 +48,7 @@ const colours = async (b, scheme) => {
       if (r.bg !== BG[scheme]) fail("a4", `${p} ${scheme} ${w} px : fond ${r.bg} au lieu de ${BG[scheme]}`);
       if (!/^"?poppins/i.test(r.font)) fail("a4", `${p} : police ${r.font}`);
       const { bad, checked } = await b.evaluate(contrastReport);
-      if (checked < 10) fail("a4", `${p} ${scheme} : trop peu de textes mesurés (${checked})`);
+      if (checked < (p === "/404.html" ? 5 : 10)) fail("a4", `${p} ${scheme} : trop peu de textes mesurés (${checked})`);
       for (const x of bad) fail("a4", `${p} ${scheme} ${w} px : contraste ${x}`);
     }
   }
@@ -240,6 +238,7 @@ const tests = {
     if (createHash("sha1").update(readFileSync("out/videos/vague-rose.jpg")).digest("hex") === "a1b2561d97a807f598de5251f728386314dcdb74") fail("a8", "Vague Rose : ancienne vignette presque vide");
     if (projects.length !== 34) fail("a8", `${projects.length} projets au lieu de 34`);
     const wantClicks = [["Tous", null], ["La marque", "brand"], ["Le produit", "product"], ["Le mouvement", "motion"]].map(([l, o]) => `${l} ${count(o)}:${count(o)}`);
+    if (wantClicks.join() !== "Tous 34:34,La marque 9:9,Le produit 13:13,Le mouvement 12:12") fail("a8", `répartition des projets : ${wantClicks}`);
     if (r.clicks.map(([l, n]) => `${l}:${n}`).join() !== wantClicks.join()) fail("a8", `filtres : ${JSON.stringify(r.clicks)}`);
     // Chaque carte : client, titre, étiquettes et bouton du design rétabli.
     projects.length === r.text.length && r.text.forEach((x, i) => { if (!r.links[i].length || x.split("\n").length < 4) fail("a8", `carte ${i + 1} incomplète : ${x.slice(0, 60)}`); });
@@ -275,7 +274,7 @@ const tests = {
     if (g.n !== 122) fail("a8", `galerie : ${g.n} visuels au lieu de 122`);
     if (g.mtn !== MTN) fail("a8", `affiches MTN avec mention d'exercice : ${g.mtn} au lieu de ${MTN}`);
     // Rien ne dépasse de l'écran, à quatre largeurs
-    for (const p of ["/projets/", "/projets/gescom/", "/projets/obraise/", "/projets/novembre-bleu/", "/design-graphique/", "/mentions-legales/"]) {
+    for (const p of ["/projets/", "/projets/gescom/", "/projets/obraise/", "/projets/novembre-bleu/", "/design-graphique/", "/mentions-legales/", "/404.html"]) {
       await b.open(p, 1440);
       for (const w of [360, 390, 768, 1440]) {
         await b.resize(w);
@@ -298,7 +297,12 @@ const tests = {
     let i = 2;
     while (!(og[i + 1] >= 0xc0 && og[i + 1] <= 0xc2)) i += 2 + og.readUInt16BE(i + 2);
     if (og.readUInt16BE(i + 7) !== 1200 || og.readUInt16BE(i + 5) !== 630) fail("a9", "og.jpg n'est pas en 1200 × 630");
-    if (createHash("sha1").update(readFileSync("public/og.jpg")).digest("hex") === OLD_OG) fail("a9", "public/og.jpg n'a pas été refaite");
+// CV et image de partage gardés tels quels (choix du propriétaire, 23/12/2026).
+    for (const [f, h] of [["public/og.jpg", "dab38ff8ea6df4e2d45ccca675df16026bd00306"], ["public/cv/cv-cisse-vamourou.pdf", "44ef0064647da2e822373ffaeba2cfb5b3e89b73"]]) if (createHash("sha1").update(readFileSync(f)).digest("hex") !== h) fail("a9", `${f} a changé`);
+    const shots = existsSync("docs/captures/design-precedent") ? readdirSync("docs/captures/design-precedent").filter((f) => f.endsWith(".jpg")) : [];
+    if (shots.length !== 8) fail("a9", `captures : ${shots.length} au lieu de 8`);
+    const log = read("docs/PROGRESS.md").split("## Lot « design-precedent »")[1] || "";
+    if (!/cb749cf/.test(log) || !/Designer & créateur de produits digitaux/.test(log) || !/aucun prix/i.test(log)) fail("a9", "journal : section design-precedent incomplète");
     if (/Designer produit · développement agentique/.test(read("docs/PROGRESS.md").split("Lot « accueil-allege »")[1] || "x")) fail("a9", "journal : ancien titre dans la section du lot");
     if (!/accueil-allege[\s\S]*1200 × 630/.test(read("docs/PROGRESS.md"))) fail("a9", "journal : CV et image de partage non notés");
     b.logs.length = 0;
