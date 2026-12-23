@@ -98,16 +98,24 @@ async function evaluate(b, fn) {
   return r.result.value;
 }
 
-// Rectangles du premier écran.
+// Rectangles des pastilles décoratives et du texte du haut de page, à la position de repos (sans inclinaison).
+// L'animation « floaty » soulève les pastilles de 10 px au plus : on mesure au repos et on agrandit leur boîte vers le haut.
 const heroBoxes = () => {
+  const st = document.createElement("style");
+  st.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}";
+  document.head.append(st);
   const rect = (el) => {
     const r = el.getBoundingClientRect();
-    return { name: el.className || el.tagName, x: r.left, y: r.top, r: r.right, b: r.bottom };
+    return { x: r.left, y: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height };
   };
-  return {
-    photo: rect(document.querySelector(".hero-photo")),
-    text: [...document.querySelectorAll(".hero h1, .hero-bar p, .hero-bar a, .top-name, .top-right > *")].filter((el) => el.getBoundingClientRect().width > 0).map(rect),
+  const visible = (el) => {
+    const s = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    return s.display !== "none" && s.visibility !== "hidden" && +s.opacity > 0 && r.width > 0 && r.height > 0;
   };
+  const deco = [...document.querySelectorAll(".nx-chip-code, .nx-chip-hex, .nx-cursor, .nx-frame")].filter(visible).map((el) => ({ name: el.className, ...rect(el) }));
+  const text = [...document.querySelectorAll(".nx-quote-mobile, .nx-founder, .nx-tag, .nx-title, .nx-lead, .nx-ctas a")].filter(visible).map((el) => ({ name: el.className, ...rect(el) }));
+  return { deco, text, scroll: document.documentElement.scrollWidth, inner: window.innerWidth };
 };
 
 // Liens et boutons visibles plus petits que 24 × 24 px (sauf liens au fil d'une phrase).
@@ -138,17 +146,25 @@ const focusInfo = () => {
 const overlaps = (a, b) => a.x < b.r - 0.5 && b.x < a.r - 0.5 && a.y < b.b - 0.5 && b.y < a.b - 0.5;
 
 const tests = {
-  // Premier écran : rien ne chevauche le portrait ni un autre texte, aucun débordement.
   async t10(b, base) {
     for (const w of [360, 390, 768, 900, 1024, 1180, 1440, 1920]) {
       await open(b, `${base}/`, w);
-      const { photo, text } = await evaluate(b, heroBoxes);
-      if (text.length < 5) fail("t10", `${w} px : premier écran incomplet`);
-      text.forEach((t, i) => {
-        for (const o of [photo, ...text.slice(i + 1)]) if (overlaps(o, t)) fail("t10", `${w} px : « ${o.name} » chevauche « ${t.name} »`);
-      });
+      const { deco, text, scroll, inner } = await evaluate(b, heroBoxes);
+      if (!text.some((t) => /nx-title/.test(t.name))) fail("t10", `${w} px : titre .nx-title introuvable`);
+      for (const d of deco) for (const t of text) if (overlaps({ ...d, y: d.y - (/nx-frame/.test(d.name) ? 0 : 10) }, t)) fail("t10", `${w} px : « ${d.name} » chevauche « ${t.name} »`);
+      if (scroll !== inner) fail("t10", `${w} px : largeur de défilement ${scroll} ≠ fenêtre ${inner}`);
       for (const x of (await evaluate(b, outside)).slice(0, 5)) fail("t10", `${w} px : ${x} dépasse de l'écran`);
     }
+    // À 1440 px, rien ne bouge : positions relevées avant le ticket (tests/fixtures/hero-1440.json).
+    await open(b, `${base}/`, 1440);
+    const now = await evaluate(b, heroBoxes);
+    const FIX = "tests/fixtures/hero-1440.json";
+    if (process.env.WRITE_FIXTURE) await writeFile(FIX, JSON.stringify(now, null, 1));
+    const ref = JSON.parse(await readFile(FIX, "utf8"));
+    const flat = (o) => [...o.deco, ...o.text].map((e) => `${e.name} ${[e.x, e.y, e.w, e.h].map(Math.round).join(",")}`);
+    const a = flat(ref), c = flat(now);
+    if (a.length !== c.length) fail("t10", `1440 px : ${c.length} éléments au lieu de ${a.length}`);
+    a.forEach((v, i) => v !== c[i] && fail("t10", `1440 px : « ${c[i]} » au lieu de « ${v} »`));
   },
 };
 
@@ -191,7 +207,7 @@ tests.t11 = async (b, base) => {
   const find = (pred) => seq.findIndex(pred);
   const steps = [
     ["menu", find((f) => /menu-btn/.test(f.cls))],
-    ["devis du haut", find((f) => /btn-main/.test(f.cls))],
+    ["devis du haut", find((f) => /nx-quote-mobile/.test(f.cls))],
     ["offres", find((f) => /offer-quote/.test(f.cls))],
     ["contact", find((f) => f.inContact)],
   ];

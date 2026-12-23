@@ -1,5 +1,5 @@
-// Contrôles du lot « accueil-allege » : pages exportées (out/) et mesures dans Chrome sans fenêtre.
-// `node tests/allege.test.mjs` lance tout ; `node tests/allege.test.mjs a4` lance un seul groupe.
+// Contrôles du site exporté (out/), avec des mesures dans Chrome sans fenêtre.
+// `node tests/site.test.mjs` lance tout ; `node tests/site.test.mjs a4` lance un seul groupe.
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
@@ -37,30 +37,21 @@ const visibleText = async (b, path, lang) => {
   return text;
 };
 
-// Fond, cartes et contrastes de cinq pages, dans un thème.
+// Fond, police, contrastes de cinq pages, dans un thème.
+const BG = { light: "rgb(241, 238, 248)", dark: "rgb(22, 17, 42)" };
 const colours = async (b, scheme) => {
-  const pages = ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/"];
   await b.media(scheme);
-  for (const p of pages) {
-    await b.open(p, 1280);
-    await b.evaluate(revealAll);
-    const r = await b.evaluate(() => {
-      const cs = (el, x) => getComputedStyle(el, x);
-      const layers = [document.documentElement, document.body, document.querySelector("main")].flatMap((el) => [null, "::before", "::after"].map((x) => cs(el, x))).filter((s) => s.display !== "none");
-      return {
-        bg: cs(document.body).backgroundColor,
-        gradient: layers.some((s) => /gradient/.test(s.backgroundImage)),
-        cards: [...document.querySelectorAll(".offers article, .brief button[aria-pressed='false']")].map((el) => [String(el.className || el.tagName), cs(el).backgroundColor, parseFloat(cs(el).borderTopWidth)]),
-      };
-    });
-    if (scheme === "light" && r.bg !== "rgb(253, 251, 247)") fail("a4", `${p} : fond ${r.bg}`);
-    if (!r.cards.length && p !== "/mentions-legales/") fail("a4", `${p} : aucune carte mesurée`);
-    if (r.gradient) fail("a4", `${p} ${scheme} : dégradé peint sur le fond`);
-    if (scheme === "light") for (const [n, bg, bw] of r.cards) if (bg !== "rgb(255, 255, 255)" || !(bw >= 1)) fail("a4", `${p} : carte ${n} ${bg}, bordure ${bw}px`);
-    const { bad, checked } = await b.evaluate(contrastReport, 4.5);
-    if (checked < 10) fail("a4", `${p} ${scheme} : trop peu de textes mesurés (${checked})`);
-    for (const x of bad) fail("a4", `${p} ${scheme} : contraste ${x}`);
-  }
+  for (const w of [1440, 390])
+    for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/"]) {
+      await b.open(p, w);
+      await b.evaluate(revealAll);
+      const r = await b.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily }));
+      if (r.bg !== BG[scheme]) fail("a4", `${p} ${scheme} ${w} px : fond ${r.bg} au lieu de ${BG[scheme]}`);
+      if (!/^"?poppins/i.test(r.font)) fail("a4", `${p} : police ${r.font}`);
+      const { bad, checked } = await b.evaluate(contrastReport);
+      if (checked < 10) fail("a4", `${p} ${scheme} : trop peu de textes mesurés (${checked})`);
+      for (const x of bad) fail("a4", `${p} ${scheme} ${w} px : contraste ${x}`);
+    }
 };
 
 const tests = {
@@ -80,11 +71,11 @@ const tests = {
       const face = [...document.fonts].find((f) => f.family.replace(/["']/g, "") === family && f.status === "loaded");
       // Une lettre absente de la police prendrait la largeur de la police de secours.
       const ctx = document.createElement("canvas").getContext("2d");
-      const w = (c, fallback) => ((ctx.font = `700 100px "${family}", ${fallback}`), ctx.measureText(c).width);
+      const w = (c, fallback) => ((ctx.font = `800 100px "${family}", ${fallback}`), ctx.measureText(c).width);
       const missing = [..."éèêçàœÉÀ’«»"].filter((c) => w(c, "monospace") !== w(c, "serif"));
       return { family, loaded: !!face, missing };
     });
-    if (!/bricolage/i.test(r.family)) fail("a1", `police du h1 : ${r.family}`);
+    if (!/poppins/i.test(r.family)) fail("a1", `police du h1 : ${r.family}`);
     if (!r.loaded) fail("a1", "la police du h1 n'est pas chargée");
     if (r.missing.length) fail("a1", `caractères absents de la police : ${r.missing.join(" ")}`);
   },
@@ -136,47 +127,44 @@ const tests = {
     if (!/200 FCFA/.test(read("app/designs.js"))) fail("a3", "visuel MTN retiré de la galerie");
   },
 
-  // Fond blanc crème
+  // Fond lavande, Poppins, contrastes
   a4: (b) => colours(b, "light"),
   a4sombre: (b) => colours(b, "dark"),
 
-  // Haut de l'accueil : le travail d'abord
+  // Accueil : toutes les parties du design rétabli, visibles, sur ordinateur et téléphone
   async a5(b) {
-    const boxes = () => {
-      const r = (s) => {
-        const el = document.querySelector(s);
-        if (!el) return null;
-        const q = el.getBoundingClientRect();
-        return { x: q.left, y: q.top, r: q.right, b: q.bottom };
-      };
-      const shown = (el) => { const q = el.getBoundingClientRect(); return q.width > 0 && q.top < innerHeight && q.bottom > 0 && getComputedStyle(el).visibility !== "hidden"; };
-      return {
-        h1: r(".hero h1"), lead: r(".hero-bar p"), quote: r(".hero-bar a"), photo: r(".hero-photo"), work: r(".work-media"),
-        quotes: [...document.querySelectorAll('a[href*="wa.me"]:not(.wa-float)')].filter(shown).length,
-        scroll: document.documentElement.scrollWidth, inner: innerWidth, size: parseFloat(getComputedStyle(document.querySelector("h1")).fontSize),
-      };
-    };
-    for (const [w, h] of [[1440, 900], [390, 844]]) {
-      await b.open("/", w, h);
-      const v = await b.evaluate(boxes);
-      if (!v.h1 || !v.photo || !v.quote || !v.lead || !v.work) return fail("a5", `${w} px : premier écran incomplet (${JSON.stringify(v)})`);
-      if (v.h1.b > h || v.photo.y > h - 100 || v.quote.b > h) fail("a5", `${w} × ${h} : titre, portrait ou devis sous le premier écran`);
-      if (w === 1440 && (v.lead.b > h || v.work.y > h - 60)) fail("a5", `1440 × 900 : phrase ou images de projets sous le premier écran (images à ${Math.round(v.work.y)} px)`);
-      if (v.quotes !== 1) fail("a5", `${w} px : ${v.quotes} boutons de devis dans le premier écran`);
-      const want = w === 1440 ? 104 : 54;
-      if (Math.abs(v.size - want) > 1) fail("a5", `${w} px : titre de ${v.size} px au lieu de ${want}`);
+    const parts = [".nx-portrait", ".nx-photo", ".nx-title", ".nx-spot", ".marquee", ".proofs", ".pillars", ".show", ".method", ".toolstrip", ".timeline", ".certs", ".contact", ".foot-big"];
+    for (const motion of ["reduce", "no-preference"]) {
+      await b.media("light", motion);
+      for (const w of [1440, 390]) {
+        await b.open("/", w);
+        // Animations réduites : tout doit être visible sans défiler.
+        if (motion !== "reduce") await b.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 80)); } await new Promise((r) => setTimeout(r, 1200)); });
+        const bad = await b.evaluate((list) => {
+          const seen = (el) => { const r = el.getBoundingClientRect(); let o = 1; for (let n = el; n; n = n.parentElement) o *= +getComputedStyle(n).opacity; return r.width > 0 && r.height > 0 && o > 0.95 && getComputedStyle(el).visibility !== "hidden"; };
+          return [...list.filter((q) => !document.querySelector(q) || !seen(document.querySelector(q))), ...[...document.querySelectorAll("[data-reveal]")].filter((el) => !seen(el)).map((el) => `[data-reveal] ${el.className}`)];
+        }, w === 390 ? parts.filter((q) => q !== ".nx-spot") : parts);
+        for (const q of bad) fail("a5", `${w} px, animations ${motion} : ${q} absent ou invisible`);
+      }
     }
+    await b.media("light");
+    await b.open("/", 1440);
+    const n = await b.evaluate(() => ({
+      proofs: document.querySelectorAll(".proofs li").length, offers: document.querySelectorAll(".pillar img").length, show: document.querySelectorAll(".show-item").length,
+      certs: document.querySelectorAll(".certs li").length, steps: document.querySelectorAll(".timeline > li").length, clock: document.querySelector(".top-clock")?.innerText || "",
+    }));
+    const want = { proofs: 4, offers: 3, show: 4, certs: 4, steps: 5 };
+    for (const [k, v] of Object.entries(want)) if (n[k] !== v) fail("a5", `${k} : ${n[k]} au lieu de ${v}`);
+    if (!/ABJ\s+\d\d:\d\d/.test(n.clock)) fail("a5", `heure d'Abidjan : « ${n.clock} »`);
+    // Rien ne dépasse, dans les deux langues
     for (const lang of ["fr", "en"]) {
       await b.evaluate((l) => localStorage.setItem("lang", l), lang);
       for (const w of [360, 390, 768, 1024, 1440, 1920]) {
         await b.open("/", w);
-        const v = await b.evaluate(boxes);
         for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a5", `${w} px ${lang} : ${x} dépasse de l'écran`);
-        for (const n of ["h1", "lead", "quote"]) if (v.photo.x < v[n].r - 0.5 && v[n].x < v.photo.r - 0.5 && v.photo.y < v[n].b - 0.5 && v[n].y < v.photo.b - 0.5) fail("a5", `${w} px ${lang} : le portrait recouvre ${n}`);
       }
     }
     await b.evaluate(() => localStorage.setItem("lang", "fr"));
-    if (/nx-|marquee|top-clock/.test(read("out/index.html"))) fail("a5", "ancien décor du haut de page encore présent");
     // Menu, langue et thème au clavier
     await b.open("/", 390, 844);
     const act = (s) => b.evaluate((q) => { document.querySelector(q).focus(); }, s);
@@ -197,43 +185,8 @@ const tests = {
     await b.evaluate(() => localStorage.clear());
   },
 
-  // Accueil allégé : chaque projet une seule fois
-  async a6(b) {
-    for (const lang of ["fr", "en"]) {
-      const text = (await visibleText(b, "/", lang)).replace(/\s+/g, " ");
-      const names = new Set(projects.map((p) => (typeof p.title === "object" ? p.title[lang] : p.title)));
-      for (const n of names) if (text.split(n).length > 2) fail("a6", `${lang} : « ${n} » écrit ${text.split(n).length - 1} fois`);
-      const words = text.split(" ").filter((w) => /[\p{L}\d]/u.test(w)).length;
-      if (words > 500) fail("a6", `${lang} : ${words} mots visibles (500 au plus)`);
-    }
-    for (const [w, max] of [[390, 8500], [1440, 6500]]) {
-      await b.open("/", w);
-      const h = await b.evaluate(() => document.documentElement.scrollHeight);
-      if (h >= max) fail("a6", `${w} px : accueil de ${h} px (moins de ${max})`);
-    }
-    const got = await b.evaluate(() => ({
-      cards: [...document.querySelectorAll("#work article")].map((a) => a.innerText.replace(/\s+/g, " ")),
-      ids: ["work", "skills", "journey", "contact"].filter((i) => !document.getElementById(i)?.matches("section")),
-      all: [...document.querySelectorAll('#work a[href="/projets/"]')].map((a) => a.innerText).join(),
-      old: !!document.querySelector(".proofs"),
-    }));
-    const want = [["O'Braisé chez Camara", "Client"], ["AquaPay", "En test"], ["Markodience", "En ligne"], ["Novembre Bleu", "Bénévolat"]];
-    want.forEach(([n, s], i) => { if (!got.cards[i]?.includes(n) || !got.cards[i].endsWith(s)) fail("a6", `projet ${i + 1} : « ${got.cards[i]} » au lieu de ${n}, ${s}`); });
-    if (got.cards.length !== 4) fail("a6", `${got.cards.length} projets choisis au lieu de 4`);
-    if (got.ids.length) fail("a6", `sections absentes : ${got.ids.join(", ")}`);
-    if (!/34/.test(got.all)) fail("a6", "lien vers les 34 projets absent");
-    if (got.old) fail("a6", "section des preuves encore présente");
-  },
-
-  // Contact et pied de page sans répétition
+  // Contact : message WhatsApp et liens
   async a7(b) {
-    for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/"]) {
-      const text = await visibleText(b, p, "fr");
-      for (const x of [profile.email, ...profile.phones.map((ph) => ph.display)]) {
-        const n = text.split(x).length - 1;
-        if (n !== 1) fail("a7", `${p} : « ${x} » écrit ${n} fois`);
-      }
-    }
     for (const lang of ["fr", "en"]) {
       const t = dict[lang];
       await b.evaluate((l) => localStorage.setItem("lang", l), lang);
@@ -254,15 +207,11 @@ const tests = {
     }
     await b.evaluate(() => localStorage.setItem("lang", "fr"));
     await b.open("/", 390);
-    const r = await b.evaluate(() => ({
-      hrefs: [...document.querySelectorAll("#contact a, footer a")].map((a) => a.getAttribute("href")),
-      h: document.documentElement.scrollHeight - document.getElementById("contact").getBoundingClientRect().top - scrollY,
-    }));
+    const r = await b.evaluate(() => ({ hrefs: [...document.querySelectorAll("#contact a, footer a")].map((a) => a.getAttribute("href")) }));
     for (const x of [`mailto:${profile.email}`, profile.tel, profile.cv, profile.vcard, profile.linkedin, profile.behance, profile.civart, "/mentions-legales/"]) if (!r.hrefs.includes(x)) fail("a7", `lien absent : ${x}`);
-    if (r.h >= 1500) fail("a7", `contact et pied de page : ${Math.round(r.h)} px à 390 px (moins de 1 500)`);
   },
 
-  // Page Projets et pages de projet plus légères
+  // Page Projets, pages de projet et galerie
   async a8(b) {
     const count = (o) => projects.filter((p) => !o || offers[o].includes(p.category)).length;
     const cards = () => document.querySelectorAll(".cards-grid article").length;
@@ -273,9 +222,7 @@ const tests = {
     }
     await b.open("/projets/", 390);
     const r = await b.evaluate(async () => {
-      const out = { h: document.documentElement.scrollHeight, clicks: [] };
-      const tops = [...document.querySelectorAll(".cards-grid article")].slice(0, 2).map((a) => Math.round(a.getBoundingClientRect().top));
-      out.twoPerRow = tops[0] === tops[1];
+      const out = { clicks: [] };
       out.links = [...document.querySelectorAll(".cards-grid article")].map((a) => [...a.querySelectorAll("a")].map((x) => [x.getAttribute("href"), x.target, x.rel]));
       out.text = [...document.querySelectorAll(".cards-grid article")].map((a) => a.innerText);
       for (const btn of document.querySelectorAll(".filters button")) {
@@ -286,12 +233,10 @@ const tests = {
       return out;
     });
     if (projects.length !== 34) fail("a8", `${projects.length} projets au lieu de 34`);
-    if (r.h >= 8500) fail("a8", `page Projets : ${r.h} px à 390 px (moins de 8 500)`);
-    for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a8", `page Projets : ${x} dépasse de l'écran`);
-    if (!r.twoPerRow) fail("a8", "deux projets par ligne attendus sur téléphone");
     const wantClicks = [["Tous", null], ["La marque", "brand"], ["Le produit", "product"], ["Le mouvement", "motion"]].map(([l, o]) => `${l} ${count(o)}:${count(o)}`);
     if (r.clicks.map(([l, n]) => `${l}:${n}`).join() !== wantClicks.join()) fail("a8", `filtres : ${JSON.stringify(r.clicks)}`);
-    if (r.links.some((l) => l.length !== 1)) fail("a8", "une carte doit avoir un seul lien");
+    // Chaque carte : client, titre, étiquettes et bouton du design rétabli.
+    projects.length === r.text.length && r.text.forEach((x, i) => { if (!r.links[i].length || x.split("\n").length < 4) fail("a8", `carte ${i + 1} incomplète : ${x.slice(0, 60)}`); });
     for (const p of projects.filter((x) => x.links.behance)) if (!r.links.some(([l]) => l[0] === p.links.behance && l[1] === "_blank" && /noopener/.test(l[2]))) fail("a8", `${p.key} ne mène plus à Behance dans un nouvel onglet`);
     for (const p of projects) {
       const html = read(`out/projets/${p.key}/index.html`).replace(/&amp;/g, "&");
@@ -299,7 +244,7 @@ const tests = {
       const study = caseStudies[p.key];
       // Le client, ou « Projet personnel » : sans lui, un exercice passerait pour une commande.
       const client = typeof p.client === "string" ? p.client : p.client.fr;
-      if (!new RegExp(`<dt>Client</dt><dd>${client.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</dd>`).test(html.replace(/&#x27;/g, "'"))) fail("a8", `projets/${p.key} : client « ${client} » absent`);
+      if (!(html.replace(/&#x27;/g, "'").match(/<p class="pcard-meta pd-meta">[\s\S]*?<\/p>/)?.[0] || "").includes(`<span>${client}</span>`)) fail("a8", `projets/${p.key} : client « ${client} » absent`);
       const plain = html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
       if (study) for (const c of study.chapters) if (!plain.includes(c.p.fr)) fail("a8", `projets/${p.key} : récit incomplet (${c.h.fr})`);
       for (const g of study?.gallery || []) if (!html.includes(`src="${typeof g === "string" ? g : g.src}"`)) fail("a8", `projets/${p.key} : image absente`);
@@ -323,11 +268,10 @@ const tests = {
     if (!(await b.evaluate(() => document.activeElement === document.querySelector(".dg-card") && !document.querySelector(".dg-box")))) fail("a8", "galerie : focus perdu à la fermeture");
     if (g.n !== 122) fail("a8", `galerie : ${g.n} visuels au lieu de 122`);
     if (g.mtn !== MTN) fail("a8", `affiches MTN avec mention d'exercice : ${g.mtn} au lieu de ${MTN}`);
-    for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a8", `galerie : ${x} dépasse de l'écran`);
-    for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/"]) {
-      await b.open(p, 1280);
-      const caps = await b.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.childElementCount === 0 && e.textContent.trim() && getComputedStyle(e).textTransform === "uppercase").map((e) => e.textContent.trim().slice(0, 30)));
-      if (caps.length) fail("a8", `${p} : étiquettes en capitales (${caps.slice(0, 3).join(", ")})`);
+    // Rien ne dépasse de l'écran, à quatre largeurs
+    for (const w of [360, 390, 768, 1440]) for (const p of ["/projets/", "/projets/gescom/", "/projets/obraise/", "/projets/novembre-bleu/", "/design-graphique/", "/mentions-legales/"]) {
+      await b.open(p, w);
+      for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a8", `${p} ${w} px : ${x} dépasse de l'écran`);
     }
   },
 
@@ -365,7 +309,7 @@ await Promise.all([0, 1, 2].map(async () => {
 errors.sort();
 
 if (errors.length) {
-  console.error(`Accueil allégé : ${errors.length} problème(s)\n- ${errors.join("\n- ")}`);
+  console.error(`Site : ${errors.length} problème(s)\n- ${errors.join("\n- ")}`);
   process.exit(1);
 }
-console.log("Accueil allégé : tout est conforme.");
+console.log("Site : tout est conforme.");
