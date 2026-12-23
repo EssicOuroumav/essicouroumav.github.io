@@ -98,6 +98,13 @@ export async function withBrowser(run) {
         const again = new Promise((ok) => waiting.push({ method: "Page.loadEventFired", ok }));
         await send("Page.navigate", { url: base + path });
         await within(again, 30000, `Chargement de ${path}`);
+        // La langue gardée s'applique après le chargement : on attend qu'elle soit affichée.
+        const ready = await this.evaluate(async () => {
+          const want = localStorage.getItem("lang") || "fr";
+          for (let i = 0; i < 200 && document.documentElement.lang !== want; i++) await new Promise((r) => setTimeout(r, 50));
+          return document.documentElement.lang === want;
+        });
+        if (!ready) throw new Error(`${path} : la langue choisie ne s'affiche pas`);
         await new Promise((r) => setTimeout(r, 300));
       },
       async evaluate(fn, ...args) {
