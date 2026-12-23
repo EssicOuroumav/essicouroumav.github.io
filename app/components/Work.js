@@ -1,13 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { offerOf, offers, projects } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
-import { ProjectCard } from "./ProjectCard";
+import { GlassCard } from "./ProjectCard";
 import { chosen } from "../stories";
 import { designCategories } from "../designs";
 
 const designCount = designCategories.reduce((n, c) => n + c.items.length, 0);
+const designPreview = ["medical", "organisations", "restauration"].map((k) => designCategories.find((c) => c.key === k).items[3].src);
 
 // Page Projets : filtres + grille de cartes.
 // Tous les projets, les plus aboutis d'abord.
@@ -32,27 +34,42 @@ export function ProjectsGrid() {
 
   const shown = filter === "all" ? picked : picked.filter((p) => offerOf(p.category) === filter);
   return (
-    <section className="wrap page">
-      <h1 className="h-page">{t.workH}</h1>
-      <p className="page-intro">
-        {t.projectsIntro}{" "}
-        <a href={withBase("/design-graphique/")}>
-          {t.designCta} ({designCount} {t.designVisuals})
-        </a>
-      </p>
+    <section className="sec projects-page">
+      <div className="pp-head">
+        <p className="kicker mono">
+          <span>({String(picked.length).padStart(2, "0")})</span>
+          {t.workKicker}
+        </p>
+        <h1 className="pp-title">{t.workH}</h1>
+        <p className="sec-intro">{t.projectsIntro}</p>
+      </div>
+      <a className="dg-cta" href={withBase("/design-graphique/")} data-cursor="view">
+        <span className="dg-cta-pics" aria-hidden="true">
+          {designPreview.map((src) => (
+            <img key={src} src={withBase(src)} alt="" width="160" height="200" loading="lazy" />
+          ))}
+        </span>
+        <span className="dg-cta-text">
+          <b>{t.designCta}</b>
+          <small>
+            {t.designCtaSub} · {designCount}
+          </small>
+        </span>
+        <ArrowRight size={22} aria-hidden="true" />
+      </a>
       <div className="filters" role="group" aria-label={t.filtersLabel}>
         {["all", ...used].map((c) => {
           const count = c === "all" ? picked.length : picked.filter((p) => offerOf(p.category) === c).length;
           return (
             <button key={c} type="button" aria-pressed={filter === c} onClick={() => setFilter(c)}>
-              {t.offers[c]} <span className="count">{count}</span>
+              {t.offers[c]} <span className="mono">{count}</span>
             </button>
           );
         })}
       </div>
       <div className="cards-grid">
         {shown.map((p) => (
-          <ProjectCard key={p.key} p={p} />
+          <GlassCard key={p.key} p={p} />
         ))}
       </div>
     </section>

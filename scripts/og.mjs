@@ -8,7 +8,7 @@ await withBrowser(async (b) => {
   // Page servie par le petit serveur des contrôles : les fichiers sont intégrés à la page.
   const data = async (file, type) => `data:${type};base64,${(await readFile(file)).toString("base64")}`;
   const html = (await readFile("docs/design/og.html", "utf8"))
-    .replace("../../app/fonts/bricolage-grotesque.woff2", await data("app/fonts/bricolage-grotesque.woff2", "font/woff2"))
+    .replace("fonts/bricolage-grotesque.woff2", await data("docs/design/fonts/bricolage-grotesque.woff2", "font/woff2"))
     .replace("../../public/images/cisse-cutout.webp", await data("public/images/cisse-cutout.webp", "image/webp"));
   const { frameTree } = await b.send("Page.getFrameTree");
   await b.send("Page.setDocumentContent", { frameId: frameTree.frame.id, html });

@@ -104,11 +104,19 @@ export async function withBrowser(run) {
         // La langue gardée s'applique après le chargement : on attend qu'elle soit affichée.
         const ready = await this.evaluate(async () => {
           const want = localStorage.getItem("lang") || "fr";
-          for (let i = 0; i < 200 && document.documentElement.lang !== want; i++) await new Promise((r) => setTimeout(r, 50));
-          return document.documentElement.lang === want;
+          // Page active : React a pris la main sur l'en-tête, les effets ont pu s'exécuter.
+          const live = () => Object.keys(document.querySelector("header button") || {}).some((k) => k.startsWith("__react"));
+          const ok = () => live() && document.documentElement.lang === want;
+          for (let i = 0; i < 200 && !ok(); i++) await new Promise((r) => setTimeout(r, 50));
+          return ok();
         });
-        if (!ready) throw new Error(`${path} : la langue choisie ne s'affiche pas`);
+        if (!ready) throw new Error(`${path} : page inactive ou langue choisie non affichée`);
         await new Promise((r) => setTimeout(r, 300));
+      },
+      // Même page, autre largeur : sans la recharger.
+      async resize(width, height = 900) {
+        await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+        await new Promise((r) => setTimeout(r, 200));
       },
       async evaluate(fn, ...args) {
         const r = await send("Runtime.evaluate", { expression: `(${fn})(...${JSON.stringify(args)})`, returnByValue: true, awaitPromise: true });
@@ -123,6 +131,8 @@ export async function withBrowser(run) {
   } finally {
     proc.kill();
     await within(gone, 5000, "Arrêt de Chrome").catch(() => proc.kill("SIGKILL"));
+    // Un programme lancé par Chrome (mise à jour de Google) peut garder ce canal ouvert et empêcher Node de finir.
+    proc.stderr.destroy();
     await rm(dir, { recursive: true, force: true }).catch(() => {});
     server.close();
   }

@@ -3,8 +3,20 @@ import "./globals.css";
 import { SITE_URL, profile } from "./data";
 import { LangProvider } from "./i18n";
 
-// Police hébergée dans le dépôt (licence OFL, app/fonts/OFL.txt) : le build ne dépend plus de Google Fonts.
-const bricolage = localFont({ src: "./fonts/bricolage-grotesque.woff2", weight: "400 700", display: "swap", variable: "--font-sans" });
+// Polices hébergées dans le dépôt (licence OFL, app/fonts/OFL.txt) : le build ne dépend pas de Google Fonts.
+const poppins = localFont({
+  src: [
+    { path: "./fonts/poppins-400.woff2", weight: "400" },
+    { path: "./fonts/poppins-500.woff2", weight: "500" },
+    { path: "./fonts/poppins-600.woff2", weight: "600" },
+    { path: "./fonts/poppins-700.woff2", weight: "700" },
+    { path: "./fonts/poppins-800.woff2", weight: "800" },
+  ],
+  display: "swap",
+  variable: "--font-sans",
+});
+const poppinsItalic = localFont({ src: "./fonts/poppins-800-italique.woff2", weight: "800", style: "italic", display: "swap", variable: "--font-italic", preload: false });
+const mono = localFont({ src: "./fonts/jetbrains-mono.woff2", weight: "400 500", display: "swap", variable: "--font-mono" });
 
 const title = `${profile.name} · ${profile.title.fr} · Abidjan`;
 const description =
@@ -28,8 +40,8 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fdfbf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#16112a" },
+    { media: "(prefers-color-scheme: light)", color: "#EDE4F7" },
+    { media: "(prefers-color-scheme: dark)", color: "#1A1030" },
   ],
 };
 
@@ -53,7 +65,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!==
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={bricolage.variable} suppressHydrationWarning>
+    <html lang="fr" className={`${poppins.variable} ${poppinsItalic.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={csp} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />

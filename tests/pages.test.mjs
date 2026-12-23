@@ -86,13 +86,13 @@ const tests = {
   },
   t2() {
     const home = page("");
-    const quote = home.match(/<a[^>]*class="[^"]*\bbtn-main\b[^"]*"[^>]*>([\s\S]*?)<\/a>/);
-    if (!quote) fail("t2", "bouton de devis du premier écran (.btn-main) absent de l'accueil");
+    const quote = home.match(/<a[^>]*class="[^"]*\bnx-quote-mobile\b[^"]*"[^>]*>([\s\S]*?)<\/a>/);
+    if (!quote) fail("t2", "lien « Demander un devis » du premier écran mobile (.nx-quote-mobile) absent de l'accueil");
     else {
       if (!/href="https:\/\/wa\.me\/\d+\?text=/.test(quote[0])) fail("t2", "le lien du premier écran doit ouvrir WhatsApp avec un message prérempli");
-      if (!/Demander un devis/.test(quote[1])) fail("t2", "le bouton du premier écran doit dire « Demander un devis »");
-      const top = home.slice(home.indexOf('<section id="top"'), home.indexOf("</section>", home.indexOf('<section id="top"')));
-      if ((top.match(/wa\.me/g) || []).length !== 1) fail("t2", "un seul bouton de devis attendu dans le premier écran");
+      if (!/Demander un devis/.test(quote[1])) fail("t2", "le lien du premier écran doit dire « Demander un devis »");
+      // Avant le portrait dans le HTML, donc au-dessus sur mobile.
+      if (home.indexOf("nx-quote-mobile") > home.indexOf("nx-portrait")) fail("t2", "le lien du premier écran doit précéder le portrait");
     }
     for (const p of ["projets", "projets/markodience", "design-graphique", ""]) {
       const html = page(p);
@@ -107,9 +107,11 @@ const tests = {
     }
     const sheet = css();
     if (!/display:none/.test(rule(sheet, ".wa-float"))) fail("t2", "le bouton fixe doit être masqué par défaut (ordinateur)");
+    if (!/display:none/.test(rule(sheet, ".nx-quote-mobile"))) fail("t2", "le lien du premier écran mobile doit être masqué sur ordinateur");
     const m900 = mediaBlocks(sheet, 900);
     if (!/\.wa-float\{[^}]*display:(grid|flex|inline-flex)/.test(m900)) fail("t2", "le bouton fixe doit s'afficher sous 900 px");
     if (!/width:(4[89]|[5-9]\d)px/.test(rule(sheet, ".wa-float"))) fail("t2", "le bouton fixe doit mesurer au moins 48 px");
+    if (!/\.nx-quote-mobile\{[^}]*display:(grid|flex|inline-flex)/.test(m900)) fail("t2", "le lien du premier écran doit s'afficher sous 900 px");
   },
   t3() {
     const NEW_FR = "Designer & créateur de produits digitaux";
@@ -157,24 +159,38 @@ const tests = {
       i += 2 + len;
     }
     if (!size || size[0] !== 1200 || size[1] !== 630) fail("t3", `public/og.jpg doit mesurer 1200 × 630 (lu : ${size})`);
-    // Haut de page : ni projet à la une, ni bande défilante (lot accueil-allege)
-    if (/nx-spot|class="marquee"/.test(home)) fail("t3", "projet à la une ou bande défilante encore présents");
+    // Projet à la une : Markodience, lien vers sa page
+    const spot = (home.match(/<article class="nx-spot">([\s\S]*?)<\/article>/) || [])[1] || "";
+    if (!/Markodience/.test(spot)) fail("t3", "le projet à la une doit être Markodience");
+    if (!/href="\/projets\/markodience\/"/.test(spot)) fail("t3", "le bouton du projet à la une doit mener à /projets/markodience/");
   },
   t4() {
-    // Projets choisis de l'accueil (lot accueil-allege : ils remplacent les cartes de preuves).
     const home = page("");
-    const sec = (home.match(/<section id="work"[\s\S]*?<\/section>/) || [""])[0];
-    const items = [...sec.matchAll(/<article[\s\S]*?<\/article>/g)].map((m) => m[0]);
-    if (items.length !== 4) fail("t4", `4 projets attendus, ${items.length} trouvés`);
+    const sec = (home.match(/<section class="sec proofs"[\s\S]*?<\/section>/) || [""])[0];
+    const items = [...sec.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+    if (items.length !== 4) fail("t4", `4 preuves attendues, ${items.length} trouvées`);
     const strip = (x) => x.replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ").trim();
-    const allowed = ["Client", "Bénévolat", "En service", "En ligne", "En test", "Projet personnel"];
+    const allowed = ["Client", "Bénévolat", "En service", "En ligne", "Projet personnel"]; // Bénévolat : ONG AICHA, choix du propriétaire (2026-12-10)
+    const sources = (readFileSync("app/stories.js", "utf8") + readFileSync("app/data.js", "utf8")).toLowerCase();
+    let delivered = 0;
     for (const it of items) {
-      const status = strip((it.match(/<span class="work-status">([\s\S]*?)<\/span>/) || [])[1] || "");
-      if (!allowed.includes(status)) fail("t4", `statut absent ou inconnu : « ${status} »`);
+      const status = strip((it.match(/<span class="proof-status[^"]*">([\s\S]*?)<\/span>/) || [])[1] || "");
+      if (!allowed.includes(status)) fail("t4", `étiquette de statut absente ou inconnue : « ${status} »`);
+      if (status !== "Projet personnel") delivered++;
       const href = (it.match(/href="([^"]+)"/) || [])[1] || "";
-      if (!/^\/projets\/[a-z0-9-]+\/$/.test(href)) fail("t4", `chaque projet doit mener à sa page (lu : ${href})`);
+      if (!/^\/projets\/[a-z0-9-]+\/$/.test(href)) fail("t4", `chaque preuve doit mener à sa page projet (lu : ${href})`);
+      const value = strip((it.match(/<b>([\s\S]*?)<\/b>/) || [])[1] || "");
+      if (/3 jours/.test(value)) fail("t4", "« 3 jours » ne doit plus être un titre de preuve");
+      if (!sources.includes(value.toLowerCase())) fail("t4", `valeur « ${value} » absente de app/stories.js et app/data.js (chiffre inventé ?)`);
     }
-    if (/3 jours/.test(strip(sec))) fail("t4", "« 3 jours » ne doit plus être un argument");
+    if (delivered < 3) fail("t4", `au moins 3 preuves doivent porter sur du livré (${delivered} trouvées)`);
+    const text = strip(sec);
+    for (const [need, label] of [[/GESCOM/, "GESCOM en service"], [/Markodience/, "Markodience en ligne"], [/ONG AICHA/, "ONG AICHA depuis 2021"], [/O'Braisé|JID/, "une commande client en image"]]) {
+      if (!need.test(text)) fail("t4", `preuve attendue : ${label}`);
+    }
+    // Les panneaux de projets phares n'affichent plus « 3 jours » en titre non plus.
+    const show = [...home.matchAll(/<p class="show-proof"><b>([\s\S]*?)<\/b>/g)].map((m) => strip(m[1]));
+    if (show.some((v) => /3 jours/.test(v))) fail("t4", "« 3 jours » encore en titre dans les projets phares");
   },
   t5() {
     const data = readFileSync("app/data.js", "utf8");
@@ -185,6 +201,7 @@ const tests = {
     if (!/offerCards/.test(home)) fail("t5", "Home.js doit lire `offerCards` depuis data.js");
     const dict = readFileSync("app/dict.js", "utf8");
     for (const k of ["skillsP", "skillsH", "skillsKicker", "servicesLabel"]) if (new RegExp(`\\b${k}:`).test(dict)) fail("t5", `texte inutilisé encore dans dict.js : ${k}`);
+    if ((page("").match(/<div class="pillars">[\s\S]*?<\/section>/) || [""])[0].match(/<div class="pcard-media"><img /g)?.length !== 3) fail("t5", "les trois offres doivent avoir leur image");
     // Chaque offre mène à ses exemples.
     const sec = (page("").match(/<section id="skills"[\s\S]*?<\/section>/) || [""])[0];
     for (const o of ["brand", "product", "motion"]) if (!sec.includes(`href="/projets/#${o}"`)) fail("t5", `offre sans lien vers /projets/#${o}`);
@@ -327,13 +344,13 @@ const tests = {
         if (!/ sizes="[^"]+"/.test(tag)) fail("t9", `${pg || "accueil"} : ${m[1]} sans sizes`);
       }
     }
-    if (seen < 8) fail("t9", `trop peu d'images de projet contrôlées (${seen})`);
+    if (seen < 10) fail("t9", `trop peu d'images de projet contrôlées (${seen})`);
     const check = readFileSync("scripts/check.mjs", "utf8");
     if (!/-640\.webp/.test(check)) fail("t9", "scripts/check.mjs doit exiger la version 640 px des images de projet");
     const home = page("");
     if (!/<img[^>]+cisse-cutout\.webp[^>]+fetchPriority="high"|<img[^>]+fetchPriority="high"[^>]+cisse-cutout/i.test(home)) fail("t9", "portrait du haut sans fetchpriority=high");
-    const work = (home.match(/<section id="work"[\s\S]*?<\/section>/) || [""])[0];
-    if (!/<img/.test(work) || /<img(?![^>]*loading="lazy")[^>]*>/.test(work)) fail("t9", "image des projets de l'accueil sans loading=lazy");
+    const pill = (home.match(/<div class="pillars">[\s\S]*?<\/section>/) || [""])[0];
+    if (/<img(?![^>]*loading="lazy")[^>]*>/.test(pill)) fail("t9", "image des offres sans loading=lazy");
   },
   t12() {
     const { profile } = dataMod;
@@ -355,9 +372,9 @@ const tests = {
     // Pages : contact et pied de page de l'accueil, mentions légales
     const home = page("");
     for (const [n, lab] of [[PERSO, "Personnel"], [CIV, "Civ&#x27;Art|Civ'Art"]]) {
+      const contact = (home.match(/<section id="contact"[\s\S]*?<\/section>/) || [""])[0];
       const foot = (home.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
-      // Numéros affichés une seule fois, dans le pied de page (lot accueil-allege).
-      for (const [zone, html] of [["pied de page", foot]]) {
+      for (const [zone, html] of [["contact", contact], ["pied de page", foot]]) {
         const m = html.match(new RegExp(`<a[^>]+href="https://wa\\.me/${n}"[^>]*>([\\s\\S]*?)</a>`));
         if (!m) fail("t12", `accueil ${zone} : lien wa.me/${n} absent`);
         else if (!new RegExp(lab).test(m[1])) fail("t12", `accueil ${zone} : lien wa.me/${n} sans libellé ${lab}`);
@@ -375,7 +392,7 @@ const tests = {
     const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("");
     if (!ld.includes(`+${PERSO}`) || !ld.includes(`+${CIV}`) || !ld.includes(MAIL)) fail("t12", "JSON-LD de l'accueil : e-mail et deux numéros attendus");
     // Boutons de devis : numéro personnel inchangé
-    for (const cls of ["btn-main", "offer-quote", "btn-main brief-send"]) {
+    for (const cls of ["nx-quote-mobile", "nx-quote", "offer-quote", "btn yellow"]) {
       const m = home.match(new RegExp(`<a class="${cls}" href="([^"]+)"`));
       if (!m || !m[1].startsWith(`https://wa.me/${PERSO}?text=`)) fail("t12", `bouton ${cls} : numéro personnel attendu`);
     }
