@@ -7,100 +7,61 @@
 <meta charset="utf-8" />
 <title>CV · Cissé Vamourou</title>
 <style>
+  /* Graisses fixes : une police variable devient un dessin dans le PDF, son texte se copie mal (lecture automatique des CV). */
+  @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-400.woff") format("woff"); font-weight: 400; }
+  @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-600.woff") format("woff"); font-weight: 600; }
+  @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-700.woff") format("woff"); font-weight: 700; }
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
     width: 210mm;
     height: 297mm;
-    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 9.6pt;
-    line-height: 1.45;
-    color: #1d1a26;
+    padding: 12mm 13mm 9mm;
+    background: #fdfbf7;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.38;
+    color: #1a1714;
     display: grid;
-    grid-template-columns: 67mm 1fr;
+    grid-template-columns: 1fr 52mm;
+    grid-template-rows: auto 1fr;
+    column-gap: 11mm;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  aside {
-    background: #2a1f55;
-    color: #fff;
-    padding: 11mm 8mm 10mm;
-  }
-  .photo {
-    display: block;
-    width: 36mm;
-    height: 36mm;
-    margin: 0 auto 9mm;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-  aside h2 {
-    margin: 6mm 0 2.4mm;
-    font-size: 9.5pt;
-    letter-spacing: 0.12em;
-    color: #c9bdf5;
-  }
-  aside h2:first-of-type { margin-top: 0; }
-  aside p { margin: 0 0 1.4mm; }
-  aside small { color: #c9bdf5; font-size: 8.5pt; }
-  main { padding: 13mm 11mm 10mm 11mm; }
-  h1 { margin: 0; font-size: 26pt; line-height: 1.1; letter-spacing: -0.01em; }
-  .role { margin: 2.4mm 0 3mm; font-size: 12pt; font-weight: 700; color: #6f52cc; }
-  .intro { margin: 0 0 5mm; }
-  main h2 {
-    margin: 6mm 0 2.6mm;
-    font-size: 9.5pt;
-    letter-spacing: 0.12em;
-    color: #6f52cc;
-  }
-  .job { margin-bottom: 4mm; }
+  header { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 34mm; gap: 11mm; align-items: end; border-bottom: 0.9mm solid #1a1714; margin-bottom: 6mm; }
+  h1 { margin: 0; font-size: 37pt; line-height: 0.95; letter-spacing: -0.03em; font-kerning: none; }
+  .role { margin: 3mm 0 0; font-size: 13.5pt; font-weight: 600; letter-spacing: -0.01em; }
+  .intro { margin: 2.5mm 0 5mm; max-width: 128mm; color: #635c52; }
+  .photo { display: block; width: 34mm; height: 40mm; overflow: hidden; border-radius: 3mm 3mm 0 0; background: #5b3fc4; }
+  .photo img { display: block; width: 100%; height: 100%; }
+  h2 { margin: 5mm 0 2mm; font-size: 14pt; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  main > h2:first-child, aside > h2:first-child { margin-top: 0; }
+  .job { margin-bottom: 3mm; }
   .job-head { display: flex; justify-content: space-between; gap: 4mm; }
-  .job-head b { font-size: 10.5pt; }
-  .job-head span { color: #6b6578; font-weight: 600; white-space: nowrap; }
-  .where { margin: 0.4mm 0 1.2mm; color: #8a8496; }
+  .job-head b { font-size: 10.8pt; font-weight: 600; }
+  .job-head span { white-space: nowrap; }
+  .where { margin: 0 0 0.6mm; color: #635c52; }
   .job p { margin: 0; }
-  .list p { margin: 0 0 1.6mm; }
+  .job .where { margin-bottom: 0.6mm; }
+  .list p { margin: 0 0 1.1mm; }
+  .list b { font-weight: 600; }
+  aside p { margin: 0 0 1.2mm; }
+  aside small { color: #635c52; font-size: 8.8pt; }
 </style>
 </head>
 <body>
-<aside>
-  <img class="photo" src="../../public/images/cisse-avatar.jpg" alt="" />
-  <h2>CONTACT</h2>
-  <p>Abidjan, Côte d'Ivoire</p>
-  <p>+225 07 77 54 36 48 <small>(personnel)</small></p>
-  <p>+225 07 10 57 16 70 <small>(Civ'Art)</small></p>
-  <p>vamourou.ciisse@gmail.com</p>
-  <p>essicouroumav.github.io</p>
-  <p>behance.net/essicouroumav</p>
-
-  <h2>COMPÉTENCES</h2>
-  <p>Design produit et UI/UX</p>
-  <p>Développement agentique (Claude Code)</p>
-  <p>Sites et applications web et mobiles</p>
-  <p>Identité visuelle et design graphique</p>
-  <p>Motion design et vidéo</p>
-  <p>Planification éditoriale</p>
-  <p>Gestion de communautés</p>
-  <p>Suivi et reporting (Meta Business Suite)</p>
-
-  <h2>OUTILS</h2>
-  <p>Figma, Claude Code, Affinity, Canva, DaVinci Resolve, CapCut, Lovable, Microsoft 365</p>
-
-  <h2>LANGUES</h2>
-  <p>Français : courant</p>
-  <p>Anglais : moyen</p>
-
-  <h2>CENTRES D'INTÉRÊT</h2>
-  <p>Vie associative (bénévolat)</p>
-  <p>Nouvelles technologies</p>
-</aside>
+<header>
+  <div>
+    <h1>Cissé Vamourou</h1>
+    <p class="role">Designer &amp; créateur de produits digitaux</p>
+    <p class="intro">Je crée la marque et le produit qui va avec : logo, site, application, vidéo, de l'idée à la mise en ligne. Fondateur du studio Civ'Art à Abidjan, je gère aussi depuis 2021 la communication digitale d'une ONG.</p>
+  </div>
+  <div class="photo"><img src="photo.jpg" alt="" /></div>
+</header>
 <main>
-  <h1>Cissé Vamourou</h1>
-  <p class="role">Designer produit · développement agentique</p>
-  <p class="intro">Je dessine l'interface, puis je la développe avec des agents IA (Claude Code) que je dirige et que je vérifie, jusqu'à la mise en ligne. Fondateur du studio Civ'Art à Abidjan, je crée aussi les identités visuelles et les vidéos qui accompagnent ces produits, et je gère depuis 2021 la communication digitale d'une ONG.</p>
-
-  <h2>EXPÉRIENCE</h2>
+  <h2>Expérience</h2>
   <div class="job">
     <div class="job-head"><b>Fondateur</b><span>Aujourd'hui</span></div>
     <p class="where">Civ'Art, studio créatif · Port-Bouët, Abidjan</p>
@@ -117,7 +78,7 @@
     <p>Promotion de l'image de marque, animation de communautés, analyse des audiences et veille de l'e-réputation.</p>
   </div>
 
-  <h2>PROJETS CHOISIS</h2>
+  <h2>Projets choisis</h2>
   <div class="list">
     <p><b>Markodience</b> : plateforme en ligne pour community managers, assistée par l'IA.</p>
     <p><b>GESCOM</b> : outil de gestion de Civ'Art, utilisable hors connexion.</p>
@@ -125,16 +86,17 @@
     <p><b>IVERT</b> : diagnostic par photo des maladies du cacao et de l'anacarde, sans connexion.</p>
     <p><b>PrixCI</b> : application mobile pour consulter et signaler les prix à Abidjan.</p>
     <p><b>Kerya</b> : plateforme de formation au Prompt Engineering.</p>
+    <p><b>Wina Services</b> : supports de marque personnelle et contenus d'un programme de coaching en 6 modules.</p>
     <p><b>O'Braisé, P'KOS</b> : identités visuelles de restaurants.</p>
   </div>
 
-  <h2>FORMATION</h2>
+  <h2>Formation</h2>
   <div class="list">
     <p><b>BTS Gestion Commerciale</b>, CBCG CI (2020 – 2022)</p>
     <p><b>BAC série A2</b>, Cours Académique ZS (2018 – 2019)</p>
   </div>
 
-  <h2>CERTIFICATIONS</h2>
+  <h2>Certifications</h2>
   <div class="list">
     <p>Marketing Digital · Orange Digital Center / Coursera</p>
     <p>Intelligence Artificielle · Orange Digital Center / Coursera</p>
@@ -142,5 +104,34 @@
     <p>Informatique et équipements mobiles · Cisco Networking Academy</p>
   </div>
 </main>
+<aside>
+  <h2>Contact</h2>
+  <p>Abidjan, Côte d'Ivoire</p>
+  <p>+225 07 77 54 36 48 <small>(personnel)</small></p>
+  <p>+225 07 10 57 16 70 <small>(Civ'Art)</small></p>
+  <p>vamourou.ciisse@gmail.com</p>
+  <p>essicouroumav.github.io</p>
+  <p>behance.net/essicouroumav</p>
+
+  <h2>Compétences</h2>
+  <p>Design produit et UI/UX</p>
+  <p>Sites et applications web et mobiles</p>
+  <p>Identité visuelle et design graphique</p>
+  <p>Motion design et vidéo</p>
+  <p>Planification éditoriale</p>
+  <p>Gestion de communautés</p>
+  <p>Suivi et reporting (Meta Business Suite)</p>
+
+  <h2>Outils</h2>
+  <p>Figma, Affinity, Canva, DaVinci Resolve, CapCut, Lovable, Microsoft 365</p>
+
+  <h2>Langues</h2>
+  <p>Français : courant</p>
+  <p>Anglais : moyen</p>
+
+  <h2>Centres d'intérêt</h2>
+  <p>Vie associative (bénévolat)</p>
+  <p>Nouvelles technologies</p>
+</aside>
 </body>
 </html>
