@@ -65,26 +65,20 @@ export default function DesignGallery() {
   const label = (it) => `${tr(it.title)} · ${tr(it.client)}`;
 
   return (
-    <section className="sec projects-page">
-      <div className="pp-head">
-        <p className="kicker mono">
-          <span>({String(total).padStart(2, "0")})</span>
-          {t.designKicker}
-        </p>
-        <h1 className="pp-title">{t.designH}</h1>
-        <p className="sec-intro">{t.designIntro}</p>
-      </div>
+    <section className="wrap page">
+      <h1 className="h-page">{t.designH}</h1>
+      <p className="page-intro">{t.designIntro}</p>
       <div className="filters dg-filters" role="group" aria-label={t.designFilters}>
         <button type="button" aria-pressed={filter === "best"} onClick={() => setFilter("best")}>
-          {t.designBest} <span className="mono">{best.items.length}</span>
+          {t.designBest} <span className="count">{best.items.length}</span>
         </button>
         {designCategories.map((c) => (
           <button key={c.key} type="button" aria-pressed={filter === c.key} onClick={() => setFilter(c.key)}>
-            {tr(c.label)} <span className="mono">{c.items.length}</span>
+            {tr(c.label)} <span className="count">{c.items.length}</span>
           </button>
         ))}
         <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
-          {t.designAll} <span className="mono">{total}</span>
+          {t.designAll} <span className="count">{total}</span>
         </button>
       </div>
 
@@ -93,7 +87,7 @@ export default function DesignGallery() {
           <header className="dg-cat-head">
             <h2 id={`dg-${c.key}`}>{tr(c.label)}</h2>
             <p>
-              <span className="mono">
+              <span className="count">
                 {c.items.length} {t.designVisuals}
               </span>
               {tr(c.desc)}
@@ -101,7 +95,7 @@ export default function DesignGallery() {
           </header>
           {byFormat(c.items).map(([f, list]) => (
             <div key={f} className="dg-fmt">
-              <p className="dg-fmt-label mono">
+              <p className="dg-fmt-label">
                 {t.designFormats[f]} <span>{list.length}</span>
               </p>
               <ul className={`dg-grid dg-${f}`}>
@@ -136,7 +130,7 @@ export default function DesignGallery() {
               <span>
                 {tr(cur.client)} · {t.designKinds[cur.k]} · {t.designFormats[FAMILY[cur.f]]}
               </span>
-              <span className="mono">
+              <span className="count">
                 {open + 1} / {flat.length}
               </span>
             </figcaption>

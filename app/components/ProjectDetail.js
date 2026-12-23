@@ -1,5 +1,5 @@
 "use client";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { projects } from "../data";
 import { caseStudies, chosen, proofs } from "../stories";
 import { themeVars } from "../themes";
@@ -8,7 +8,7 @@ import { tints } from "../tints";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { responsive } from "../images";
-import { GlassCard, ProjectVisual, detailHref, projectLinks } from "./ProjectCard";
+import { ProjectCard, ProjectVisual, detailHref, projectLinks } from "./ProjectCard";
 
 const designItems = new Map(designCategories.flatMap((c) => c.items).map((it) => [it.src, it]));
 
@@ -27,23 +27,19 @@ export default function ProjectDetail({ slug }) {
   const others = [...pool.filter((x) => x.category === p.category), ...pool.filter((x) => x.category !== p.category)].slice(0, 3);
 
   return (
-    <article className="sec pd">
-      <header className="pd-hero" style={themeVars(p.key, tints[p.key])}>
-      <a className="pd-back" href={withBase("/projets/")}>
-        <ArrowLeft size={16} aria-hidden="true" /> {t.backProjects}
-      </a>
-      <p className="pcard-meta pd-meta">
-        <span className="pcard-chip">{t.filters[p.category]}</span>
-        <span>{tr(p.client)}</span>
-      </p>
-      <h1 className="pd-title">{title}</h1>
-      {study && <p className="pd-tagline">{tr(study.tagline)}</p>}
-      <p className="pd-lead">{tr(p.desc)}</p>
-      {proofs[p.key] && (
-        <p className="pd-proof">
-          <b>{tr(proofs[p.key].n)}</b> {tr(proofs[p.key].l)}
-        </p>
-      )}
+    <article className="wrap page pd">
+      <header className="pd-head">
+        <a className="pd-back" href={withBase("/projets/")}>
+          <ArrowLeft size={18} aria-hidden="true" /> {t.backProjects}
+        </a>
+        <h1 className="h-page">{title}</h1>
+        {study && <p className="pd-tagline">{tr(study.tagline)}</p>}
+        <p className="pd-lead">{tr(p.desc)}</p>
+        {proofs[p.key] && (
+          <p className="pd-proof">
+            <b>{tr(proofs[p.key].n)}</b> {tr(proofs[p.key].l)}
+          </p>
+        )}
       </header>
 
       <div className="pd-grid">
@@ -54,6 +50,7 @@ export default function ProjectDetail({ slug }) {
           {study && (
             <dl className="pd-facts">
               {[
+                [t.clientLabel, tr(p.client)],
                 [t.factRole, tr(study.facts.role)],
                 [t.factYear, study.facts.year],
                 [t.factStatus, study.facts.status && tr(study.facts.status)],
@@ -66,7 +63,7 @@ export default function ProjectDetail({ slug }) {
             </dl>
           )}
           <h2>{t.toolsUsed}</h2>
-          <ul className="pcard-tags">
+          <ul className="pd-tags">
             {p.tags.map((tag) => (
               <li key={tr(tag)}>{tr(tag)}</li>
             ))}
@@ -75,7 +72,7 @@ export default function ProjectDetail({ slug }) {
           {links.length ? (
             <div className="pd-links">
               {links.map((l) => (
-                <a key={l.href} className="pcard-btn ghost" href={l.href} target="_blank" rel="noopener noreferrer">
+                <a key={l.href} className="pd-link" href={l.href} target="_blank" rel="noopener noreferrer">
                   {l.icon} {l.label} <ArrowUpRight size={15} aria-hidden="true" />
                   <span className="sr-only"> {t.newTab}</span>
                 </a>
@@ -89,12 +86,10 @@ export default function ProjectDetail({ slug }) {
 
       {study && (
         <section className="pd-story" aria-labelledby="pd-case-title">
-          <p className="kicker mono">{t.caseKicker}</p>
           <h2 id="pd-case-title">{t.caseTitle}</h2>
           <ol className="pd-chapters">
-            {study.chapters.map((c, i) => (
+            {study.chapters.map((c) => (
               <li key={c.h.fr}>
-                <span className="mono" aria-hidden="true">0{i + 1}</span>
                 <h3>{tr(c.h)}</h3>
                 <p>{tr(c.p)}</p>
               </li>
@@ -165,7 +160,6 @@ export default function ProjectDetail({ slug }) {
         <a className="pd-next" href={detailHref(next)} style={themeVars(next.key)}>
           <span>{t.nextProject}</span>
           <b>{tr(next.title)}</b>
-          <ArrowRight size={28} aria-hidden="true" />
         </a>
       )}
 
@@ -173,7 +167,7 @@ export default function ProjectDetail({ slug }) {
         <h2 id="pd-more-title">{t.moreProjects}</h2>
         <div className="cards-grid">
           {others.map((o) => (
-            <GlassCard key={o.key} p={o} />
+            <ProjectCard key={o.key} p={o} />
           ))}
         </div>
       </section>

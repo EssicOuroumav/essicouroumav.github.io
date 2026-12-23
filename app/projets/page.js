@@ -1,7 +1,7 @@
 import Header from "../components/Header";
 import { ProjectsGrid } from "../components/Work";
 import { Contact, Footer } from "../components/Sections";
-import { Cursor, Motion, WhatsAppFloat } from "../components/ui";
+import { Cursor, WhatsAppFloat } from "../components/ui";
 import { SITE_URL } from "../data";
 
 export const metadata = {
@@ -13,7 +13,6 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-      <Motion />
       <Cursor />
       <Header />
       <main>
