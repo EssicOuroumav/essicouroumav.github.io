@@ -300,6 +300,15 @@ const tests = {
       await new Promise((ok) => setTimeout(ok, 200));
       return { n: document.querySelectorAll(".dg-card").length, mtn: [...document.querySelectorAll(".dg-card")].filter((c) => /Exercice de sélection · MTN Academy/.test(c.innerText)).length };
     });
+    // Visionneuse au clavier : Tab reste dedans, Échap rend le focus à la vignette.
+    await b.evaluate(() => document.querySelector(".dg-card").focus());
+    await b.key("Enter", "Enter", 13);
+    await new Promise((ok) => setTimeout(ok, 200));
+    for (let i = 0; i < 4; i++) await b.key("Tab", "Tab", 9);
+    if (!(await b.evaluate(() => !!document.activeElement.closest(".dg-box")))) fail("a8", "galerie : Tab sort de la visionneuse");
+    await b.key("Escape", "Escape", 27);
+    await new Promise((ok) => setTimeout(ok, 200));
+    if (!(await b.evaluate(() => document.activeElement === document.querySelector(".dg-card") && !document.querySelector(".dg-box")))) fail("a8", "galerie : focus perdu à la fermeture");
     if (g.n !== 122) fail("a8", `galerie : ${g.n} visuels au lieu de 122`);
     if (!g.mtn) fail("a8", "affiches MTN ou mention d'exercice absentes");
     for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a8", `galerie : ${x} dépasse de l'écran`);
