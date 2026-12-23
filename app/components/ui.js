@@ -103,19 +103,6 @@ export function Motion() {
   return null;
 }
 
-// Heure locale d'Abidjan, mise à jour chaque minute (vide au rendu statique pour éviter un décalage).
-export function LiveClock({ timeZone }) {
-  const [now, setNow] = useState("");
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone });
-    const tick = () => setNow(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, 30000);
-    return () => clearInterval(id);
-  }, [timeZone]);
-  return <time suppressHydrationWarning>{now || "--:--"}</time>;
-}
-
 // Vidéo muette en boucle : lancée quand elle est à l'écran (ou au survol de son parent), en pause sinon.
 export function LoopVideo({ src, poster, className, hoverTarget }) {
   const ref = useRef(null);

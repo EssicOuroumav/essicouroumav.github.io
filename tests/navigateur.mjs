@@ -113,7 +113,7 @@ export async function withBrowser(run) {
         return r.result.value;
       },
       async key(key, code = key, vk = 0) {
-        for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode: vk });
+        for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode: vk, ...(key === "Enter" && type === "keyDown" ? { text: "\r" } : {}) });
       },
     });
     ws.close();

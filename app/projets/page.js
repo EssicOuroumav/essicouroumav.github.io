@@ -16,7 +16,6 @@ export default function Page() {
       <Motion />
       <Cursor />
       <Header />
-      <div className="page-band" aria-hidden="true" />
       <main>
         <ProjectsGrid />
         <Contact />

@@ -178,3 +178,4 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - L'IA et Claude ne sont plus cités autour du profil (accueil, métadonnées, outils, rôles). L'IA reste décrite quand c'est la fonction du produit (IVERT, Markodience, Kerya) et dans les certifications. `scripts/check.mjs` échoue si « agentique » ou « Claude » revient dans `out/`.
 - Offres : aucun prix affiché ni publié dans les données structurées (choix du propriétaire) ; chaque offre garde son devis WhatsApp.
 - Couleurs : fond blanc crème `#fdfbf7`, encre `#1a1714`, cartes blanches à bordure fine ; le halo et les ombres violettes sont retirés. Le mode sombre est gardé.
+- Accueil (direction B, `docs/design/direction-B.png`) : en-tête simple, grand titre, portrait dans son cadre violet, une phrase, un seul bouton « Demander un devis », puis quatre grands projets. Bande défilante, heure, pastilles et projet à la une retirés.
