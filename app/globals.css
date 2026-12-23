@@ -2836,12 +2836,11 @@ main {
 }
 
 .hero-photo img {
-  position: relative;
-  left: 50%;
-  top: 3.5%;
-  width: 106%;
-  max-width: none;
-  transform: translateX(-50%);
+  width: 100%;
+  height: calc(100% - 14px);
+  margin-top: 14px;
+  object-fit: cover;
+  object-position: top;
 }
 
 .hero-bar {
@@ -2974,6 +2973,8 @@ main {
   left: var(--gutter);
   right: var(--gutter);
   z-index: 60;
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
   padding: 8px;
   border: 1px solid var(--control);
   border-radius: 14px;
