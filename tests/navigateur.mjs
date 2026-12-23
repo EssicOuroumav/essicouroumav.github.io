@@ -82,6 +82,9 @@ export async function withBrowser(run) {
       return within(Promise.race([answer, crashed]), 60000, method);
     };
     await Promise.all([send("Page.enable"), send("Runtime.enable"), send("Log.enable")]);
+    // Navigateur toujours en français : le site suit la langue du visiteur, et le Chrome de GitHub est en anglais.
+    const { userAgent } = await send("Browser.getVersion");
+    await send("Emulation.setUserAgentOverride", { userAgent, acceptLanguage: "fr-FR,fr" });
     const media = (scheme, motion = "reduce") => send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: scheme }, { name: "prefers-reduced-motion", value: motion }] });
     await media("light");
     await run({
