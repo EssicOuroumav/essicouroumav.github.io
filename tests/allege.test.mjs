@@ -1,16 +1,20 @@
 // Contrôles du lot « accueil-allege » : pages exportées (out/) et mesures dans Chrome sans fenêtre.
 // `node tests/allege.test.mjs` lance tout ; `node tests/allege.test.mjs a4` lance un seul groupe.
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 import { dict } from "../app/dict.js";
 import { offers, profile, projects } from "../app/data.js";
 import { caseStudies } from "../app/stories.js";
 import { contrastReport, outside, revealAll, withBrowser } from "./navigateur.mjs";
+import { pdfText } from "./pdf.mjs";
 
 const OUT = "out";
 // Affiches réalisées pour la sélection MTN Academy, toutes signalées comme exercice.
 const MTN = 2;
 const only = process.argv[2];
+// Empreinte de l'ancienne image de partage, avec l'ancien titre
+const OLD_OG = "60778ad76a646848e0511bd793105e519518a999";
 const errors = [];
 const fail = (id, msg) => errors.push(`[${id}] ${msg}`);
 
@@ -325,6 +329,31 @@ const tests = {
       const caps = await b.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.childElementCount === 0 && e.textContent.trim() && getComputedStyle(e).textTransform === "uppercase").map((e) => e.textContent.trim().slice(0, 30)));
       if (caps.length) fail("a8", `${p} : étiquettes en capitales (${caps.slice(0, 3).join(", ")})`);
     }
+  },
+
+  // CV, image de partage et contrôle final
+  async a9(b) {
+    const cv = pdfText("public/cv/cv-cisse-vamourou.pdf");
+    if (cv.pages !== 1) fail("a9", `CV : ${cv.pages} pages au lieu d'une`);
+    if (cv.text.length < 1500) fail("a9", "CV : texte illisible dans le PDF");
+    if (!cv.text.includes(profile.title.fr)) fail("a9", "CV sans le nouveau titre");
+    for (const w of ["Cissé Vamourou", "Certifications", "ONG AICHA", "+225 07 77 54 36 48", "Wina Services"]) if (!cv.text.includes(w)) fail("a9", `CV sans « ${w} »`);
+    const ai = /claude|agentique|agents? IA|développement assisté/i.exec(cv.text);
+    if (ai) fail("a9", `CV : « ${ai[0]} »`);
+    if (/1997|célibataire|ivoirienne|nationalité|date de naissance|situation familiale|référence|0707725982|07 07 72 59 82/i.test(cv.text)) fail("a9", "CV : donnée personnelle exclue");
+    const og = readFileSync("public/og.jpg");
+    let i = 2;
+    while (!(og[i + 1] >= 0xc0 && og[i + 1] <= 0xc2)) i += 2 + og.readUInt16BE(i + 2);
+    if (og.readUInt16BE(i + 7) !== 1200 || og.readUInt16BE(i + 5) !== 630) fail("a9", "og.jpg n'est pas en 1200 × 630");
+    if (createHash("sha1").update(readFileSync("public/og.jpg")).digest("hex") === OLD_OG) fail("a9", "public/og.jpg n'a pas été refaite");
+    if (/Designer produit · développement agentique/.test(read("docs/PROGRESS.md").split("Lot « accueil-allege »")[1] || "x")) fail("a9", "journal : ancien titre dans la section du lot");
+    if (!/accueil-allege[\s\S]*1200 × 630/.test(read("docs/PROGRESS.md"))) fail("a9", "journal : CV et image de partage non notés");
+    b.logs.length = 0;
+    for (const w of [1440, 390]) for (const p of ["/", "/projets/", "/projets/markodience/", "/design-graphique/"]) {
+      await b.open(p, w);
+      await b.evaluate(revealAll);
+    }
+    if (b.logs.length) fail("a9", `erreurs dans la console : ${b.logs.slice(0, 3).join(" | ")}`);
   },
 };
 
