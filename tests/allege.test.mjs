@@ -2,7 +2,7 @@
 // `node tests/allege.test.mjs` lance tout ; `node tests/allege.test.mjs a4` lance un seul groupe.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
-import { withBrowser } from "./navigateur.mjs";
+import { contrastReport, revealAll, withBrowser } from "./navigateur.mjs";
 
 const OUT = "out";
 const only = process.argv[2];
@@ -99,6 +99,34 @@ const tests = {
     for (const o of ["La marque", "Le produit", "Le mouvement"]) if (!quotes.some((q) => q.includes(`« ${o} »`))) fail("a3", `offre « ${o} » sans lien de devis qui la nomme`);
     if (!/prix/.test(read("out/projets/prixci/index.html"))) fail("a3", "PrixCI ne parle plus de prix");
     if (!/200 FCFA/.test(read("app/designs.js"))) fail("a3", "visuel MTN retiré de la galerie");
+  },
+
+  // Fond blanc crème
+  async a4(b) {
+    const pages = ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/"];
+    for (const scheme of ["light", "dark"]) {
+      await b.media(scheme);
+      for (const p of pages) {
+        await b.open(p, 1280);
+        await b.evaluate(revealAll);
+        const r = await b.evaluate(() => {
+          const cs = (el, x) => getComputedStyle(el, x);
+          const layers = [document.documentElement, document.body, document.querySelector("main")].flatMap((el) => [null, "::before", "::after"].map((x) => cs(el, x))).filter((s) => s.content !== "none" || true);
+          return {
+            bg: cs(document.body).backgroundColor,
+            gradient: layers.some((s) => /gradient/.test(s.backgroundImage)),
+            cards: [...document.querySelectorAll(".offers article, .pcard, .brief button[aria-pressed='false']")].map((el) => [String(el.className || el.tagName), cs(el).backgroundColor, parseFloat(cs(el).borderTopWidth)]),
+          };
+        });
+        if (scheme === "light" && r.bg !== "rgb(253, 251, 247)") fail("a4", `${p} : fond ${r.bg}`);
+        if (r.gradient) fail("a4", `${p} ${scheme} : dégradé peint sur le fond`);
+        if (scheme === "light") for (const [n, bg, bw] of r.cards) if (bg !== "rgb(255, 255, 255)" || !(bw >= 1)) fail("a4", `${p} : carte ${n} ${bg}, bordure ${bw}px`);
+        const { bad, checked } = await b.evaluate(contrastReport);
+        if (checked < 10) fail("a4", `${p} ${scheme} : trop peu de textes mesurés (${checked})`);
+        for (const x of bad) fail("a4", `${p} ${scheme} : contraste ${x}`);
+      }
+    }
+    await b.media("light");
   },
 };
 
