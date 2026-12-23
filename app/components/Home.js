@@ -1,6 +1,6 @@
 "use client";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { fcfa, offerCards, offerOf, profile, projects, tools } from "../data";
+import { offerCards, offerOf, profile, projects, tools } from "../data";
 import { proofs, showcase, caseStudies } from "../stories";
 import { themeVars } from "../themes";
 import { useLang } from "../i18n";
@@ -112,14 +112,6 @@ export function Pillars() {
               <h3>{tr(x.h)}</h3>
               <p className="pcard-desc">{tr(x.p)}</p>
               <div className="offer-buy">
-                <ul className="offer-prices">
-                  {x.prices.map((p) => (
-                    <li key={p.l.fr}>
-                      {tr(p.l)}
-                      {p.from ? <b> {fcfa(p.from)}</b> : null}
-                    </li>
-                  ))}
-                </ul>
                 <a className="offer-quote" href={`${profile.whatsapp}?text=${encodeURIComponent(t.offerQuoteMsg.replace("{offre}", tr(x.h)))}`} target="_blank" rel="noopener noreferrer">
                   <BrandIcon name="whatsapp" size={18} color="currentColor" /> {t.quote}
                 </a>
@@ -136,9 +128,6 @@ export function Pillars() {
             </div>
           </article>
         ))}
-      </div>
-      <div className="offer-buy">
-        <p className="offer-note">{t.offerNote}</p>
       </div>
     </section>
   );
