@@ -186,3 +186,13 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - Contrôle final : build, `check.mjs`, `pages.test.mjs`, `allege.test.mjs` et `layout.test.mjs` conformes (code 0). `layout.test.mjs` ne fait pas partie de `.claude/verifier.sh` : le lancer à la main (`node tests/layout.test.mjs`). Captures des 4 pages, ordinateur et téléphone : `docs/captures/accueil-allege/`.
 - Mesures : accueil de 13 511 à 5 517 px sur téléphone (390 px) et de 8 697 à 4 020 px sur ordinateur (1440 px) ; page Projets de 16 073 à environ 5 100 px sur téléphone.
 - Méthode : `overflow-x: clip` sur la page rend `scrollWidth` muet ; un débordement se mesure élément par élément (`outside` dans `tests/navigateur.mjs`). Une police variable devient un dessin dans un PDF de Chrome : utiliser des graisses fixes pour garder un texte copiable.
+
+## Lot « design-precedent » (23 décembre 2026)
+
+- **Choix du propriétaire** : retour au design d'avant le lot `accueil-allege` (commit `cb749cf`) sur toutes les pages : Poppins, violet, fond lavande `#f1eef8` et son halo, portrait et son décor, projet à la une, bande défilante, heure d'Abidjan, cartes de preuves, offres en images, grands panneaux, méthode, parcours détaillé, certifications, animations.
+- **Informations gardées** : titre « Designer & créateur de produits digitaux », « Je crée la marque et le produit qui va avec », « Demander un devis », aucun prix, aucune mention d'IA autour du profil (elle reste dans les certifications et dans la fonction d'IVERT, Markodience et Kerya), vignette de Vague Rose, clavier dans la visionneuse.
+- CV et image de partage : gardés au style du lot `accueil-allege` (choix du propriétaire).
+- Polices Poppins et JetBrains Mono hébergées dans `app/fonts/` (licence OFL) : le build ne demande rien à Google. Bricolage Grotesque reste dans `docs/design/fonts/` pour refaire l'image de partage.
+- Contrôles : `tests/site.test.mjs` (dans `npm run check`) et `npm run check:layout`, à lancer à la main ; le haut de page à 1440 px est comparé aux positions de l'ancien site (`tests/fixtures/hero-1440.json`).
+- Méthode : attendre que React ait pris la main avant de mesurer ; fermer le canal d'erreur de Chrome, sinon un programme de mise à jour de Google empêche Node de finir ; fixer la langue du navigateur de test (le Chrome de GitHub est en anglais).
+- Captures : `docs/captures/design-precedent/`.
