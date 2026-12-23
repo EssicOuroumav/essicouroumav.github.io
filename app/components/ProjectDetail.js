@@ -47,21 +47,21 @@ export default function ProjectDetail({ slug }) {
           <ProjectVisual p={p} title={title} eager />
         </div>
         <aside className="pd-side">
-          {study && (
-            <dl className="pd-facts">
-              {[
-                [t.clientLabel, tr(p.client)],
-                [t.factRole, tr(study.facts.role)],
-                [t.factYear, study.facts.year],
-                [t.factStatus, study.facts.status && tr(study.facts.status)],
-              ].filter(([, v]) => v).map(([k, v]) => (
+          <dl className="pd-facts">
+            {[
+              [t.clientLabel, tr(p.client)],
+              [t.factRole, study && tr(study.facts.role)],
+              [t.factYear, study?.facts.year],
+              [t.factStatus, study?.facts.status && tr(study.facts.status)],
+            ]
+              .filter(([, v]) => v)
+              .map(([k, v]) => (
                 <div key={k}>
                   <dt>{k}</dt>
                   <dd>{v}</dd>
                 </div>
               ))}
-            </dl>
-          )}
+          </dl>
           <h2>{t.toolsUsed}</h2>
           <ul className="pd-tags">
             {p.tags.map((tag) => (

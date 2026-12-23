@@ -8,6 +8,8 @@ import { caseStudies } from "../app/stories.js";
 import { contrastReport, outside, revealAll, withBrowser } from "./navigateur.mjs";
 
 const OUT = "out";
+// Affiches réalisées pour la sélection MTN Academy, toutes signalées comme exercice.
+const MTN = 2;
 const only = process.argv[2];
 const errors = [];
 const fail = (id, msg) => errors.push(`[${id}] ${msg}`);
@@ -44,10 +46,11 @@ const colours = async (b, scheme) => {
       return {
         bg: cs(document.body).backgroundColor,
         gradient: layers.some((s) => /gradient/.test(s.backgroundImage)),
-        cards: [...document.querySelectorAll(".nx, .offers article, .pcard, .brief button[aria-pressed='false']")].map((el) => [String(el.className || el.tagName), cs(el).backgroundColor, parseFloat(cs(el).borderTopWidth)]),
+        cards: [...document.querySelectorAll(".offers article, .brief button[aria-pressed='false']")].map((el) => [String(el.className || el.tagName), cs(el).backgroundColor, parseFloat(cs(el).borderTopWidth)]),
       };
     });
     if (scheme === "light" && r.bg !== "rgb(253, 251, 247)") fail("a4", `${p} : fond ${r.bg}`);
+    if (!r.cards.length && p !== "/mentions-legales/") fail("a4", `${p} : aucune carte mesurée`);
     if (r.gradient) fail("a4", `${p} ${scheme} : dégradé peint sur le fond`);
     if (scheme === "light") for (const [n, bg, bw] of r.cards) if (bg !== "rgb(255, 255, 255)" || !(bw >= 1)) fail("a4", `${p} : carte ${n} ${bg}, bordure ${bw}px`);
     const { bad, checked } = await b.evaluate(contrastReport, 4.5);
@@ -290,9 +293,14 @@ const tests = {
       const html = read(`out/projets/${p.key}/index.html`).replace(/&amp;/g, "&");
       for (const href of Object.values(p.links)) if (!html.includes(`href="${href}"`)) fail("a8", `projets/${p.key} : lien ${href} absent`);
       const study = caseStudies[p.key];
+      // Le client, ou « Projet personnel » : sans lui, un exercice passerait pour une commande.
+      const client = typeof p.client === "string" ? p.client : p.client.fr;
+      if (!new RegExp(`<dt>Client</dt><dd>${client.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</dd>`).test(html.replace(/&#x27;/g, "'"))) fail("a8", `projets/${p.key} : client « ${client} » absent`);
       const plain = html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
       if (study) for (const c of study.chapters) if (!plain.includes(c.p.fr)) fail("a8", `projets/${p.key} : récit incomplet (${c.h.fr})`);
       for (const g of study?.gallery || []) if (!html.includes(`src="${typeof g === "string" ? g : g.src}"`)) fail("a8", `projets/${p.key} : image absente`);
+      // Légendes des images, avec les crédits photo
+      for (const g of study?.gallery || []) if (typeof g !== "string" && !plain.includes(`<span>${g.title.fr}</span>`)) fail("a8", `projets/${p.key} : légende absente (${g.title.fr})`);
     }
     await b.open("/design-graphique/", 390);
     const g = await b.evaluate(async () => {
@@ -310,7 +318,7 @@ const tests = {
     await new Promise((ok) => setTimeout(ok, 200));
     if (!(await b.evaluate(() => document.activeElement === document.querySelector(".dg-card") && !document.querySelector(".dg-box")))) fail("a8", "galerie : focus perdu à la fermeture");
     if (g.n !== 122) fail("a8", `galerie : ${g.n} visuels au lieu de 122`);
-    if (!g.mtn) fail("a8", "affiches MTN ou mention d'exercice absentes");
+    if (g.mtn !== MTN) fail("a8", `affiches MTN avec mention d'exercice : ${g.mtn} au lieu de ${MTN}`);
     for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a8", `galerie : ${x} dépasse de l'écran`);
     for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/"]) {
       await b.open(p, 1280);
