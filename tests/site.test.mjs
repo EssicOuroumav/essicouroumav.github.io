@@ -115,7 +115,7 @@ const tests = {
   async a3(b) {
     const fr = await visibleText(b, "/", "fr");
     const en = await visibleText(b, "/", "en");
-    const badFr = fr.match(/FCFA|(?:^|\s)dès\s|Tarifs|Acompte/);
+    const badFr = fr.match(/FCFA|(?:^|\s)dès\s(?!que possible)|tarif|acompte/i);
     const badEn = en.match(/FCFA|from\s+[\d.,]+|deposit|[Pp]rices?\b/);
     if (badFr) fail("a3", `accueil FR : « ${badFr[0].trim()} »`);
     if (badEn) fail("a3", `accueil EN : « ${badEn[0].trim()} »`);
@@ -145,7 +145,7 @@ const tests = {
         const bad = await b.evaluate((list) => {
           const seen = (el) => { const r = el.getBoundingClientRect(); let o = 1; for (let n = el; n; n = n.parentElement) o *= +getComputedStyle(n).opacity; return r.width > 0 && r.height > 0 && o > 0.95 && getComputedStyle(el).visibility !== "hidden"; };
           return [...list.filter((q) => !document.querySelector(q) || !seen(document.querySelector(q))), ...[...document.querySelectorAll("[data-reveal]")].filter((el) => !seen(el)).map((el) => `[data-reveal] ${el.className}`)];
-        }, w === 390 ? parts.filter((q) => q !== ".nx-spot") : parts);
+        }, parts);
         for (const q of bad) fail("a5", `${w} px, animations ${motion} : ${q} absent ou invisible`);
       }
     }

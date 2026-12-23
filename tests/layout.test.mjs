@@ -164,9 +164,12 @@ const tests = {
     const names = (o) => [...o.deco, ...o.text].map((e) => e.name).join();
     if (names(now) !== names(ref)) return fail("t10", `1440 px : éléments ${names(now)} au lieu de ${names(ref)}`);
     ref.deco.forEach((e, k) => { for (const m of ["x", "y", "w", "h"]) if (Math.abs(e[m] - now.deco[k][m]) > 0.6) fail("t10", `1440 px : ${e.name} ${m} ${now.deco[k][m]} au lieu de ${e[m]}`); });
+    // L'accroche suit le titre, qui a une ligne de plus : on contrôle l'écart entre les deux.
+    const gap = (o) => o.text.find((e) => /nx-lead/.test(e.name)).y - o.text.find((e) => /nx-title/.test(e.name)).b;
+    if (Math.abs(gap(now) - gap(ref)) > 0.6) fail("t10", `1440 px : accroche à ${gap(now)} px du titre au lieu de ${gap(ref)}`);
     ref.text.forEach((e, k) => {
       const n = now.text[k];
-      const same = { x: 0.6, ...(/nx-quote/.test(e.name) ? {} : { w: 0.6 }), ...(/founder|tag/.test(e.name) ? { y: 2, h: 0.6 } : {}), ...(/cta|quote/.test(e.name) ? { y: 4, h: 0.6 } : {}) };
+      const same = { x: 0.6, ...(/nx-quote/.test(e.name) ? {} : { w: 0.6 }), ...(/nx-title/.test(e.name) ? { y: 2 } : /nx-lead/.test(e.name) ? {} : { y: 2, h: 0.6 }) };
       for (const [m, gap] of Object.entries(same)) if (Math.abs(e[m] - n[m]) > gap) fail("t10", `1440 px : ${e.name} ${m} ${n[m]} au lieu de ${e[m]}`);
     });
   },

@@ -191,7 +191,8 @@ export function Footer() {
           <a href={withBase("/mentions-legales/")}>{t.legal}</a>
         </div>
       </div>
-      <p className="foot-legal mono">
+      {/* L'année est celle du dernier build jusqu'à l'affichage : pas d'erreur au changement d'année. */}
+      <p className="foot-legal mono" suppressHydrationWarning>
         © {new Date().getFullYear()} {profile.name} · Abidjan, Côte d'Ivoire
       </p>
     </footer>

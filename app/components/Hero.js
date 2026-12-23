@@ -23,16 +23,18 @@ function usePointerTilt(rootRef) {
       const r = root.getBoundingClientRect();
       target.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
       target.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      if (!raf) raf = requestAnimationFrame(tick);
     };
     const tick = () => {
       cur.x += (target.x - cur.x) * 0.08;
       cur.y += (target.y - cur.y) * 0.08;
       root.style.setProperty("--px", cur.x.toFixed(4));
       root.style.setProperty("--py", cur.y.toFixed(4));
-      raf = requestAnimationFrame(tick);
+      // S'arrête une fois le portrait en place ; le prochain mouvement relance.
+      const moving = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) > 0.001;
+      raf = moving ? requestAnimationFrame(tick) : 0;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
-    raf = requestAnimationFrame(tick);
     return () => {
       window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(raf);
