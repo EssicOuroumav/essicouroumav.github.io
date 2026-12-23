@@ -1,8 +1,7 @@
 "use client";
-import { ArrowRight, ArrowUpRight, Globe, MessageCircle, PlayCircle } from "lucide-react";
+import { Globe, MessageCircle, PlayCircle } from "lucide-react";
 import { tints } from "../tints";
 import { profile } from "../data";
-import { caseStudies } from "../stories";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { responsive } from "../images";
@@ -69,52 +68,28 @@ export function projectLinks(p, t, title) {
   ].filter(Boolean);
 }
 
-// Carte de projet : capture dégagée en haut, informations sur fond clair en dessous
-// (catégorie, client, titre, description, outils, page détail + lien principal).
-export function GlassCard({ p, active = false }) {
+// Carte de projet : l'image, le nom et la nature. Toute la carte est un seul lien.
+export function ProjectCard({ p }) {
   const { t, tr } = useLang();
   const title = tr(p.title);
-  const links = projectLinks(p, t, title);
   const ext = Boolean(p.links.behance);
-  const to = projectTarget(p);
-  const main = links.find((l) => l.href !== p.links.behance);
   return (
-    <article className={active ? "pcard is-active" : "pcard"} style={{ "--tint": tints[p.key] || p.tint || "#3b2463" }}>
-      <a className="pcard-media" {...to} data-cursor="view" aria-label={`${ext ? t.viewBehance : t.viewDetails} : ${title}${ext ? ` ${t.newTab}` : ""}`}>
-        <ProjectVisual p={p} title={title} hoverTarget=".pcard" />
-      </a>
-      <div className="pcard-body">
-        <p className="pcard-meta">
-          <span className="pcard-chip">{t.filters[p.category]}</span>
-          <span>{tr(p.client)}</span>
-        </p>
-        <h3>
-          <a {...to}>
-            {title}
-            {ext && <span className="sr-only"> {t.newTab}</span>}
-          </a>
-        </h3>
-        <p className="pcard-desc">{tr(p.desc)}</p>
-        <ul className="pcard-tags">
-          {p.tags.map((tag) => (
-            <li key={tr(tag)}>{tr(tag)}</li>
-          ))}
-        </ul>
-        <div className="pcard-actions">
-          <a className="pcard-btn" {...to}>
-            {ext ? t.viewBehance : t.viewDetails} {ext ? <ArrowUpRight size={16} aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}
-            {ext && <span className="sr-only"> {t.newTab}</span>}
-          </a>
-          {main ? (
-            <a className="pcard-btn ghost" href={main.href} target="_blank" rel="noopener noreferrer">
-              {main.label} <ArrowUpRight size={16} aria-hidden="true" />
-              <span className="sr-only"> : {title} {t.newTab}</span>
-            </a>
-          ) : (
-            !ext && !caseStudies[p.key]?.gallery && <span className="pcard-btn ghost is-muted">{t.soon}</span>
+    <article className="card">
+      <a {...projectTarget(p)} data-cursor="view" aria-labelledby={`c-${p.key}`}>
+        <div className="card-media" style={{ "--tint": tints[p.key] || p.tint || "#3b2463" }}>
+          <ProjectVisual p={p} title={title} hoverTarget=".card" />
+        </div>
+        <div id={`c-${p.key}`}>
+          <h3>{title}</h3>
+          <span className="card-kind">{tr(p.kind)}</span>
+          {ext && (
+            <span className="sr-only">
+              {" "}
+              {t.viewBehance} {t.newTab}
+            </span>
           )}
         </div>
-      </div>
+      </a>
     </article>
   );
 }

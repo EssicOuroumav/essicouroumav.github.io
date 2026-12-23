@@ -8,6 +8,8 @@ import { caseStudies } from "../app/stories.js";
 import { contrastReport, outside, revealAll, withBrowser } from "./navigateur.mjs";
 
 const OUT = "out";
+// Affiches réalisées pour la sélection MTN Academy, toutes signalées comme exercice.
+const MTN = 2;
 const only = process.argv[2];
 const errors = [];
 const fail = (id, msg) => errors.push(`[${id}] ${msg}`);
@@ -44,10 +46,11 @@ const colours = async (b, scheme) => {
       return {
         bg: cs(document.body).backgroundColor,
         gradient: layers.some((s) => /gradient/.test(s.backgroundImage)),
-        cards: [...document.querySelectorAll(".nx, .offers article, .pcard, .brief button[aria-pressed='false']")].map((el) => [String(el.className || el.tagName), cs(el).backgroundColor, parseFloat(cs(el).borderTopWidth)]),
+        cards: [...document.querySelectorAll(".offers article, .brief button[aria-pressed='false']")].map((el) => [String(el.className || el.tagName), cs(el).backgroundColor, parseFloat(cs(el).borderTopWidth)]),
       };
     });
     if (scheme === "light" && r.bg !== "rgb(253, 251, 247)") fail("a4", `${p} : fond ${r.bg}`);
+    if (!r.cards.length && p !== "/mentions-legales/") fail("a4", `${p} : aucune carte mesurée`);
     if (r.gradient) fail("a4", `${p} ${scheme} : dégradé peint sur le fond`);
     if (scheme === "light") for (const [n, bg, bw] of r.cards) if (bg !== "rgb(255, 255, 255)" || !(bw >= 1)) fail("a4", `${p} : carte ${n} ${bg}, bordure ${bw}px`);
     const { bad, checked } = await b.evaluate(contrastReport, 4.5);
@@ -253,6 +256,75 @@ const tests = {
     }));
     for (const x of [`mailto:${profile.email}`, profile.tel, profile.cv, profile.vcard, profile.linkedin, profile.behance, profile.civart, "/mentions-legales/"]) if (!r.hrefs.includes(x)) fail("a7", `lien absent : ${x}`);
     if (r.h >= 1500) fail("a7", `contact et pied de page : ${Math.round(r.h)} px à 390 px (moins de 1 500)`);
+  },
+
+  // Page Projets et pages de projet plus légères
+  async a8(b) {
+    const count = (o) => projects.filter((p) => !o || offers[o].includes(p.category)).length;
+    const cards = () => document.querySelectorAll(".cards-grid article").length;
+    for (const [hash, o] of [["", null], ["#brand", "brand"], ["#product", "product"], ["#motion", "motion"], ["#web", "product"], ["#branding", "brand"]]) {
+      await b.open(`/projets/${hash}`, 390);
+      const n = await b.evaluate(cards);
+      if (n !== count(o)) fail("a8", `/projets/${hash} : ${n} projets au lieu de ${count(o)}`);
+    }
+    await b.open("/projets/", 390);
+    const r = await b.evaluate(async () => {
+      const out = { h: document.documentElement.scrollHeight, clicks: [] };
+      const tops = [...document.querySelectorAll(".cards-grid article")].slice(0, 2).map((a) => Math.round(a.getBoundingClientRect().top));
+      out.twoPerRow = tops[0] === tops[1];
+      out.links = [...document.querySelectorAll(".cards-grid article")].map((a) => [...a.querySelectorAll("a")].map((x) => [x.getAttribute("href"), x.target, x.rel]));
+      out.text = [...document.querySelectorAll(".cards-grid article")].map((a) => a.innerText);
+      for (const btn of document.querySelectorAll(".filters button")) {
+        btn.click();
+        await new Promise((ok) => setTimeout(ok, 60));
+        out.clicks.push([btn.innerText.replace(/\s+/g, " "), document.querySelectorAll(".cards-grid article").length]);
+      }
+      return out;
+    });
+    if (projects.length !== 34) fail("a8", `${projects.length} projets au lieu de 34`);
+    if (r.h >= 8500) fail("a8", `page Projets : ${r.h} px à 390 px (moins de 8 500)`);
+    for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a8", `page Projets : ${x} dépasse de l'écran`);
+    if (!r.twoPerRow) fail("a8", "deux projets par ligne attendus sur téléphone");
+    const wantClicks = [["Tous", null], ["La marque", "brand"], ["Le produit", "product"], ["Le mouvement", "motion"]].map(([l, o]) => `${l} ${count(o)}:${count(o)}`);
+    if (r.clicks.map(([l, n]) => `${l}:${n}`).join() !== wantClicks.join()) fail("a8", `filtres : ${JSON.stringify(r.clicks)}`);
+    if (r.links.some((l) => l.length !== 1)) fail("a8", "une carte doit avoir un seul lien");
+    for (const p of projects.filter((x) => x.links.behance)) if (!r.links.some(([l]) => l[0] === p.links.behance && l[1] === "_blank" && /noopener/.test(l[2]))) fail("a8", `${p.key} ne mène plus à Behance dans un nouvel onglet`);
+    for (const p of projects) {
+      const html = read(`out/projets/${p.key}/index.html`).replace(/&amp;/g, "&");
+      for (const href of Object.values(p.links)) if (!html.includes(`href="${href}"`)) fail("a8", `projets/${p.key} : lien ${href} absent`);
+      const study = caseStudies[p.key];
+      // Le client, ou « Projet personnel » : sans lui, un exercice passerait pour une commande.
+      const client = typeof p.client === "string" ? p.client : p.client.fr;
+      if (!new RegExp(`<dt>Client</dt><dd>${client.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</dd>`).test(html.replace(/&#x27;/g, "'"))) fail("a8", `projets/${p.key} : client « ${client} » absent`);
+      const plain = html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
+      if (study) for (const c of study.chapters) if (!plain.includes(c.p.fr)) fail("a8", `projets/${p.key} : récit incomplet (${c.h.fr})`);
+      for (const g of study?.gallery || []) if (!html.includes(`src="${typeof g === "string" ? g : g.src}"`)) fail("a8", `projets/${p.key} : image absente`);
+      // Légendes des images, avec les crédits photo
+      for (const g of study?.gallery || []) if (typeof g !== "string" && !plain.includes(`<span>${g.title.fr}</span>`)) fail("a8", `projets/${p.key} : légende absente (${g.title.fr})`);
+    }
+    await b.open("/design-graphique/", 390);
+    const g = await b.evaluate(async () => {
+      [...document.querySelectorAll(".filters button")].at(-1).click();
+      await new Promise((ok) => setTimeout(ok, 200));
+      return { n: document.querySelectorAll(".dg-card").length, mtn: [...document.querySelectorAll(".dg-card")].filter((c) => /Exercice de sélection · MTN Academy/.test(c.innerText)).length };
+    });
+    // Visionneuse au clavier : Tab reste dedans, Échap rend le focus à la vignette.
+    await b.evaluate(() => document.querySelector(".dg-card").focus());
+    await b.key("Enter", "Enter", 13);
+    await new Promise((ok) => setTimeout(ok, 200));
+    for (let i = 0; i < 4; i++) await b.key("Tab", "Tab", 9);
+    if (!(await b.evaluate(() => !!document.activeElement.closest(".dg-box")))) fail("a8", "galerie : Tab sort de la visionneuse");
+    await b.key("Escape", "Escape", 27);
+    await new Promise((ok) => setTimeout(ok, 200));
+    if (!(await b.evaluate(() => document.activeElement === document.querySelector(".dg-card") && !document.querySelector(".dg-box")))) fail("a8", "galerie : focus perdu à la fermeture");
+    if (g.n !== 122) fail("a8", `galerie : ${g.n} visuels au lieu de 122`);
+    if (g.mtn !== MTN) fail("a8", `affiches MTN avec mention d'exercice : ${g.mtn} au lieu de ${MTN}`);
+    for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a8", `galerie : ${x} dépasse de l'écran`);
+    for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/"]) {
+      await b.open(p, 1280);
+      const caps = await b.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.childElementCount === 0 && e.textContent.trim() && getComputedStyle(e).textTransform === "uppercase").map((e) => e.textContent.trim().slice(0, 30)));
+      if (caps.length) fail("a8", `${p} : étiquettes en capitales (${caps.slice(0, 3).join(", ")})`);
+    }
   },
 };
 

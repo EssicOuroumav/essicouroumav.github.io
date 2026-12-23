@@ -181,3 +181,4 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - Accueil (direction B, `docs/design/direction-B.png`) : en-tête simple, grand titre, portrait dans son cadre violet, une phrase, un seul bouton « Demander un devis », puis quatre grands projets. Bande défilante, heure, pastilles et projet à la une retirés.
 - Accueil allégé : quatre projets cités une seule fois, trois offres en texte, méthode, outils sur une ligne, parcours en trois lignes. Cartes de preuves et certifications retirées de l'accueil (formation et certifications restent dans le CV).
 - Contact : deux questions, un bouton WhatsApp, e-mail, appel, CV. Les deux numéros ne sont écrits que dans le pied de page, sur toutes les pages.
+- Page Projets : deux projets par ligne sur téléphone, un seul lien par carte. Pages de projet et galerie au même style, sans étiquettes en capitales. Animations d'apparition, gsap et textes inutilisés retirés.
