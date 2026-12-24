@@ -47,21 +47,34 @@ export const offerCards = [
     h: { fr: "La marque", en: "The brand" },
     p: { fr: "Un logo, une charte et vos supports imprimés, pour lancer votre activité ou renouveler votre image.", en: "A logo, guidelines and printed materials, to launch your business or renew your image." },
     img: "/images/projects/skill-design.jpg",
+    shown: { fr: "Affiches : ONG AICHA, Congrès JID, P'KOS", en: "Posters: ONG AICHA, JID Congress, P'KOS" },
     links: [["/design-graphique/", { fr: "Voir les visuels", en: "See the visuals" }], ["/projets/#brand", { fr: "Voir les identités", en: "See the identities" }]],
   },
   {
     h: { fr: "Le produit", en: "The product" },
     p: { fr: "Un site ou une application pour vendre, informer ou gérer, conçu, développé et mis en ligne.", en: "A website or app to sell, inform or manage, designed, built and launched." },
     img: "/images/projects/aquapay-app.jpg",
+    shown: { fr: "AquaPay : application mobile de recharge d'eau", en: "AquaPay: mobile app for water top-ups" },
     links: [["/projets/#product", { fr: "Voir les produits", en: "See the products" }], ["/projets/markodience/", { fr: "Exemple : Markodience", en: "Example: Markodience" }]],
   },
   {
     h: { fr: "Le mouvement", en: "The motion" },
     p: { fr: "Un film, un motion design ou une série de carrousels pour faire passer votre message.", en: "A film, a motion design piece or a carousel series to get your message across." },
     img: "/images/projects/skill-social.jpg",
+    shown: { fr: "ONG AICHA : carrousel de sensibilisation", en: "ONG AICHA: awareness carousel" },
     links: [["/projets/#motion", { fr: "Voir les vidéos", en: "See the videos" }], ["/design-graphique/#carrousels", { fr: "Voir les carrousels", en: "See the carousels" }]],
   },
 ];
+
+// Type de chaque projet montré sur l'accueil : dit au visiteur ce qu'il regarde.
+export const kinds = {
+  gescom: { fr: "CRM, gestion commerciale", en: "CRM, sales management" },
+  markodience: { fr: "Plateforme SaaS pour community managers", en: "SaaS platform for community managers" },
+  "ong-aicha": { fr: "Site web d'association", en: "Association website" },
+  obraise: { fr: "Identité visuelle de restaurant", en: "Restaurant visual identity" },
+  pkos: { fr: "Identité visuelle de sandwicherie", en: "Sandwich shop visual identity" },
+  "novembre-bleu": { fr: "Film de sensibilisation", en: "Awareness film" },
+};
 
 // visual : "browser" = capture de site dans un cadre de navigateur ; "image" = visuel plein cadre ;
 // "brand" = logo sur fond de couleur ; "video" = boucle muette (video + poster dans public/videos/).
