@@ -2,7 +2,10 @@
 // `node tests/site.test.mjs` lance tout ; `node tests/site.test.mjs a4` lance un seul groupe.
 import sharp from "sharp";
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { execFile } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { promisify } from "node:util";
 import { join, extname } from "node:path";
 import { dict } from "../app/dict.js";
 import { offers, profile, projects } from "../app/data.js";
@@ -403,8 +406,24 @@ const tests = {
     let i = 2;
     while (!(og[i + 1] >= 0xc0 && og[i + 1] <= 0xc2)) i += 2 + og.readUInt16BE(i + 2);
     if (og.readUInt16BE(i + 7) !== 1200 || og.readUInt16BE(i + 5) !== 630) fail("a9", "og.jpg n'est pas en 1200 × 630");
-    // CV et image de partage gardés tels quels (choix du propriétaire, 23/12/2026).
-    for (const [f, h] of [["public/og.jpg", "dab38ff8ea6df4e2d45ccca675df16026bd00306"], ["public/cv/cv-cisse-vamourou.pdf", "44ef0064647da2e822373ffaeba2cfb5b3e89b73"]]) if (createHash("sha1").update(readFileSync(f)).digest("hex") !== h) fail("a9", `${f} a changé`);
+    // Image de partage violette (choix du propriétaire, 24/12/2026) : bord blanc, panneau #6f52cc, moins de 300 Ko.
+    if (og.length >= 300 * 1024) fail("a9", `og.jpg : ${Math.round(og.length / 1024)} Ko`);
+    const pixels = (x) => sharp(x).removeAlpha().raw().toBuffer();
+    const px = await pixels(og);
+    let violet = 0;
+    for (let k = 0; k < px.length; k += 3) if (Math.abs(px[k] - 111) + Math.abs(px[k + 1] - 82) + Math.abs(px[k + 2] - 204) < 24) violet++;
+    if (violet < 1200 * 630 * 0.45) fail("a9", `og.jpg : violet sur ${Math.round(violet / 7560)} % de l'image`);
+    if (Math.min(...px.subarray(0, 30)) < 250) fail("a9", "og.jpg : bord non blanc");
+    const model = read("docs/design/og.html").replace(/<br \/>/g, " ");
+    for (const w of ["Cisse Vamourou", "Je crée la marque et le produit qui va avec", "Designer &amp; créateur de produits digitaux", "Poppins"]) if (!model.includes(w)) fail("a9", `og.html sans « ${w} »`);
+    // Le script refait la même image (rendu des lettres : écart moyen toléré de 2 sur 255).
+    const redo = join(mkdtempSync(join(tmpdir(), "og-")), "og.jpg");
+    await promisify(execFile)("node", ["scripts/og.mjs", redo], { timeout: 60000 });
+    const again = existsSync(redo) ? await pixels(redo) : [];
+    const diff = px.reduce((n, v, k) => n + Math.abs(v - again[k]), 0) / px.length;
+    if (!(diff <= 2)) fail("a9", `scripts/og.mjs ne refait pas og.jpg (écart moyen ${diff.toFixed(1)})`);
+    // CV gardé tel quel (choix du propriétaire, 23/12/2026).
+    for (const [f, h] of [["public/cv/cv-cisse-vamourou.pdf", "44ef0064647da2e822373ffaeba2cfb5b3e89b73"]]) if (createHash("sha1").update(readFileSync(f)).digest("hex") !== h) fail("a9", `${f} a changé`);
     const shots = existsSync("docs/captures/design-precedent") ? readdirSync("docs/captures/design-precedent").filter((f) => f.endsWith(".jpg")) : [];
     const distinct = new Set(shots.map((f) => createHash("sha1").update(readFileSync(`docs/captures/design-precedent/${f}`)).digest("hex"))).size;
     if (distinct !== 8) fail("a9", `captures différentes : ${distinct} au lieu de 8`);
@@ -412,6 +431,8 @@ const tests = {
     if (!/cb749cf/.test(log) || !/Designer & créateur de produits digitaux/.test(log) || !/aucun prix/i.test(log)) fail("a9", "journal : section design-precedent incomplète");
     if (/Designer produit · développement agentique/.test(read("docs/PROGRESS.md").split("Lot « accueil-allege »")[1] || "x")) fail("a9", "journal : ancien titre dans la section du lot");
     if (!/accueil-allege[\s\S]*1200 × 630/.test(read("docs/PROGRESS.md"))) fail("a9", "journal : CV et image de partage non notés");
+    const now = read("docs/PROGRESS.md").split("## Lot « blanc-et-cartes »")[1] || "";
+    for (const w of ["#ffffff", "36 px", "Prospects", "données d'exemple", "og.jpg"]) if (!now.includes(w)) fail("a9", `journal : « ${w} » absent de la section blanc-et-cartes`);
     b.logs.length = 0;
     for (const w of [1440, 390]) for (const p of ["/", "/projets/", "/projets/markodience/", "/design-graphique/"]) {
       await b.open(p, w);
