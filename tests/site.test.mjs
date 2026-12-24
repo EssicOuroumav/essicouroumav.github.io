@@ -303,6 +303,47 @@ const tests = {
     }
   },
 
+  // Accueil : chaque carte dit quel projet et de quel type ; bouton de devis réduit
+  async a10(b) {
+    const KIND = {
+      fr: { GESCOM: "CRM, gestion commerciale", Markodience: "Plateforme SaaS pour community managers", "ONG AICHA": "Site web d'association", "O'Braisé chez Camara": "Identité visuelle de restaurant", "P'KOS Sandwich": "Identité visuelle de sandwicherie", "Novembre Bleu": "Film de sensibilisation", AquaPay: "Application mobile de recharge d'eau" },
+      en: { GESCOM: "CRM, sales management", Markodience: "SaaS platform for community managers", "ONG AICHA": "Association website", "O'Braisé chez Camara": "Restaurant visual identity", "P'KOS Sandwich": "Sandwich shop visual identity", "Novembre Bleu": "Awareness film", AquaPay: "Mobile app for water top-ups" },
+    };
+    // Images des offres : montages de plusieurs projets, nommés dans la légende.
+    const OFFERS = { fr: ["Affiches : ONG AICHA, Congrès JID, P'KOS", `AquaPay : ${KIND.fr.AquaPay.toLowerCase()}`, "ONG AICHA : carrousel de sensibilisation"], en: ["Posters: ONG AICHA, JID Congress, P'KOS", `AquaPay: ${KIND.en.AquaPay.toLowerCase()}`, "ONG AICHA: awareness carousel"] };
+    await b.media("light");
+    for (const lang of ["fr", "en"]) {
+      await b.open("/", 1440);
+      await b.evaluate(async (l) => { [...document.querySelectorAll(".lang button")].find((x) => x.textContent.trim().toLowerCase().startsWith(l)).click(); await new Promise((r) => setTimeout(r, 300)); }, lang);
+      for (const w of [1440, 360, 390, 768, 1920]) {
+        await b.resize(w);
+        const r = await b.evaluate(() => {
+          const read = (el, q) => { const x = el.querySelector(q), k = x?.getBoundingClientRect(); return x && k.width && k.height && getComputedStyle(x).visibility === "visible" ? { t: x.innerText.replace(/\s+/g, " ").trim(), size: parseFloat(getComputedStyle(x).fontSize), y: k.y } : { t: "", size: 0, y: 0 }; };
+          const cards = (q, name, kind, note) => [...document.querySelectorAll(q)].map((el) => ({ name: read(el, name), kind: read(el, kind), note: note && read(el, note) }));
+          return {
+            spot: cards(".nx-spot", "h2", ".nx-spot-sub"), proofs: cards(".proofs li", "b", "small", "strong"), show: cards(".show-item", "h3", ".show-kind"),
+            offers: [...document.querySelectorAll(".pillar")].map((el) => read(el, ".offer-shown").t),
+            quotes: [...document.querySelectorAll(".offer-quote")].map((a) => ({ h: a.getBoundingClientRect().height, size: getComputedStyle(a).fontSize, href: a.href })),
+          };
+        });
+        const at = `${lang} ${w} px`;
+        for (const [k, n] of [["spot", 1], ["proofs", 4], ["show", 4]]) {
+          if (r[k].length !== n) fail("a10", `${at} : ${r[k].length} carte(s) ${k} au lieu de ${n}`);
+          for (const c of r[k]) if (c.kind.t.toLowerCase() !== (KIND[lang][c.name.t] || "?").toLowerCase()) fail("a10", `${at} ${k} : « ${c.name.t} » de type « ${c.kind.t} »`);
+        }
+        for (const c of r.proofs) {
+          if (!(c.kind.y < c.name.y && c.name.y < c.note.y)) fail("a10", `${at} : « ${c.name.t} » : ordre type, nom, accroche non tenu`);
+          if (!(c.name.size > c.kind.size && c.name.size > c.note.size) || !c.note.t) fail("a10", `${at} : « ${c.name.t} » n'est pas le plus grand titre`);
+        }
+        if (r.offers.join("|") !== OFFERS[lang].join("|")) fail("a10", `${at} : légendes des offres : ${r.offers.join(" | ")}`);
+        if (r.quotes.length !== 3) fail("a10", `${at} : ${r.quotes.length} boutons de devis`);
+        for (const q of r.quotes) if (q.h < 32 || q.h > 36 || q.size !== "14px" || !/^https:\/\/wa\.me\/\d+\?text=./.test(q.href)) fail("a10", `${at} : bouton de devis ${q.h} px, ${q.size}`);
+        for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a10", `${at} : ${x} dépasse de l'écran`);
+      }
+    }
+    await b.evaluate(() => localStorage.clear());
+  },
+
   // CV, image de partage et contrôle final
   async a9(b) {
     const cv = pdfText("public/cv/cv-cisse-vamourou.pdf");
