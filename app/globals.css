@@ -1,9 +1,9 @@
 /* Palette de la vidéo de référence : rouge profond, blanc chaud, jaune. Contrastes du texte >= 4,5:1. */
-/* Palette et typographie inspirées de la référence « Nexora » : blanc, lavande, violet, noir ; police Poppins.
+/* Palette et typographie inspirées de la référence « Nexora » : blanc, violet, noir ; police Poppins.
    Contrastes du texte >= 4,5:1 (texte blanc sur le violet #6f52cc). */
 :root,
 [data-theme="light"] {
-  --bg: #f1eef8;
+  --bg: #ffffff;
   --card: #ffffff;
   --surface: rgba(255, 255, 255, 0.7);
   --surface-2: #e8e2f6;
@@ -14,7 +14,7 @@
   --hero-ink: #141118;
   --hero-muted: #4e485c;
   --glass: rgba(255, 255, 255, 0.7);
-  --glass-line: rgba(255, 255, 255, 0.9);
+  --glass-line: rgba(20, 17, 24, 0.12);
   --glass-hi: rgba(255, 255, 255, 1);
   --orb1: #d9cff6;
   --orb2: #b9a6f0;
@@ -92,6 +92,11 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(50% 45% at 85% 10%, color-mix(in srgb, var(--orb1) 70%, transparent), transparent 70%), var(--bg);
+}
+
+/* Clair : blanc pur, sans halo (choix du propriétaire, 24/12/2026). */
+[data-theme="light"] body::before {
+  background: var(--bg);
 }
 
 .glass,
