@@ -37,7 +37,7 @@ const visibleText = async (b, path, lang) => {
 
 // Cartes blanches posées sur la page blanche : bordure d'au moins 1 px, qui se distingue du blanc.
 const flatCards = () =>
-  [...document.querySelectorAll(".pcard, .proofs a, .dg-cta, .certs, .filters button[aria-pressed='false'], .btn.line, .top-bar, .lang, .icon-btn")].filter((el) => {
+  [...document.querySelectorAll(".nx, .pcard, .proofs a, .dg-cta, .certs, .filters button[aria-pressed='false'], .btn.line, .top-bar, .lang, .icon-btn")].filter((el) => {
     const s = getComputedStyle(el), r = el.getBoundingClientRect();
     if (!r.width || !r.height) return false;
     const [cr, cg, cb, a = 1] = s.borderTopColor.match(/[\d.]+/g).map(Number);
@@ -59,6 +59,13 @@ const colours = async (b, scheme) => {
       // Blanc pur en clair (choix du propriétaire, 24/12/2026) : aucun halo par-dessus.
       if (scheme === "light" && (r.halo !== "none" || r.under !== BG.light)) fail("a4", `${p} ${w} px : halo ${r.halo.slice(0, 60)} sur ${r.under}`);
       if (scheme === "light") for (const x of await b.evaluate(flatCards)) fail("a4", `${p} ${w} px : ${x} sans bordure visible sur le blanc`);
+      if (p === "/") {
+        const lost = await b.evaluate(() => [".nx", ".proofs a", ".certs", ".top-bar", ".kicker.light span"].filter((q) => !document.querySelector(q)));
+        for (const q of lost) fail("a4", `${q} introuvable : bordure non vérifiée`);
+        // Pastille posée sur le violet : son contour reste blanc.
+        const edge = await b.evaluate(() => getComputedStyle(document.querySelector(".kicker.light span")).borderTopColor);
+        if (scheme === "light" && !/^rgba\(255, 255, 255, 0\.9\)$/.test(edge)) fail("a4", `${w} px : contour de la pastille ${edge}`);
+      }
       if (!/^"?poppins/i.test(r.font)) fail("a4", `${p} : police ${r.font}`);
       const { bad, checked } = await b.evaluate(contrastReport);
       if (checked < (p === "/404.html" ? 5 : 10)) fail("a4", `${p} ${scheme} : trop peu de textes mesurés (${checked})`);

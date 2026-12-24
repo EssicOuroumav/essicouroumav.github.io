@@ -91,12 +91,11 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(50% 45% at 85% 10%, color-mix(in srgb, var(--orb1) 70%, transparent), transparent 70%), var(--bg);
+  background: var(--bg); /* clair : blanc pur, sans halo (choix du propriétaire, 24/12/2026) */
 }
 
-/* Clair : blanc pur, sans halo (choix du propriétaire, 24/12/2026). */
-[data-theme="light"] body::before {
-  background: var(--bg);
+[data-theme="dark"] body::before {
+  background: radial-gradient(50% 45% at 85% 10%, color-mix(in srgb, var(--orb1) 70%, transparent), transparent 70%), var(--bg);
 }
 
 .glass,
@@ -515,9 +514,10 @@ h3 {
   position: relative;
   margin: 14px;
   min-height: max(calc(100svh - 28px), 760px);
-  padding: 100px 40px 40px;
+  padding: 99px 39px 39px; /* + 1 px de bordure */
   border-radius: 36px;
   background: var(--card);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow);
   overflow: hidden;
   display: flex;
@@ -589,7 +589,7 @@ h3 {
 .nx-portrait {
   position: absolute;
   left: 50%;
-  bottom: 40px;
+  bottom: 39px;
   z-index: 2;
   width: min(44vw, 100svh, 980px);
   transform: translateX(-50%);
@@ -1019,7 +1019,7 @@ main {
 .kicker.light,
 .kicker.light span {
   color: var(--white);
-  border-color: var(--glass-line);
+  border-color: rgba(255, 255, 255, 0.9);
 }
 
 .sec-head {
@@ -3038,7 +3038,7 @@ main {
   .nx {
     margin: 8px;
     min-height: 0;
-    padding: 92px 18px 18px;
+    padding: 91px 17px 17px;
     border-radius: 26px;
   }
 
