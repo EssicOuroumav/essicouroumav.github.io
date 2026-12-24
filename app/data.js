@@ -122,8 +122,8 @@ export const projects = [
     image: "/images/projects/gescom.jpg",
     tags: ["Next.js", "Supabase", "PWA hors ligne"],
     desc: {
-      fr: "Le CRM de Civ'Art réunit contacts et parcours client, devis, factures, paiements et projets, sur ordinateur et téléphone, avec ou sans connexion.",
-      en: "Civ'Art's CRM brings together contacts and sales pipeline, quotes, invoices, payments and projects, on desktop and phone, with or without a connection.",
+      fr: "Le CRM de Civ'Art réunit prospects et clients, devis, factures, paiements et projets, sur ordinateur et téléphone, avec ou sans connexion.",
+      en: "Civ'Art's CRM brings together leads and clients, quotes, invoices, payments and projects, on desktop and phone, with or without a connection.",
     },
     demo: true,
     links: {},
