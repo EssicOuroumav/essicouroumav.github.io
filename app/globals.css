@@ -94,6 +94,10 @@ body::before {
   background: var(--bg); /* clair : blanc pur, sans halo (choix du propriétaire, 24/12/2026) */
 }
 
+[data-theme="dark"] .nx {
+  border-color: transparent;
+}
+
 [data-theme="dark"] body::before {
   background: radial-gradient(50% 45% at 85% 10%, color-mix(in srgb, var(--orb1) 70%, transparent), transparent 70%), var(--bg);
 }
