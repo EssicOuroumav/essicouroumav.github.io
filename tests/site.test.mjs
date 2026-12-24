@@ -1,5 +1,6 @@
 // Contrôles du site exporté (out/), avec des mesures dans Chrome sans fenêtre.
 // `node tests/site.test.mjs` lance tout ; `node tests/site.test.mjs a4` lance un seul groupe.
+import sharp from "sharp";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
@@ -347,6 +348,45 @@ const tests = {
       }
     }
     await b.evaluate(() => localStorage.clear());
+  },
+
+  // GESCOM : captures de la version du 24/12/2026 (menu violet, fond blanc, Prospects)
+  async a11() {
+    // Fichier, taille, empreinte de l'ancienne image (à ne plus retrouver)
+    const list = [
+      ["projects/gescom", "jpg", 1600, 1000, "241c521b47ef46f5ec972a260f8d2a4939916655"],
+      ["cases/gescom-1", "webp", 1360, 850, "e93500ffdddee2746a6412f3a7fa0aa904100f2d"],
+      ["cases/gescom-2", "webp", 1360, 850, "e8f82399b63cd5b6d6893edd8ac0f510adff949f"],
+      ["cases/gescom-3", "webp", 1360, 850, "32548ccdf3f20a2bff8810e4f7b8e05de940461d"],
+      ["cases/gescom-4", "webp", 1400, 896, "32f74487984546561a400c12c3bd13cf105780c0"],
+    ];
+    const near = (px, want, tol) => px.every((v, i) => Math.abs(v - want[i]) <= tol);
+    for (const [f, ext, w, h, old] of list) {
+      const big = `public/images/${f}.${ext}`;
+      if (createHash("sha1").update(readFileSync(big)).digest("hex") === old) fail("a11", `${big} : ancienne capture`);
+      const { data, info } = await sharp(big).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      if (info.width !== w || info.height !== h) fail("a11", `${big} : ${info.width} × ${info.height} au lieu de ${w} × ${h}`);
+      const at = (x, y) => [...data.subarray((y * info.width + x) * 3, (y * info.width + x) * 3 + 3)];
+      if (/cases\/gescom-[123]$/.test(f)) {
+        if (!near(at(8, 500), [61, 10, 94], 14)) fail("a11", `${big} : menu violet absent (${at(8, 500)})`);
+        if (!near(at(700, 10), [255, 255, 255], 3)) fail("a11", `${big} : fond non blanc (${at(700, 10)})`);
+      }
+      // Ancien crème de l'application (#fffdf8 et proches) : presque aucun pixel.
+      let cream = 0;
+      for (let i = 0; i < data.length; i += 3) if (data[i] > 250 && data[i + 1] > 246 && data[i] - data[i + 2] >= 5 && data[i + 1] - data[i + 2] >= 3) cream++;
+      if (cream > info.width * info.height * 0.01) fail("a11", `${big} : ${cream} pixels crème`);
+      const small = await sharp(`public/images/${f}-640.webp`).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      if (small.info.width !== 640 || Math.abs(small.info.height - (640 * h) / w) > 1) fail("a11", `${f}-640.webp : ${small.info.width} × ${small.info.height}`);
+      const ref = await sharp(big).resize({ width: 640, height: small.info.height, fit: "fill" }).removeAlpha().raw().toBuffer();
+      const gap = ref.reduce((n, v, i) => n + Math.abs(v - small.data[i]), 0) / ref.length;
+      if (gap > 4) fail("a11", `${f}-640.webp ne montre pas la même image (écart moyen ${gap.toFixed(1)})`);
+    }
+    const p = projects.find((x) => x.key === "gescom"), st = caseStudies.gescom;
+    for (const l of ["fr", "en"]) {
+      const text = [p.desc[l], ...st.compare.flat().map((x) => x[l]), ...st.features.map((x) => x[l])].join(" ");
+      if (/contact/i.test(text)) fail("a11", `GESCOM (${l}) : « ${text.match(/.{20}contact.{10}/i)?.[0]} » : l'application dit Prospects`);
+      if (!st.gallery.every((g) => (l === "fr" ? /données d'exemple/ : /sample data/).test(g.title[l]))) fail("a11", `GESCOM (${l}) : légende sans la mention des données d'exemple`);
+    }
   },
 
   // CV, image de partage et contrôle final

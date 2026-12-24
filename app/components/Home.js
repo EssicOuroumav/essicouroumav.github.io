@@ -14,7 +14,7 @@ const byKey = new Map(projects.map((p) => [p.key, p]));
 
 // Preuves de l'accueil : du travail livré ou en service, chacune avec sa nature (valeurs reprises de app/stories.js).
 const facts = [
-  { key: "gescom", status: { fr: "En service", en: "In use" }, n: { fr: "Depuis novembre 2026", en: "Since November 2026" }, l: { fr: "contacts, devis, factures et paiements, sur téléphone et ordinateur", en: "contacts, quotes, invoices and payments, on phone and desktop" } },
+  { key: "gescom", status: { fr: "En service", en: "In use" }, n: { fr: "Depuis novembre 2026", en: "Since November 2026" }, l: { fr: "prospects, devis, factures et paiements, sur téléphone et ordinateur", en: "leads, quotes, invoices and payments, on phone and desktop" } },
   { key: "markodience", status: { fr: "En ligne", en: "Live" }, n: { fr: "Inscription ouverte", en: "Open for sign-up" }, l: { fr: "formule gratuite comprise", en: "including a free plan" } },
   { key: "ong-aicha", status: { fr: "Bénévolat", en: "Volunteer" }, n: { fr: "3 langues", en: "3 languages" }, l: { fr: "un site en français, anglais et arabe, plus films et affiches depuis 2021", en: "a site in French, English and Arabic, plus films and posters since 2021" } },
   { key: "obraise", status: { fr: "Client", en: "Client" }, n: { fr: "9 supports", en: "9 pieces" }, l: { fr: "menu, dépliant, sous-verres, kakémono, tenues…", en: "menu, leaflet, coasters, roll-up, uniforms…" } },

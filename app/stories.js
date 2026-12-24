@@ -80,13 +80,13 @@ export const caseStudies = {
       {
         h: { fr: "Aujourd'hui.", en: "Today." },
         p: {
-          fr: "GESCOM est en service depuis novembre 2026, sur téléphone et ordinateur. L'outil évolue avec le terrain : on crée un prospect en collant un message WhatsApp, on choisit parmi cinq réponses prêtes, la relance se programme et un catalogue de services accélère le devis.",
-          en: "GESCOM has been in use since November 2026, on phone and desktop. It evolves with real use: paste a WhatsApp message to create a lead, choose from five ready replies, schedule the follow-up, and use a service catalogue to speed up quotes.",
+          fr: "GESCOM est en service depuis novembre 2026, sur téléphone et ordinateur. L'outil évolue avec le terrain : on crée un prospect en collant un message WhatsApp, on choisit parmi cinq réponses prêtes, la relance se programme et un catalogue de services accélère le devis. Depuis décembre, prospects et clients ont chacun leur onglet, et un bilan résume la semaine.",
+          en: "GESCOM has been in use since November 2026, on phone and desktop. It evolves with real use: paste a WhatsApp message to create a lead, choose from five ready replies, schedule the follow-up, and use a service catalogue to speed up quotes. Since December, leads and clients each have their own tab, and a report sums up the week.",
         },
       },
     ],
     compare: [
-      [{ fr: "Prospects mémorisés dans WhatsApp", en: "Leads remembered in WhatsApp" }, { fr: "Une fiche, une étape et une relance par contact", en: "A record, a stage and a follow-up per contact" }],
+      [{ fr: "Prospects mémorisés dans WhatsApp", en: "Leads remembered in WhatsApp" }, { fr: "Une fiche, une étape et une relance par prospect", en: "A record, a stage and a follow-up per lead" }],
       [{ fr: "Devis faits à la main", en: "Quotes made by hand" }, { fr: "Devis, facture et reçu en PDF depuis le téléphone", en: "Quote, invoice and receipt as PDFs from the phone" }],
       [{ fr: "Reste à encaisser difficile à connaître", en: "Outstanding amounts hard to know" }, { fr: "Encaissé et reste dû sur le tableau de bord", en: "Collected and outstanding on the dashboard" }],
     ],
@@ -94,13 +94,13 @@ export const caseStudies = {
       { fr: "Prospect rapide et messages WhatsApp prêts", en: "Quick leads and ready WhatsApp messages" },
       { fr: "Devis, pro-forma, factures et avoirs en PDF", en: "Quotes, pro-formas, invoices and credit notes as PDFs" },
       { fr: "Paiements, reçus et soldes par compte", en: "Payments, receipts and account balances" },
-      { fr: "Projets et tableau de bord du mois", en: "Projects and monthly dashboard" },
+      { fr: "Projets, objectifs du mois et bilan de la semaine", en: "Projects, monthly goals and weekly report" },
     ],
     gallery: [
-      { src: "/images/cases/gescom-1.webp", w: 1360, h: 850, title: { fr: "Tableau de bord", en: "Dashboard" } },
-      { src: "/images/cases/gescom-2.webp", w: 1360, h: 850, title: { fr: "Messages WhatsApp prêts à envoyer", en: "Ready-to-send WhatsApp messages" } },
-      { src: "/images/cases/gescom-3.webp", w: 1360, h: 850, title: { fr: "Facture d'acompte et paiement", en: "Deposit invoice and payment" } },
-      { src: "/images/cases/gescom-4.webp", w: 1400, h: 896, title: { fr: "Sur téléphone : prospect rapide, WhatsApp, projet", en: "On phone: quick lead, WhatsApp, project" } },
+      { src: "/images/cases/gescom-1.webp", w: 1360, h: 850, title: { fr: "Tableau de bord (données d'exemple)", en: "Dashboard (sample data)" } },
+      { src: "/images/cases/gescom-2.webp", w: 1360, h: 850, title: { fr: "Messages WhatsApp prêts à envoyer (données d'exemple)", en: "Ready-to-send WhatsApp messages (sample data)" } },
+      { src: "/images/cases/gescom-3.webp", w: 1360, h: 850, title: { fr: "Facture d'acompte et paiement (données d'exemple)", en: "Deposit invoice and payment (sample data)" } },
+      { src: "/images/cases/gescom-4.webp", w: 1400, h: 896, title: { fr: "Sur téléphone : prospect rapide, WhatsApp, projet (données d'exemple)", en: "On phone: quick lead, WhatsApp, project (sample data)" } },
     ],
   },
   aquapay: {
