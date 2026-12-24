@@ -376,7 +376,7 @@ const tests = {
       for (let i = 0; i < data.length; i += 3) if (data[i] > 250 && data[i + 1] > 246 && data[i] - data[i + 2] >= 5 && data[i + 1] - data[i + 2] >= 3) cream++;
       if (cream > info.width * info.height * 0.01) fail("a11", `${big} : ${cream} pixels crème`);
       const small = await sharp(`public/images/${f}-640.webp`).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-      if (small.info.width !== 640) fail("a11", `${f}-640.webp : ${small.info.width} px de large`);
+      if (small.info.width !== 640 || Math.abs(small.info.height - (640 * h) / w) > 1) fail("a11", `${f}-640.webp : ${small.info.width} × ${small.info.height}`);
       const ref = await sharp(big).resize({ width: 640, height: small.info.height, fit: "fill" }).removeAlpha().raw().toBuffer();
       const gap = ref.reduce((n, v, i) => n + Math.abs(v - small.data[i]), 0) / ref.length;
       if (gap > 4) fail("a11", `${f}-640.webp ne montre pas la même image (écart moyen ${gap.toFixed(1)})`);
