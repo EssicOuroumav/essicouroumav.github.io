@@ -35,8 +35,18 @@ const visibleText = async (b, path, lang) => {
   return text;
 };
 
+// Cartes blanches posées sur la page blanche : bordure d'au moins 1 px, qui se distingue du blanc.
+const flatCards = () =>
+  [...document.querySelectorAll(".nx, .pcard, .proofs a, .dg-cta, .certs, .filters button[aria-pressed='false'], .btn.line, .top-bar, .lang, .icon-btn")].filter((el) => {
+    const s = getComputedStyle(el), r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    const [cr, cg, cb, a = 1] = s.borderTopColor.match(/[\d.]+/g).map(Number);
+    const ink = Math.min(cr, cg, cb) * a + 255 * (1 - a);
+    return parseFloat(s.borderTopWidth) < 1 || ink > 240;
+  }).map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(" ").join(".")}`);
+
 // Fond, police, contrastes de cinq pages, dans un thème.
-const BG = { light: "rgb(241, 238, 248)", dark: "rgb(22, 17, 42)" };
+const BG = { light: "rgb(255, 255, 255)", dark: "rgb(22, 17, 42)" };
 const colours = async (b, scheme) => {
   await b.media(scheme);
   for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/", "/404.html"]) {
@@ -44,8 +54,18 @@ const colours = async (b, scheme) => {
     for (const w of [1440, 390]) {
       // Animations réduites : tout est affiché sans défiler (vérifié par a5).
       await b.resize(w);
-      const r = await b.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily }));
+      const r = await b.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily, halo: getComputedStyle(document.body, "::before").backgroundImage, under: getComputedStyle(document.body, "::before").backgroundColor }));
       if (r.bg !== BG[scheme]) fail("a4", `${p} ${scheme} ${w} px : fond ${r.bg} au lieu de ${BG[scheme]}`);
+      // Blanc pur en clair (choix du propriétaire, 24/12/2026) : aucun halo par-dessus.
+      if (scheme === "light" && (r.halo !== "none" || r.under !== BG.light)) fail("a4", `${p} ${w} px : halo ${r.halo.slice(0, 60)} sur ${r.under}`);
+      if (scheme === "light") for (const x of await b.evaluate(flatCards)) fail("a4", `${p} ${w} px : ${x} sans bordure visible sur le blanc`);
+      if (p === "/") {
+        const lost = await b.evaluate(() => [".nx", ".proofs a", ".certs", ".top-bar", ".kicker.light span"].filter((q) => !document.querySelector(q)));
+        for (const q of lost) fail("a4", `${q} introuvable : bordure non vérifiée`);
+        // Pastille posée sur le violet : son contour reste blanc.
+        const edge = await b.evaluate(() => getComputedStyle(document.querySelector(".kicker.light span")).borderTopColor);
+        if (scheme === "light" && !/^rgba\(255, 255, 255, 0\.9\)$/.test(edge)) fail("a4", `${w} px : contour de la pastille ${edge}`);
+      }
       if (!/^"?poppins/i.test(r.font)) fail("a4", `${p} : police ${r.font}`);
       const { bad, checked } = await b.evaluate(contrastReport);
       if (checked < (p === "/404.html" ? 5 : 10)) fail("a4", `${p} ${scheme} : trop peu de textes mesurés (${checked})`);
@@ -127,7 +147,7 @@ const tests = {
     if (!/200 FCFA/.test(read("app/designs.js"))) fail("a3", "visuel MTN retiré de la galerie");
   },
 
-  // Fond lavande, Poppins, contrastes
+  // Fond blanc pur, Poppins, contrastes
   a4: (b) => colours(b, "light"),
   a4sombre: (b) => colours(b, "dark"),
 

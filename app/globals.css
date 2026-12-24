@@ -1,9 +1,9 @@
 /* Palette de la vidéo de référence : rouge profond, blanc chaud, jaune. Contrastes du texte >= 4,5:1. */
-/* Palette et typographie inspirées de la référence « Nexora » : blanc, lavande, violet, noir ; police Poppins.
+/* Palette et typographie inspirées de la référence « Nexora » : blanc, violet, noir ; police Poppins.
    Contrastes du texte >= 4,5:1 (texte blanc sur le violet #6f52cc). */
 :root,
 [data-theme="light"] {
-  --bg: #f1eef8;
+  --bg: #ffffff;
   --card: #ffffff;
   --surface: rgba(255, 255, 255, 0.7);
   --surface-2: #e8e2f6;
@@ -14,7 +14,7 @@
   --hero-ink: #141118;
   --hero-muted: #4e485c;
   --glass: rgba(255, 255, 255, 0.7);
-  --glass-line: rgba(255, 255, 255, 0.9);
+  --glass-line: rgba(20, 17, 24, 0.12);
   --glass-hi: rgba(255, 255, 255, 1);
   --orb1: #d9cff6;
   --orb2: #b9a6f0;
@@ -91,6 +91,14 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  background: var(--bg); /* clair : blanc pur, sans halo (choix du propriétaire, 24/12/2026) */
+}
+
+[data-theme="dark"] .nx {
+  border-color: transparent;
+}
+
+[data-theme="dark"] body::before {
   background: radial-gradient(50% 45% at 85% 10%, color-mix(in srgb, var(--orb1) 70%, transparent), transparent 70%), var(--bg);
 }
 
@@ -510,9 +518,10 @@ h3 {
   position: relative;
   margin: 14px;
   min-height: max(calc(100svh - 28px), 760px);
-  padding: 100px 40px 40px;
+  padding: 99px 39px 39px; /* + 1 px de bordure */
   border-radius: 36px;
   background: var(--card);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow);
   overflow: hidden;
   display: flex;
@@ -584,7 +593,7 @@ h3 {
 .nx-portrait {
   position: absolute;
   left: 50%;
-  bottom: 40px;
+  bottom: 39px;
   z-index: 2;
   width: min(44vw, 100svh, 980px);
   transform: translateX(-50%);
@@ -1014,7 +1023,7 @@ main {
 .kicker.light,
 .kicker.light span {
   color: var(--white);
-  border-color: var(--glass-line);
+  border-color: rgba(255, 255, 255, 0.9);
 }
 
 .sec-head {
@@ -3033,7 +3042,7 @@ main {
   .nx {
     margin: 8px;
     min-height: 0;
-    padding: 92px 18px 18px;
+    padding: 91px 17px 17px;
     border-radius: 26px;
   }
 
