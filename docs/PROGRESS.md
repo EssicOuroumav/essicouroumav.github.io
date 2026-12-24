@@ -196,3 +196,13 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - Contrôles : `tests/site.test.mjs` (dans `npm run check`) et `npm run check:layout`, à lancer à la main ; le haut de page à 1440 px est comparé aux positions de l'ancien site (`tests/fixtures/hero-1440.json`).
 - Méthode : attendre que React ait pris la main avant de mesurer ; fermer le canal d'erreur de Chrome, sinon un programme de mise à jour de Google empêche Node de finir ; fixer la langue du navigateur de test (le Chrome de GitHub est en anglais).
 - Captures : `docs/captures/design-precedent/`.
+
+## Lot « blanc-et-cartes » (24 décembre 2026)
+
+- **Fond** : blanc pur `#ffffff` en mode clair (choix du propriétaire), sans halo. Il remplace la lavande `#f1eef8`. Les cartes blanches gardent une bordure fine. Mode sombre inchangé.
+- **Cartes de l'accueil** : chacune dit le type et le nom du projet (`kinds` dans `app/data.js`, FR et EN) ; les trois offres ont une légende (`shown`) qui nomme les projets en image.
+- **« Demander un devis »** des trois offres : 36 px de haut, texte 14 px. Les boutons du haut de page ne changent pas.
+- **GESCOM** : cinq images refaites avec la version en ligne depuis le 24/12/2026 (menu violet, page Prospects). Copie locale de `out/`, navigateur neuf, seule l'adresse 127.0.0.1 accessible, données d'exemple inventées et signalées dans les légendes. GESCOM n'a pas été modifié. Sur téléphone, l'application n'a pas de menu violet : la barre du bas est blanche.
+- **Image de partage** : `public/og.jpg` en violet, police Poppins. Modèle `docs/design/og.html`, à refaire par `node scripts/og.mjs`. Le CV ne change pas.
+- Méthode : une capture d'écran prise pendant la preuve charge la machine et a fait échouer le contrôle des filtres ; il attend maintenant que la page soit active (5 s au plus). Pour des dates en français dans Chrome sur Mac, le lancer avec `-AppleLanguages "(fr)"`.
+- Captures : `docs/captures/blanc-et-cartes/`.

@@ -1,22 +1,23 @@
 <!doctype html>
-<!-- Image de partage (public/og.jpg, 1200 × 630), direction B. La refaire : node scripts/og.mjs -->
+<!-- Image de partage (public/og.jpg, 1200 × 630) : panneau violet sur bord blanc, comme l'accueil. La refaire : node scripts/og.mjs -->
 <html lang="fr">
 <meta charset="utf-8" />
 <style>
-  @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 400 700; }
+  @font-face { font-family: "Poppins"; src: url("../../app/fonts/poppins-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Poppins"; src: url("../../app/fonts/poppins-600.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Poppins"; src: url("../../app/fonts/poppins-700.woff2") format("woff2"); font-weight: 700; }
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1200px; height: 630px; padding: 56px 60px 0; background: #fdfbf7; color: #1a1714; font-family: "Bricolage Grotesque"; overflow: hidden; }
-  .in { display: grid; grid-template-columns: 1fr 380px; gap: 44px; align-items: end; height: 446px; }
-  h1 { padding-bottom: 32px; font-size: 87px; font-weight: 700; line-height: 0.95; letter-spacing: -0.045em; text-wrap: balance; }
-  .ph { height: 430px; overflow: hidden; border-radius: 14px 14px 0 0; background: #5b3fc4; }
-  .ph img { display: block; position: relative; left: 50%; top: 16px; height: 414px; transform: translateX(-50%); }
-  .bar { display: flex; justify-content: space-between; align-items: baseline; border-top: 4px solid #1a1714; padding-top: 24px; }
-  .bar b { font-size: 34px; letter-spacing: -0.02em; }
-  .bar span { font-size: 27px; }
+  body { width: 1200px; height: 630px; padding: 24px; background: #fff; font-family: "Poppins"; overflow: hidden; }
+  .panel { position: relative; height: 582px; padding: 52px 56px; border-radius: 36px; background: #6f52cc; color: #fff; overflow: hidden; }
+  .name { font-size: 38px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+  h1 { margin-top: 34px; font-size: 68px; font-weight: 700; line-height: 1.08; letter-spacing: -0.035em; }
+  .job { position: absolute; left: 56px; bottom: 50px; font-size: 27px; line-height: 1.35; }
+  img { position: absolute; right: -14px; bottom: 0; height: 548px; }
 </style>
-<div class="in">
-  <h1>Je crée la marque et le produit qui va avec</h1>
-  <div class="ph"><img src="../../public/images/cisse-cutout.webp" alt="" /></div>
+<div class="panel">
+  <img src="../../public/images/cisse-cutout.webp" alt="" />
+  <p class="name">Cisse Vamourou</p>
+  <h1>Je crée la marque<br />et le produit<br />qui va avec</h1>
+  <p class="job">Designer &amp; créateur<br />de produits digitaux, Abidjan</p>
 </div>
-<div class="bar"><b>Cisse Vamourou</b><span>Designer &amp; créateur de produits digitaux, Abidjan</span></div>
 </html>

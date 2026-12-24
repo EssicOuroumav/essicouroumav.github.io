@@ -2,9 +2,10 @@
 // `node tests/site.test.mjs` lance tout ; `node tests/site.test.mjs a4` lance un seul groupe.
 import sharp from "sharp";
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { promisify } from "node:util";
 import { join, extname } from "node:path";
 import { dict } from "../app/dict.js";
 import { offers, profile, projects } from "../app/data.js";
@@ -417,8 +418,8 @@ const tests = {
     for (const w of ["Cisse Vamourou", "Je crée la marque et le produit qui va avec", "Designer &amp; créateur de produits digitaux", "Poppins"]) if (!model.includes(w)) fail("a9", `og.html sans « ${w} »`);
     // Le script refait la même image (rendu des lettres : écart moyen toléré de 2 sur 255).
     const redo = join(mkdtempSync(join(tmpdir(), "og-")), "og.jpg");
-    execFileSync("node", ["scripts/og.mjs", redo], { stdio: "ignore", timeout: 60000 });
-    const again = await pixels(redo);
+    await promisify(execFile)("node", ["scripts/og.mjs", redo], { timeout: 60000 });
+    const again = existsSync(redo) ? await pixels(redo) : [];
     const diff = px.reduce((n, v, k) => n + Math.abs(v - again[k]), 0) / px.length;
     if (!(diff <= 2)) fail("a9", `scripts/og.mjs ne refait pas og.jpg (écart moyen ${diff.toFixed(1)})`);
     // CV gardé tel quel (choix du propriétaire, 23/12/2026).
