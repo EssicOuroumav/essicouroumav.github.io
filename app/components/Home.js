@@ -1,6 +1,6 @@
 "use client";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { offerCards, offerOf, profile, projects, tools } from "../data";
+import { kinds, offerCards, offerOf, profile, projects, tools } from "../data";
 import { proofs, showcase, caseStudies } from "../stories";
 import { themeVars } from "../themes";
 import { useLang } from "../i18n";
@@ -14,10 +14,10 @@ const byKey = new Map(projects.map((p) => [p.key, p]));
 
 // Preuves de l'accueil : du travail livré ou en service, chacune avec sa nature (valeurs reprises de app/stories.js).
 const facts = [
-  { status: { fr: "En service", en: "In use" }, tag: { fr: "GESCOM · gestion du studio Civ'Art", en: "GESCOM · Civ'Art studio management" }, n: { fr: "Depuis novembre 2026", en: "Since November 2026" }, l: { fr: "contacts, devis, factures et paiements, sur téléphone et ordinateur", en: "contacts, quotes, invoices and payments, on phone and desktop" }, href: "/projets/gescom/" },
-  { status: { fr: "En ligne", en: "Live" }, tag: { fr: "Markodience · plateforme pour community managers", en: "Markodience · platform for community managers" }, n: { fr: "En ligne", en: "Live" }, l: { fr: "et ouvert à l'inscription, formule gratuite comprise", en: "and open for sign-up, including a free plan" }, href: "/projets/markodience/" },
-  { status: { fr: "Bénévolat", en: "Volunteer" }, tag: { fr: "ONG AICHA · santé publique", en: "ONG AICHA · public health" }, n: { fr: "3 langues", en: "3 languages" }, l: { fr: "un site en français, anglais et arabe, plus films et affiches depuis 2021", en: "a site in French, English and Arabic, plus films and posters since 2021" }, href: "/projets/ong-aicha/" },
-  { status: { fr: "Client", en: "Client" }, tag: { fr: "O'Braisé chez Camara · restaurant", en: "O'Braisé chez Camara · restaurant" }, n: { fr: "9 supports", en: "9 pieces" }, l: { fr: "une identité visuelle déclinée : menu, dépliant, sous-verres, kakémono, tenues…", en: "one visual identity across menu, leaflet, coasters, roll-up, uniforms…" }, href: "/projets/obraise/" },
+  { key: "gescom", status: { fr: "En service", en: "In use" }, n: { fr: "Depuis novembre 2026", en: "Since November 2026" }, l: { fr: "prospects, devis, factures et paiements, sur téléphone et ordinateur", en: "leads, quotes, invoices and payments, on phone and desktop" } },
+  { key: "markodience", status: { fr: "En ligne", en: "Live" }, n: { fr: "Inscription ouverte", en: "Open for sign-up" }, l: { fr: "formule gratuite comprise", en: "including a free plan" } },
+  { key: "ong-aicha", status: { fr: "Bénévolat", en: "Volunteer" }, n: { fr: "3 langues", en: "3 languages" }, l: { fr: "un site en français, anglais et arabe, plus films et affiches depuis 2021", en: "a site in French, English and Arabic, plus films and posters since 2021" } },
+  { key: "obraise", status: { fr: "Client", en: "Client" }, n: { fr: "9 supports", en: "9 pieces" }, l: { fr: "menu, dépliant, sous-verres, kakémono, tenues…", en: "menu, leaflet, coasters, roll-up, uniforms…" } },
 ];
 
 export function Proofs() {
@@ -29,22 +29,27 @@ export function Proofs() {
         {t.proofH}
       </h2>
       <ul>
-        {facts.map((f) => (
-          <li key={f.l.fr}>
-            <a href={withBase(f.href)} data-status={f.status.en.toLowerCase().replace(/\s+/g, "-")}>
-              <span className="proof-media">
-                <img src={withBase(byKey.get(f.href.split("/")[2]).image)} alt="" loading="lazy" width="640" height="400" {...responsive(byKey.get(f.href.split("/")[2]).image, "(max-width: 640px) 100vw, 320px")} />
-                <span className="proof-status">{tr(f.status)}</span>
-                <ArrowUpRight className="proof-arrow" size={18} aria-hidden="true" />
-              </span>
-              <span className="proof-body">
-                <b>{tr(f.n)}</b>
-                <small>{tr(f.tag)}</small>
-                <span className="proof-desc">{tr(f.l)}</span>
-              </span>
-            </a>
-          </li>
-        ))}
+        {facts.map((f) => {
+          const p = byKey.get(f.key);
+          return (
+            <li key={f.key}>
+              <a href={withBase(`/projets/${f.key}/`)} data-status={f.status.en.toLowerCase().replace(/\s+/g, "-")}>
+                <span className="proof-media">
+                  <img src={withBase(p.image)} alt="" loading="lazy" width="640" height="400" {...responsive(p.image, "(max-width: 640px) 100vw, 320px")} />
+                  <span className="proof-status">{tr(f.status)}</span>
+                  <ArrowUpRight className="proof-arrow" size={18} aria-hidden="true" />
+                </span>
+                <span className="proof-body">
+                  <small>{tr(kinds[f.key])}</small>
+                  <b>{tr(p.title)}</b>
+                  <span className="proof-desc">
+                    <strong>{tr(f.n)}</strong>{tr({ fr: " : ", en: ": " })}{tr(f.l)}
+                  </span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
       <p className="proofs-note">{t.proofNote}</p>
     </section>
@@ -74,6 +79,7 @@ export function Showcase() {
                 <h3>
                   <a href={detailHref(p)}>{title}</a>
                 </h3>
+                <p className="show-kind">{tr(kinds[key])}</p>
                 <p className="show-tag">{tr(caseStudies[key].tagline)}</p>
                 {proofs[key] && (
                   <p className="show-proof">
@@ -109,11 +115,12 @@ export function Pillars() {
               <img src={withBase(x.img)} alt="" {...responsive(x.img)} width="1600" height="1000" loading="lazy" />
             </div>
             <div className="pcard-body">
+              <p className="offer-shown">{tr(x.shown)}</p>
               <h3>{tr(x.h)}</h3>
               <p className="pcard-desc">{tr(x.p)}</p>
               <div className="offer-buy">
                 <a className="offer-quote" href={`${profile.whatsapp}?text=${encodeURIComponent(t.offerQuoteMsg.replace("{offre}", tr(x.h)))}`} target="_blank" rel="noopener noreferrer">
-                  <BrandIcon name="whatsapp" size={18} color="currentColor" /> {t.quote}
+                  <BrandIcon name="whatsapp" size={16} color="currentColor" /> {t.quote}
                 </a>
               </div>
               <ul className="pillar-links">

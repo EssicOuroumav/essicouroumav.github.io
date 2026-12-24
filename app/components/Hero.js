@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { profile, projects } from "../data";
+import { kinds, profile, projects } from "../data";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { responsive } from "../images";
@@ -114,7 +114,7 @@ export default function Hero() {
             <p className="nx-spot-label">{t.spotlight}</p>
             <img src={withBase(spotlight.image)} alt="" {...responsive(spotlight.image)} width="1600" height="1200" />
             <h2>{tr(spotlight.title)}</h2>
-            <p className="nx-spot-sub">{tr(spotlight.client)}</p>
+            <p className="nx-spot-sub">{tr(kinds[spotlight.key])}</p>
             <a className="nx-spot-btn" {...projectTarget(spotlight)} data-cursor="view">
               {spotlight.links.behance ? t.viewBehance : t.open} <ArrowRight size={14} aria-hidden="true" />
             </a>

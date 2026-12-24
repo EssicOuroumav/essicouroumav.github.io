@@ -1,7 +1,11 @@
 // Contrôles du site exporté (out/), avec des mesures dans Chrome sans fenêtre.
 // `node tests/site.test.mjs` lance tout ; `node tests/site.test.mjs a4` lance un seul groupe.
+import sharp from "sharp";
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { execFile } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { promisify } from "node:util";
 import { join, extname } from "node:path";
 import { dict } from "../app/dict.js";
 import { offers, profile, projects } from "../app/data.js";
@@ -35,8 +39,18 @@ const visibleText = async (b, path, lang) => {
   return text;
 };
 
+// Cartes blanches posées sur la page blanche : bordure d'au moins 1 px, qui se distingue du blanc.
+const flatCards = () =>
+  [...document.querySelectorAll(".nx, .pcard, .proofs a, .dg-cta, .certs, .filters button[aria-pressed='false'], .btn.line, .top-bar, .lang, .icon-btn")].filter((el) => {
+    const s = getComputedStyle(el), r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    const [cr, cg, cb, a = 1] = s.borderTopColor.match(/[\d.]+/g).map(Number);
+    const ink = Math.min(cr, cg, cb) * a + 255 * (1 - a);
+    return parseFloat(s.borderTopWidth) < 1 || ink > 240;
+  }).map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(" ").join(".")}`);
+
 // Fond, police, contrastes de cinq pages, dans un thème.
-const BG = { light: "rgb(241, 238, 248)", dark: "rgb(22, 17, 42)" };
+const BG = { light: "rgb(255, 255, 255)", dark: "rgb(22, 17, 42)" };
 const colours = async (b, scheme) => {
   await b.media(scheme);
   for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/", "/404.html"]) {
@@ -44,8 +58,18 @@ const colours = async (b, scheme) => {
     for (const w of [1440, 390]) {
       // Animations réduites : tout est affiché sans défiler (vérifié par a5).
       await b.resize(w);
-      const r = await b.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily }));
+      const r = await b.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily, halo: getComputedStyle(document.body, "::before").backgroundImage, under: getComputedStyle(document.body, "::before").backgroundColor }));
       if (r.bg !== BG[scheme]) fail("a4", `${p} ${scheme} ${w} px : fond ${r.bg} au lieu de ${BG[scheme]}`);
+      // Blanc pur en clair (choix du propriétaire, 24/12/2026) : aucun halo par-dessus.
+      if (scheme === "light" && (r.halo !== "none" || r.under !== BG.light)) fail("a4", `${p} ${w} px : halo ${r.halo.slice(0, 60)} sur ${r.under}`);
+      if (scheme === "light") for (const x of await b.evaluate(flatCards)) fail("a4", `${p} ${w} px : ${x} sans bordure visible sur le blanc`);
+      if (p === "/") {
+        const lost = await b.evaluate(() => [".nx", ".proofs a", ".certs", ".top-bar", ".kicker.light span"].filter((q) => !document.querySelector(q)));
+        for (const q of lost) fail("a4", `${q} introuvable : bordure non vérifiée`);
+        // Pastille posée sur le violet : son contour reste blanc.
+        const edge = await b.evaluate(() => getComputedStyle(document.querySelector(".kicker.light span")).borderTopColor);
+        if (scheme === "light" && !/^rgba\(255, 255, 255, 0\.9\)$/.test(edge)) fail("a4", `${w} px : contour de la pastille ${edge}`);
+      }
       if (!/^"?poppins/i.test(r.font)) fail("a4", `${p} : police ${r.font}`);
       const { bad, checked } = await b.evaluate(contrastReport);
       if (checked < (p === "/404.html" ? 5 : 10)) fail("a4", `${p} ${scheme} : trop peu de textes mesurés (${checked})`);
@@ -127,7 +151,7 @@ const tests = {
     if (!/200 FCFA/.test(read("app/designs.js"))) fail("a3", "visuel MTN retiré de la galerie");
   },
 
-  // Fond lavande, Poppins, contrastes
+  // Fond blanc pur, Poppins, contrastes
   a4: (b) => colours(b, "light"),
   a4sombre: (b) => colours(b, "dark"),
 
@@ -219,7 +243,12 @@ const tests = {
     const cards = () => document.querySelectorAll(".cards-grid article").length;
     for (const [hash, o] of [["", null], ["#brand", "brand"], ["#product", "product"], ["#motion", "motion"], ["#web", "product"], ["#branding", "brand"]]) {
       await b.open(`/projets/${hash}`, 390);
-      const n = await b.evaluate(cards);
+      // Le filtre de l'adresse s'applique après l'affichage : 5 s au plus, puis le nombre lu fait foi.
+      let n = await b.evaluate(cards);
+      for (let i = 0; i < 50 && n !== count(o); i++) {
+        await new Promise((ok) => setTimeout(ok, 100));
+        n = await b.evaluate(cards);
+      }
       if (n !== count(o)) fail("a8", `/projets/${hash} : ${n} projets au lieu de ${count(o)}`);
     }
     await b.open("/projets/", 390);
@@ -283,6 +312,86 @@ const tests = {
     }
   },
 
+  // Accueil : chaque carte dit quel projet et de quel type ; bouton de devis réduit
+  async a10(b) {
+    const KIND = {
+      fr: { GESCOM: "CRM, gestion commerciale", Markodience: "Plateforme SaaS pour community managers", "ONG AICHA": "Site web d'association", "O'Braisé chez Camara": "Identité visuelle de restaurant", "P'KOS Sandwich": "Identité visuelle de sandwicherie", "Novembre Bleu": "Film de sensibilisation", AquaPay: "Application mobile de recharge d'eau" },
+      en: { GESCOM: "CRM, sales management", Markodience: "SaaS platform for community managers", "ONG AICHA": "Association website", "O'Braisé chez Camara": "Restaurant visual identity", "P'KOS Sandwich": "Sandwich shop visual identity", "Novembre Bleu": "Awareness film", AquaPay: "Mobile app for water top-ups" },
+    };
+    // Images des offres : montages de plusieurs projets, nommés dans la légende.
+    const OFFERS = { fr: ["Affiches : ONG AICHA, Congrès JID, P'KOS", `AquaPay : ${KIND.fr.AquaPay.toLowerCase()}`, "ONG AICHA : carrousel de sensibilisation"], en: ["Posters: ONG AICHA, JID Congress, P'KOS", `AquaPay: ${KIND.en.AquaPay.toLowerCase()}`, "ONG AICHA: awareness carousel"] };
+    await b.media("light");
+    for (const lang of ["fr", "en"]) {
+      await b.open("/", 1440);
+      await b.evaluate(async (l) => { [...document.querySelectorAll(".lang button")].find((x) => x.textContent.trim().toLowerCase().startsWith(l)).click(); await new Promise((r) => setTimeout(r, 300)); }, lang);
+      for (const w of [1440, 360, 390, 768, 1920]) {
+        await b.resize(w);
+        const r = await b.evaluate(() => {
+          const read = (el, q) => { const x = el.querySelector(q), k = x?.getBoundingClientRect(); return x && k.width && k.height && getComputedStyle(x).visibility === "visible" ? { t: x.innerText.replace(/\s+/g, " ").trim(), size: parseFloat(getComputedStyle(x).fontSize), y: k.y } : { t: "", size: 0, y: 0 }; };
+          const cards = (q, name, kind, note) => [...document.querySelectorAll(q)].map((el) => ({ name: read(el, name), kind: read(el, kind), note: note && read(el, note) }));
+          return {
+            spot: cards(".nx-spot", "h2", ".nx-spot-sub"), proofs: cards(".proofs li", "b", "small", "strong"), show: cards(".show-item", "h3", ".show-kind"),
+            offers: [...document.querySelectorAll(".pillar")].map((el) => read(el, ".offer-shown").t),
+            quotes: [...document.querySelectorAll(".offer-quote")].map((a) => ({ h: a.getBoundingClientRect().height, size: getComputedStyle(a).fontSize, href: a.href })),
+          };
+        });
+        const at = `${lang} ${w} px`;
+        for (const [k, n] of [["spot", 1], ["proofs", 4], ["show", 4]]) {
+          if (r[k].length !== n) fail("a10", `${at} : ${r[k].length} carte(s) ${k} au lieu de ${n}`);
+          for (const c of r[k]) if (c.kind.t.toLowerCase() !== (KIND[lang][c.name.t] || "?").toLowerCase()) fail("a10", `${at} ${k} : « ${c.name.t} » de type « ${c.kind.t} »`);
+        }
+        for (const c of r.proofs) {
+          if (!(c.kind.y < c.name.y && c.name.y < c.note.y)) fail("a10", `${at} : « ${c.name.t} » : ordre type, nom, accroche non tenu`);
+          if (!(c.name.size > c.kind.size && c.name.size > c.note.size) || !c.note.t) fail("a10", `${at} : « ${c.name.t} » n'est pas le plus grand titre`);
+        }
+        if (r.offers.join("|") !== OFFERS[lang].join("|")) fail("a10", `${at} : légendes des offres : ${r.offers.join(" | ")}`);
+        if (r.quotes.length !== 3) fail("a10", `${at} : ${r.quotes.length} boutons de devis`);
+        for (const q of r.quotes) if (q.h < 32 || q.h > 36 || q.size !== "14px" || !/^https:\/\/wa\.me\/\d+\?text=./.test(q.href)) fail("a10", `${at} : bouton de devis ${q.h} px, ${q.size}`);
+        for (const x of (await b.evaluate(outside)).slice(0, 3)) fail("a10", `${at} : ${x} dépasse de l'écran`);
+      }
+    }
+    await b.evaluate(() => localStorage.clear());
+  },
+
+  // GESCOM : captures de la version du 24/12/2026 (menu violet, fond blanc, Prospects)
+  async a11() {
+    // Fichier, taille, empreinte de l'ancienne image (à ne plus retrouver)
+    const list = [
+      ["projects/gescom", "jpg", 1600, 1000, "241c521b47ef46f5ec972a260f8d2a4939916655"],
+      ["cases/gescom-1", "webp", 1360, 850, "e93500ffdddee2746a6412f3a7fa0aa904100f2d"],
+      ["cases/gescom-2", "webp", 1360, 850, "e8f82399b63cd5b6d6893edd8ac0f510adff949f"],
+      ["cases/gescom-3", "webp", 1360, 850, "32548ccdf3f20a2bff8810e4f7b8e05de940461d"],
+      ["cases/gescom-4", "webp", 1400, 896, "32f74487984546561a400c12c3bd13cf105780c0"],
+    ];
+    const near = (px, want, tol) => px.every((v, i) => Math.abs(v - want[i]) <= tol);
+    for (const [f, ext, w, h, old] of list) {
+      const big = `public/images/${f}.${ext}`;
+      if (createHash("sha1").update(readFileSync(big)).digest("hex") === old) fail("a11", `${big} : ancienne capture`);
+      const { data, info } = await sharp(big).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      if (info.width !== w || info.height !== h) fail("a11", `${big} : ${info.width} × ${info.height} au lieu de ${w} × ${h}`);
+      const at = (x, y) => [...data.subarray((y * info.width + x) * 3, (y * info.width + x) * 3 + 3)];
+      if (/cases\/gescom-[123]$/.test(f)) {
+        if (!near(at(8, 500), [61, 10, 94], 14)) fail("a11", `${big} : menu violet absent (${at(8, 500)})`);
+        if (!near(at(700, 10), [255, 255, 255], 3)) fail("a11", `${big} : fond non blanc (${at(700, 10)})`);
+      }
+      // Ancien crème de l'application (#fffdf8 et proches) : presque aucun pixel.
+      let cream = 0;
+      for (let i = 0; i < data.length; i += 3) if (data[i] > 250 && data[i + 1] > 246 && data[i] - data[i + 2] >= 5 && data[i + 1] - data[i + 2] >= 3) cream++;
+      if (cream > info.width * info.height * 0.01) fail("a11", `${big} : ${cream} pixels crème`);
+      const small = await sharp(`public/images/${f}-640.webp`).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      if (small.info.width !== 640 || Math.abs(small.info.height - (640 * h) / w) > 1) fail("a11", `${f}-640.webp : ${small.info.width} × ${small.info.height}`);
+      const ref = await sharp(big).resize({ width: 640, height: small.info.height, fit: "fill" }).removeAlpha().raw().toBuffer();
+      const gap = ref.reduce((n, v, i) => n + Math.abs(v - small.data[i]), 0) / ref.length;
+      if (gap > 4) fail("a11", `${f}-640.webp ne montre pas la même image (écart moyen ${gap.toFixed(1)})`);
+    }
+    const p = projects.find((x) => x.key === "gescom"), st = caseStudies.gescom;
+    for (const l of ["fr", "en"]) {
+      const text = [p.desc[l], ...st.compare.flat().map((x) => x[l]), ...st.features.map((x) => x[l])].join(" ");
+      if (/contact/i.test(text)) fail("a11", `GESCOM (${l}) : « ${text.match(/.{20}contact.{10}/i)?.[0]} » : l'application dit Prospects`);
+      if (!st.gallery.every((g) => (l === "fr" ? /données d'exemple/ : /sample data/).test(g.title[l]))) fail("a11", `GESCOM (${l}) : légende sans la mention des données d'exemple`);
+    }
+  },
+
   // CV, image de partage et contrôle final
   async a9(b) {
     const cv = pdfText("public/cv/cv-cisse-vamourou.pdf");
@@ -297,8 +406,24 @@ const tests = {
     let i = 2;
     while (!(og[i + 1] >= 0xc0 && og[i + 1] <= 0xc2)) i += 2 + og.readUInt16BE(i + 2);
     if (og.readUInt16BE(i + 7) !== 1200 || og.readUInt16BE(i + 5) !== 630) fail("a9", "og.jpg n'est pas en 1200 × 630");
-    // CV et image de partage gardés tels quels (choix du propriétaire, 23/12/2026).
-    for (const [f, h] of [["public/og.jpg", "dab38ff8ea6df4e2d45ccca675df16026bd00306"], ["public/cv/cv-cisse-vamourou.pdf", "44ef0064647da2e822373ffaeba2cfb5b3e89b73"]]) if (createHash("sha1").update(readFileSync(f)).digest("hex") !== h) fail("a9", `${f} a changé`);
+    // Image de partage violette (choix du propriétaire, 24/12/2026) : bord blanc, panneau #6f52cc, moins de 300 Ko.
+    if (og.length >= 300 * 1024) fail("a9", `og.jpg : ${Math.round(og.length / 1024)} Ko`);
+    const pixels = (x) => sharp(x).removeAlpha().raw().toBuffer();
+    const px = await pixels(og);
+    let violet = 0;
+    for (let k = 0; k < px.length; k += 3) if (Math.abs(px[k] - 111) + Math.abs(px[k + 1] - 82) + Math.abs(px[k + 2] - 204) < 24) violet++;
+    if (violet < 1200 * 630 * 0.45) fail("a9", `og.jpg : violet sur ${Math.round(violet / 7560)} % de l'image`);
+    if (Math.min(...px.subarray(0, 30)) < 250) fail("a9", "og.jpg : bord non blanc");
+    const model = read("docs/design/og.html").replace(/<br \/>/g, " ");
+    for (const w of ["Cisse Vamourou", "Je crée la marque et le produit qui va avec", "Designer &amp; créateur de produits digitaux", "Poppins"]) if (!model.includes(w)) fail("a9", `og.html sans « ${w} »`);
+    // Le script refait la même image (rendu des lettres : écart moyen toléré de 2 sur 255).
+    const redo = join(mkdtempSync(join(tmpdir(), "og-")), "og.jpg");
+    await promisify(execFile)("node", ["scripts/og.mjs", redo], { timeout: 60000 });
+    const again = existsSync(redo) ? await pixels(redo) : [];
+    const diff = px.reduce((n, v, k) => n + Math.abs(v - again[k]), 0) / px.length;
+    if (!(diff <= 2)) fail("a9", `scripts/og.mjs ne refait pas og.jpg (écart moyen ${diff.toFixed(1)})`);
+    // CV gardé tel quel (choix du propriétaire, 23/12/2026).
+    for (const [f, h] of [["public/cv/cv-cisse-vamourou.pdf", "44ef0064647da2e822373ffaeba2cfb5b3e89b73"]]) if (createHash("sha1").update(readFileSync(f)).digest("hex") !== h) fail("a9", `${f} a changé`);
     const shots = existsSync("docs/captures/design-precedent") ? readdirSync("docs/captures/design-precedent").filter((f) => f.endsWith(".jpg")) : [];
     const distinct = new Set(shots.map((f) => createHash("sha1").update(readFileSync(`docs/captures/design-precedent/${f}`)).digest("hex"))).size;
     if (distinct !== 8) fail("a9", `captures différentes : ${distinct} au lieu de 8`);
@@ -306,6 +431,8 @@ const tests = {
     if (!/cb749cf/.test(log) || !/Designer & créateur de produits digitaux/.test(log) || !/aucun prix/i.test(log)) fail("a9", "journal : section design-precedent incomplète");
     if (/Designer produit · développement agentique/.test(read("docs/PROGRESS.md").split("Lot « accueil-allege »")[1] || "x")) fail("a9", "journal : ancien titre dans la section du lot");
     if (!/accueil-allege[\s\S]*1200 × 630/.test(read("docs/PROGRESS.md"))) fail("a9", "journal : CV et image de partage non notés");
+    const now = read("docs/PROGRESS.md").split("## Lot « blanc-et-cartes »")[1] || "";
+    for (const w of ["#ffffff", "36 px", "Prospects", "données d'exemple", "og.jpg"]) if (!now.includes(w)) fail("a9", `journal : « ${w} » absent de la section blanc-et-cartes`);
     b.logs.length = 0;
     for (const w of [1440, 390]) for (const p of ["/", "/projets/", "/projets/markodience/", "/design-graphique/"]) {
       await b.open(p, w);
