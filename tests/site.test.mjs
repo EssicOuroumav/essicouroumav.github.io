@@ -239,7 +239,12 @@ const tests = {
     const cards = () => document.querySelectorAll(".cards-grid article").length;
     for (const [hash, o] of [["", null], ["#brand", "brand"], ["#product", "product"], ["#motion", "motion"], ["#web", "product"], ["#branding", "brand"]]) {
       await b.open(`/projets/${hash}`, 390);
-      const n = await b.evaluate(cards);
+      // Le filtre de l'adresse s'applique après l'affichage : 5 s au plus, puis le nombre lu fait foi.
+      let n = await b.evaluate(cards);
+      for (let i = 0; i < 50 && n !== count(o); i++) {
+        await new Promise((ok) => setTimeout(ok, 100));
+        n = await b.evaluate(cards);
+      }
       if (n !== count(o)) fail("a8", `/projets/${hash} : ${n} projets au lieu de ${count(o)}`);
     }
     await b.open("/projets/", 390);
