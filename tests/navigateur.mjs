@@ -94,6 +94,17 @@ export async function withBrowser(run) {
       send,
       media,
       async open(path, width, height = 900) {
+        // Feuille de style non reçue (coupure passagère) : une seule nouvelle tentative, puis échec clair.
+        // Sans cela, la page nue serait mesurée et donnerait des dizaines de faux défauts.
+        let lost = await this.load(path, width, height);
+        if (lost.length) {
+          console.error(`${path} : style non reçu (${lost.join(", ")}), nouvel essai`);
+          lost = await this.load(path, width, height);
+        }
+        if (lost.length) throw new Error(`${path} : feuille de style absente (${lost.join(", ")})`);
+      },
+      // Ouvre la page et rend la liste des feuilles de style qui ne sont pas arrivées.
+      async load(path, width, height) {
         await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
         const loaded = new Promise((ok) => waiting.push({ method: "Page.loadEventFired", ok }));
         // Passage par une page vide : un simple changement d'ancre ne rechargerait pas la page.
@@ -113,6 +124,7 @@ export async function withBrowser(run) {
         });
         if (!ready) throw new Error(`${path} : page inactive ou langue choisie non affichée`);
         await new Promise((r) => setTimeout(r, 300));
+        return this.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => !l.sheet?.cssRules.length).map((l) => l.getAttribute("href")));
       },
       // Même page, autre largeur : sans la recharger.
       async resize(width, height = 900) {
