@@ -443,6 +443,8 @@ const tests = {
     const films = page("civart").split('id="videos"')[1]?.split("</section>")[0] || "";
     if ((films.match(/<video/g) || []).length !== 7 || (films.match(/href="[^"]*\/projets\/[^"]+"/g) || []).length !== 7) fail("civart", "les sept vidéos de clients ne sont pas toutes là");
     if (/projets\/(odc-portail|mtn-skills-academy|adyen)/.test(films)) fail("civart", "un essai personnel est présenté comme une vidéo de client");
+    // Le studio se repère dans le menu : sa pastille, sur ordinateur et dans le menu du téléphone.
+    for (const p of ["", "projets", "civart"]) if ((page(p).match(/<a class="[^"]*nav-civart" href="\/civart\/">Civ(?:'|&#x27;)Art<\/a>/g) || []).length !== 2) fail(p || "accueil", "pastille Civ'Art absente du menu");
     // Dès le haut de page : le logo et trois créations ; la sélection s'ouvre en version courte, avec un bouton pour la suite.
     const top = page("civart").split('id="services-h"')[0];
     if (!/class="st-logo"/.test(top) || (top.match(/\/images\/design\//g) || []).length < 3) fail("civart", "haut de page sans logo ou sans créations");
