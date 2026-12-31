@@ -7,7 +7,7 @@ export const profile = {
   name: "Cisse Vamourou",
   title: { fr: "Designer & créateur de produits digitaux", en: "Designer & creator of digital products" },
   email: "vamourou.ciisse@gmail.com",
-  // Deux numéros, chacun avec son libellé. Le premier (personnel) sert aux boutons de devis.
+  // Deux numéros, chacun avec son libellé. Celui de Civ'Art sert aux boutons de devis (choix du propriétaire, 2026-12-31).
   phones: [
     { number: "+2250777543648", display: "+225 07 77 54 36 48", label: { fr: "Personnel", en: "Personal" } },
     { number: "+2250710571670", display: "+225 07 10 57 16 70", label: { fr: "Civ'Art", en: "Civ'Art" } },
@@ -15,6 +15,7 @@ export const profile = {
   cv: "/cv/cv-cisse-vamourou.pdf",
   vcard: "/contact/cisse-vamourou.vcf",
   civart: "https://linktr.ee/civart.ci",
+  civartSocial: ["https://www.instagram.com/civart.ci/", "https://www.facebook.com/civart.ci", "https://www.tiktok.com/@civart.ci"],
   behance: "https://www.behance.net/essicouroumav",
   linkedin: "https://www.linkedin.com/in/cisse-vamourou-a5a689132/",
   photo: "/images/cisse-avatar.jpg",
@@ -22,8 +23,8 @@ export const profile = {
   timeZone: "Africa/Abidjan",
 };
 export const waLink = (phone) => `https://wa.me/${phone.number.slice(1)}`;
-// Numéro personnel : boutons « Devis gratuit » et « Envoyer sur WhatsApp » (comportement inchangé).
-profile.whatsapp = waLink(profile.phones[0]);
+// Numéro Civ'Art : tous les boutons de devis et de WhatsApp. Le numéro personnel garde l'appel et son lien libellé.
+profile.whatsapp = waLink(profile.phones[1]);
 profile.tel = `tel:${profile.phones[0].number}`;
 
 // Bande défilante sous le haut de l'accueil : les métiers, en boucle.

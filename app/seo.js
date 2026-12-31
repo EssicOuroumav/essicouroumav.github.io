@@ -20,19 +20,20 @@ const person = {
 export const homeJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
+    { "@type": "WebSite", name: profile.name, alternateName: "Civ'Art", url: `${SITE_URL}/` },
     person,
     {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#civart`,
       name: "Civ'Art",
-      description: "Studio créatif à Abidjan : identité visuelle, sites et applications, motion design.",
-      url: `${SITE_URL}/`,
+      description: "Civ'Art est un studio de design graphique, motion design et community management à Abidjan.",
+      url: `${SITE_URL}/civart/`,
       image: `${SITE_URL}/og.jpg`,
       founder: { "@id": `${SITE_URL}/#person` },
       telephone: profile.phones[1].number,
       areaServed: { "@type": "Country", name: "Côte d'Ivoire" },
       address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
-      sameAs: [profile.civart],
+      sameAs: [profile.civart, ...profile.civartSocial],
     },
   ],
 };

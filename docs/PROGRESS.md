@@ -206,3 +206,11 @@ Plan validé le 2026-10-30. Next.js 15.5 export statique → GitHub Pages, dép�
 - **Image de partage** : `public/og.jpg` en violet, police Poppins. Modèle `docs/design/og.html`, à refaire par `node scripts/og.mjs`. Le CV ne change pas.
 - Méthode : une capture d'écran prise pendant la preuve charge la machine et a fait échouer le contrôle des filtres ; il attend maintenant que la page soit active (5 s au plus). Pour des dates en français dans Chrome sur Mac, le lancer avec `-AppleLanguages "(fr)"`.
 - Captures : `docs/captures/blanc-et-cartes/`.
+
+## Lot seo-civart (31/12/2026) : le studio Civ'Art dans le portfolio
+
+- Nouvelles pages `/civart/` et `/civart/<service>/` (logo, réseaux sociaux, vidéo, site web), FR et EN, dans `app/civart.js` : services, exemples réels, questions, données structurées. But : que Google et les assistants trouvent Civ'Art, presque absent du site jusque-là.
+- **Aucun prix publié** (choix du propriétaire : frein possible) ; un test le vérifie.
+- Boutons de devis et WhatsApp de tout le site : numéro Civ'Art au lieu du numéro personnel. L'appel et le lien « Personnel » restent.
+- Lien « Services » dans le menu et le pied de page. Textes et titre de l'accueil inchangés.
+- Pas de fichier `llms.txt` ni de balise spéciale IA : Google dit ne pas les utiliser (guide « generative AI features », lu le 31/12/2026).

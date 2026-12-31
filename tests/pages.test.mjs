@@ -212,7 +212,7 @@ const tests = {
     const cards = [...sec.matchAll(/<article[\s\S]*?<\/article>/g)].map((m) => m[0]);
     if (cards.length !== 3) fail("t6", `3 offres attendues, ${cards.length} trouvées`);
     ["La marque", "Le produit", "Le mouvement"].forEach((title, i) => {
-      const href = ((cards[i] || "").match(/href="(https:\/\/wa\.me\/2250777543648\?text=[^"]+)"/) || [])[1];
+      const href = ((cards[i] || "").match(/href="(https:\/\/wa\.me\/2250710571670\?text=[^"]+)"/) || [])[1];
       if (!href) return fail("t6", `offre « ${title} » : bouton de devis WhatsApp absent`);
       const msg = decodeURIComponent(href.split("text=")[1].replace(/&amp;/g, "&"));
       if (!msg.includes(title)) fail("t6", `offre « ${title} » : le message prérempli ne nomme pas l'offre (${msg})`);
@@ -391,10 +391,10 @@ const tests = {
     // JSON-LD
     const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("");
     if (!ld.includes(`+${PERSO}`) || !ld.includes(`+${CIV}`) || !ld.includes(MAIL)) fail("t12", "JSON-LD de l'accueil : e-mail et deux numéros attendus");
-    // Boutons de devis : numéro personnel inchangé
+    // Boutons de devis : numéro Civ'Art (choix du propriétaire, 2026-12-31)
     for (const cls of ["nx-quote-mobile", "nx-quote", "offer-quote", "btn yellow"]) {
       const m = home.match(new RegExp(`<a class="${cls}" href="([^"]+)"`));
-      if (!m || !m[1].startsWith(`https://wa.me/${PERSO}?text=`)) fail("t12", `bouton ${cls} : numéro personnel attendu`);
+      if (!m || !m[1].startsWith(`https://wa.me/${CIV}?text=`)) fail("t12", `bouton ${cls} : numéro Civ'Art attendu`);
     }
     // Journal
     const log = readFileSync("docs/PROGRESS.md", "utf8");
@@ -404,9 +404,43 @@ const tests = {
     const check = readFileSync("scripts/check.mjs", "utf8");
     if (!/profile\.phones/.test(check) || !/profile\.email/.test(check)) fail("t12", "scripts/check.mjs doit refuser tout e-mail ou numéro autre que ceux de profile");
   },
+  // Lot seo-civart (2026-12-31) : page du studio, pages de services, questions, aucun prix publié.
+  async civart() {
+    const { services, faq, studio } = await import("../app/civart.js");
+    const { SITE_URL } = dataMod;
+    const text = (h) => h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+    const norm = (x) => x.replace(/\s+/g, " ");
+    const sm = readFileSync(join(OUT, "sitemap.xml"), "utf8");
+    const titles = new Set();
+    for (const p of ["civart", ...services.map((s) => `civart/${s.slug}`)]) {
+      const html = page(p);
+      if (!html) { fail("civart", `page absente : /${p}/`); continue; }
+      const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+      const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+      if (!/Civ(&#x27;|')Art/.test(title) || !/Abidjan/.test(title)) fail("civart", `/${p}/ : titre sans Civ'Art ou Abidjan (${title})`);
+      if (titles.has(title)) fail("civart", `/${p}/ : titre en double`);
+      titles.add(title);
+      const len = desc.replace(/&#x27;/g, "'").length;
+      if (len < 110 || len > 175) fail("civart", `/${p}/ : description de ${len} caractères`);
+      if ((html.match(/<h1/g) || []).length !== 1) fail("civart", `/${p}/ : un seul h1 attendu`);
+      if (!html.includes(`rel="canonical" href="${SITE_URL}/${p}/"`)) fail("civart", `/${p}/ : adresse canonique`);
+      if (!sm.includes(`<loc>${SITE_URL}/${p}/</loc>`)) fail("civart", `/${p}/ absente du sitemap`);
+      if (/FCFA|XOF|priceSpecification/.test(html)) fail("civart", `/${p}/ : un prix est publié`);
+      if (/wa\.me\/2250777543648\?text/.test(html)) fail("civart", `/${p}/ : bouton de devis vers le numéro personnel`);
+    }
+    const studioText = text(page("civart"));
+    if (!studioText.includes(studio.identity.fr)) fail("civart", "phrase d'identité absente");
+    for (const [q, a] of faq) if (!studioText.includes(norm(q.fr)) || !studioText.includes(norm(a.fr))) fail("civart", `question absente : ${q.fr}`);
+    for (const s of services) {
+      const tx = text(page(`civart/${s.slug}`));
+      for (const [n, d] of s.items) if (!tx.includes(n.fr) || !tx.includes(norm(d.fr))) fail("civart", `${s.slug} : prestation absente (${n.fr})`);
+      if (!page("civart").includes(`href="/civart/${s.slug}/"`)) fail("civart", `lien vers ${s.slug} absent`);
+    }
+    if (!page("").includes('href="/civart/"')) fail("civart", "accueil sans lien vers /civart/");
+  },
 };
 
-for (const [id, run] of Object.entries(tests)) if (!only || only === id) run();
+for (const [id, run] of Object.entries(tests)) if (!only || only === id) await run();
 
 if (errors.length) {
   console.error(`Pages : ${errors.length} problème(s)\n- ${errors.join("\n- ")}`);

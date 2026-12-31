@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { dict } from "../app/dict.js";
 import * as data from "../app/data.js";
 import * as stories from "../app/stories.js";
+import * as civart from "../app/civart.js";
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -32,6 +33,7 @@ function walk(v, path) {
   }
 }
 walk(data, "data");
+walk(civart, "civart");
 
 // Chaque image référencée par le contenu existe.
 const refs = JSON.stringify(data).match(/\/(images|videos)\/[^"]+/g) || [];
