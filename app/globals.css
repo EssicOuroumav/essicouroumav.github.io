@@ -3901,6 +3901,54 @@ main {
   min-height: 100%;
 }
 
+/* Vidéos de clients : la première en grand, les six autres autour. */
+.st-films {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-films li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.st-film {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.st-film video {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.st-film-t {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px 14px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.st-film-t span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .dg-more {
   display: flex;
   justify-content: center;
@@ -4025,6 +4073,15 @@ main {
 
   .st-services {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .st-films {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .st-films li:first-child {
+    grid-row: auto;
   }
 
   .st-items li {

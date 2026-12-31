@@ -1,11 +1,11 @@
 "use client";
 import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { profile, projects } from "../data";
-import { faq, packs, serviceBySlug, services, studio } from "../civart";
+import { faq, films, packs, serviceBySlug, services, studio } from "../civart";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
-import { BrandIcon } from "./ui";
-import { GlassCard } from "./ProjectCard";
+import { BrandIcon, LoopVideo } from "./ui";
+import { GlassCard, projectTarget } from "./ProjectCard";
 import DesignGallery from "./DesignGallery";
 import { designCategories } from "../designs";
 
@@ -73,6 +73,28 @@ function ServiceLinks({ list }) {
   );
 }
 
+function Films() {
+  const { tr } = useLang();
+  return (
+    <section className="sec st-block" id="videos" aria-labelledby="films-h">
+      <h2 id="films-h">{tr(studio.filmsH)}</h2>
+      <ul className="st-films">
+        {films.map((k) => projects.find((p) => p.key === k)).map((p) => (
+          <li key={p.key}>
+            <a className="st-film" {...projectTarget(p)} data-cursor="view">
+              <LoopVideo src={withBase(p.video)} poster={withBase(p.poster)} hoverTarget=".st-film" />
+              <span className="st-film-t">
+                <strong>{tr(p.title)}</strong>
+                <span>{tr(p.client)}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function StudioPage() {
   const { tr } = useLang();
   return (
@@ -105,6 +127,7 @@ export function StudioPage() {
         <h2 id="services-h">{tr(studio.servicesH)}</h2>
         <ServiceLinks list={services} />
       </section>
+      <Films />
       <DesignGallery />
       <section className="sec st-block" aria-labelledby="packs-h">
         <h2 id="packs-h">{tr(studio.packsH)}</h2>
