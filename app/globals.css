@@ -3486,6 +3486,31 @@ main {
   background: var(--surface-2);
 }
 
+/* Civ'Art : pastille violette et texte blanc, pour repérer le studio d'un coup d'œil. */
+.top-nav .nav-civart,
+.menu-panel .nav-civart {
+  background: var(--accent-strong);
+  color: #fff;
+  font-weight: 700;
+}
+
+.top-nav .nav-civart {
+  margin: 0 8px;
+}
+
+.menu-panel .nav-civart {
+  width: fit-content;
+  margin: 4px 0;
+  padding: 10px 22px;
+  border-radius: 999px;
+}
+
+.top-nav .nav-civart:hover,
+.menu-panel .nav-civart:hover,
+.menu-panel .nav-civart:focus-visible {
+  background: var(--accent);
+}
+
 .top .top-right {
   display: flex;
   align-items: center;

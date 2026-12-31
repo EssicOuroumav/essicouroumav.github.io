@@ -58,7 +58,7 @@ function MobileMenu() {
         <ul>
           {links.map((href, i) => (
             <li key={href}>
-              <a href={withBase(i === 0 ? "/" : href)} onClick={() => setOpen(false)}>
+              <a className={i === 2 ? "nav-civart" : undefined} href={withBase(i === 0 ? "/" : href)} onClick={() => setOpen(false)}>
                 {t.nav[i]}
               </a>
             </li>
@@ -91,7 +91,7 @@ export default function Header() {
         </a>
         <nav className="top-nav" aria-label={t.menuLabel}>
           {links.slice(0, 4).map((href, i) => (
-            <a key={href} className="top-link" href={withBase(i === 0 ? "/" : href)}>
+            <a key={href} className={i === 2 ? "top-link nav-civart" : "top-link"} href={withBase(i === 0 ? "/" : href)}>
               {t.nav[i]}
             </a>
           ))}
