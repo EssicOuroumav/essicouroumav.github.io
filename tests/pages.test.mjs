@@ -439,6 +439,10 @@ const tests = {
     if (!/<meta name="google-site-verification" content="[\w-]{20,}"/.test(page(""))) fail("civart", "balise Search Console absente de l'accueil");
     // Galerie design dans la page Civ'Art, plus d'onglet « Design » ; l'ancienne adresse redirige.
     if (!/id="realisations"/.test(page("civart")) || !/class="dg-card"/.test(page("civart"))) fail("civart", "galerie design absente de /civart/");
+    // Dès le haut de page : le logo et trois créations ; la sélection s'ouvre en version courte, avec un bouton pour la suite.
+    const top = page("civart").split('id="services-h"')[0];
+    if (!/class="st-logo"/.test(top) || (top.match(/\/images\/design\//g) || []).length < 3) fail("civart", "haut de page sans logo ou sans créations");
+    if (!/Voir toute la sélection \(49 visuels\)/.test(page("civart"))) fail("civart", "bouton pour voir toute la sélection absent");
     for (const p of ["", "projets", "civart"]) if (/href="\/design-graphique\//.test(page(p))) fail("civart", `/${p} : lien vers l'ancienne page Design`);
     if (sm.includes("/design-graphique/")) fail("civart", "ancienne page Design encore dans le sitemap");
     const old = page("design-graphique");
