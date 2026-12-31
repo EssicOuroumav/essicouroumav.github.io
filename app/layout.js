@@ -26,6 +26,8 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: `${SITE_URL}/` },
+  // Preuve de propriété pour Google Search Console (compte Civ'Art) : valeur publique, à ne pas retirer.
+  verification: { google: "79jX2tz5M6YmDmX9qe-HghwXx51fcnZXw1ricPYCNJQ" },
   openGraph: {
     type: "website",
     url: `${SITE_URL}/`,

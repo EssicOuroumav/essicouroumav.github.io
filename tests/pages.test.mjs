@@ -436,6 +436,7 @@ const tests = {
       for (const [n, d] of s.items) if (!tx.includes(n.fr) || !tx.includes(norm(d.fr))) fail("civart", `${s.slug} : prestation absente (${n.fr})`);
       if (!page("civart").includes(`href="/civart/${s.slug}/"`)) fail("civart", `lien vers ${s.slug} absent`);
     }
+    if (!/<meta name="google-site-verification" content="[\w-]{20,}"/.test(page(""))) fail("civart", "balise Search Console absente de l'accueil");
     if (!page("").includes('href="/civart/"')) fail("civart", "accueil sans lien vers /civart/");
   },
 };
