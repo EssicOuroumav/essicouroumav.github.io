@@ -1,11 +1,16 @@
 "use client";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { profile, projects } from "../data";
 import { faq, packs, serviceBySlug, services, studio } from "../civart";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { BrandIcon } from "./ui";
 import { GlassCard } from "./ProjectCard";
+import DesignGallery from "./DesignGallery";
+import { designCategories } from "../designs";
+
+// Haut de page : trois créations de secteurs différents, prises dans la galerie.
+const heroShots = ["entreprises/12", "logos/33", "logos/20"].map((n) => designCategories.flatMap((c) => c.items).find((it) => it.src === `/images/design/${n}.webp`));
 
 function Quote({ subject }) {
   const { t, tr } = useLang();
@@ -72,14 +77,27 @@ export function StudioPage() {
   const { tr } = useLang();
   return (
     <>
-      <section className="sec projects-page">
-        <div className="pp-head">
-          <p className="kicker mono">{tr(studio.kicker)}</p>
+      <section className="sec projects-page st-hero">
+        <div className="st-hero-head">
+          <p className="kicker mono">
+            <img className="st-logo" src={withBase("/images/civart-logo.jpg")} alt="Logo Civ'Art" width="160" height="160" />
+            {tr(studio.kicker)}
+          </p>
           <h1 className="pp-title">{tr(studio.h1)}</h1>
           <p className="sec-intro st-identity">{tr(studio.identity)}</p>
+        </div>
+        <div className="st-shots">
+          {heroShots.map((it) => (
+            <img key={it.src} src={withBase(it.src)} alt={`${tr(it.title)} · ${tr(it.client)}`} width={it.w} height={it.h} />
+          ))}
+        </div>
+        <div className="st-hero-body">
           <p className="sec-intro">{tr(studio.intro)}</p>
           <p className="st-cta">
             <Quote subject={studio.allSubject} />
+            <a className="btn line" href="#realisations">
+              {tr(studio.works)} <ArrowDown size={18} aria-hidden="true" />
+            </a>
           </p>
         </div>
       </section>
@@ -87,6 +105,7 @@ export function StudioPage() {
         <h2 id="services-h">{tr(studio.servicesH)}</h2>
         <ServiceLinks list={services} />
       </section>
+      <DesignGallery />
       <section className="sec st-block" aria-labelledby="packs-h">
         <h2 id="packs-h">{tr(studio.packsH)}</h2>
         <Items rows={packs} />

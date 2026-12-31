@@ -17,12 +17,17 @@ const name = (c) => (typeof c === "string" ? c : c.fr);
 const byFormat = (items) =>
   FORMATS.map((f) => [f, items.filter((it) => FAMILY[it.f] === f).sort((a, b) => name(a.client).localeCompare(name(b.client)))]).filter(([, list]) => list.length);
 
-// Galerie « Design graphique » : une section par catégorie, puis un bloc par format,
+// Aperçu de la sélection : par format, au plus trois visuels, de clients différents.
+const PER_FORMAT = 3;
+const preview = byFormat(best.items).flatMap(([, list]) => list.filter((it, i) => list.findIndex((x) => name(x.client) === name(it.client)) === i).slice(0, PER_FORMAT));
+
+// Galerie « Design graphique », dans la page Civ'Art : une section par catégorie, puis un bloc par format,
 // chaque visuel avec son titre, son client et sa nature. Vue agrandie au clic.
 // Aucun lien externe : les visuels sont servis par le site lui-même.
 export default function DesignGallery() {
   const { t, tr } = useLang();
   const [filter, setFilter] = useState("best");
+  const [more, setMore] = useState(false);
   const [open, setOpen] = useState(-1);
   const opener = useRef(null);
   const box = useRef(null);
@@ -30,7 +35,9 @@ export default function DesignGallery() {
   useEffect(() => {
     const fromHash = () => {
       const h = window.location.hash.replace("#", "");
-      if (designCategories.some((c) => c.key === h)) setFilter(h);
+      if (!designCategories.some((c) => c.key === h)) return;
+      setFilter(h);
+      document.getElementById("realisations")?.scrollIntoView();
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
@@ -42,7 +49,8 @@ export default function DesignGallery() {
     return filter === "all" ? designCategories : designCategories.filter((c) => c.key === filter);
   }, [filter, t]);
   // Ordre d'affichage à plat (catégorie, puis format) pour naviguer dans la vue agrandie.
-  const flat = useMemo(() => cats.flatMap((c) => byFormat(c.items).flatMap(([, list]) => list)), [cats]);
+  const short = filter === "best" && !more;
+  const flat = useMemo(() => cats.flatMap((c) => byFormat(short ? preview : c.items).flatMap(([, list]) => list)), [cats, short]);
   const indexOf = new Map(flat.map((it, i) => [it.src, i]));
 
   // À la fermeture, le clavier revient sur la vignette d'où l'on vient.
@@ -78,13 +86,13 @@ export default function DesignGallery() {
   const label = (it) => `${tr(it.title)} · ${tr(it.client)}`;
 
   return (
-    <section className="sec projects-page">
+    <section className="sec st-block" id="realisations" aria-labelledby="realisations-h">
       <div className="pp-head">
         <p className="kicker mono">
           <span>({String(total).padStart(2, "0")})</span>
           {t.designKicker}
         </p>
-        <h1 className="pp-title">{t.designH}</h1>
+        <h2 id="realisations-h">{t.designH}</h2>
         <p className="sec-intro">{t.designIntro}</p>
       </div>
       <div className="filters dg-filters" role="group" aria-label={t.designFilters}>
@@ -104,7 +112,7 @@ export default function DesignGallery() {
       {cats.map((c) => (
         <section key={c.key} className="dg-cat" aria-labelledby={`dg-${c.key}`}>
           <header className="dg-cat-head">
-            <h2 id={`dg-${c.key}`}>{tr(c.label)}</h2>
+            <h3 id={`dg-${c.key}`}>{tr(c.label)}</h3>
             <p>
               <span className="mono">
                 {c.items.length} {t.designVisuals}
@@ -112,10 +120,10 @@ export default function DesignGallery() {
               {tr(c.desc)}
             </p>
           </header>
-          {byFormat(c.items).map(([f, list]) => (
+          {byFormat(short ? preview : c.items).map(([f, list]) => (
             <div key={f} className="dg-fmt">
               <p className="dg-fmt-label mono">
-                {t.designFormats[f]} <span>{list.length}</span>
+                {t.designFormats[f]} {!short && <span>{list.length}</span>}
               </p>
               <ul className={`dg-grid dg-${f}`}>
                 {list.map((it) => (
@@ -139,6 +147,14 @@ export default function DesignGallery() {
           ))}
         </section>
       ))}
+
+      {short && (
+        <p className="dg-more">
+          <button type="button" className="btn line" onClick={() => setMore(true)}>
+            {t.designMore.replace("{n}", best.items.length)}
+          </button>
+        </p>
+      )}
 
       {cur && (
         <div ref={box} className="dg-box" role="dialog" aria-modal="true" aria-label={label(cur)} onClick={close}>

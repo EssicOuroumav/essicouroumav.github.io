@@ -6,7 +6,7 @@ import { readFile, stat, mkdtemp, rm } from "node:fs/promises";
 import { join, extname } from "node:path";
 import { tmpdir } from "node:os";
 import { spawn } from "node:child_process";
-import { contrastReport, outside, revealAll } from "./navigateur.mjs";
+import { contrastReport, missingStyles, outside, revealAll } from "./navigateur.mjs";
 
 const OUT = "out";
 const only = process.argv[2];
@@ -88,10 +88,18 @@ async function launch() {
 
 async function open(b, url, width, height = 900) {
   await b.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
-  const loaded = b.once("Page.loadEventFired");
-  await b.send("Page.navigate", { url });
-  await loaded;
-  await new Promise((r) => setTimeout(r, 400));
+  // Style non reçu : un seul nouvel essai, puis échec clair (voir navigateur.mjs).
+  let lost;
+  for (let i = 0; i < 2; i++) {
+    const loaded = b.once("Page.loadEventFired");
+    await b.send("Page.navigate", { url });
+    await loaded;
+    await new Promise((r) => setTimeout(r, 400));
+    lost = await evaluate(b, missingStyles);
+    if (!lost.length) return;
+    console.error(`${url} : style non reçu (${lost.join(", ")})`);
+  }
+  throw new Error(`${url} : feuille de style absente`);
 }
 
 async function evaluate(b, fn) {
@@ -178,7 +186,7 @@ const tests = {
 tests.t11 = async (b, base) => {
   const { readdir } = await import("node:fs/promises");
   const slug = (await readdir(join(OUT, "projets"), { withFileTypes: true })).find((d) => d.isDirectory()).name;
-  const pages = ["/", "/projets/", `/projets/${slug}/`, "/design-graphique/", "/mentions-legales/"];
+  const pages = ["/", "/projets/", `/projets/${slug}/`, "/civart/", "/mentions-legales/"];
   for (const scheme of ["light", "dark"]) {
     await b.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: scheme }, { name: "prefers-reduced-motion", value: "reduce" }] });
     for (const w of [375, 1280]) {

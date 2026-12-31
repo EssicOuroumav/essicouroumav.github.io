@@ -1,7 +1,7 @@
 // Textes de l'interface. Les deux langues doivent avoir exactement les mêmes clés (vérifié par scripts/check.mjs).
 export const dict = {
   fr: {
-    nav: ["Accueil", "Projets", "Design", "Services", "Parcours", "Contact"],
+    nav: ["Accueil", "Projets", "Civ'Art", "Parcours", "Contact"],
     menuLabel: "Navigation principale",
     menuOpen: "Ouvrir le menu",
     menuClose: "Fermer le menu",
@@ -93,7 +93,7 @@ export const dict = {
     designIntro: "Flyers, affiches, carrousels, kakémonos, identités visuelles et supports imprimés réalisés pour des cliniques, des ONG, des entreprises et des restaurants.",
     designAll: "Tout",
     designBest: "Sélection",
-    designBestDesc: "Une sélection de mes visuels, toutes catégories confondues.",
+    designBestDesc: "Une sélection de nos visuels, toutes catégories confondues.",
     caseGallery: "Le projet en images",
     impactTitle: "L'action de l'ONG en chiffres",
     impactNote: "Chiffres publiés par l'ONG AICHA. Ces résultats sont ceux de ses équipes ; j'accompagne leur communication.",
@@ -109,6 +109,7 @@ export const dict = {
     designCta: "Voir la galerie design graphique",
     designCtaSub: "Flyers, affiches, logos et supports imprimés",
     designVisuals: "visuels",
+    designMore: "Voir toute la sélection ({n} visuels)",
     designFormats: { portrait: "Formats verticaux · affiches et flyers", square: "Formats carrés · publications", landscape: "Formats horizontaux · bannières et mises en situation", tall: "Grand format vertical" },
     designKinds: { flyer: "Affiche", banner: "Bannière", mockup: "Mise en situation", menu: "Menu", merch: "Textile", logo: "Logo", brand: "Identité visuelle", slide: "Carrousel", rollup: "Kakémono", photocall: "Photocall", cover: "Couverture" },
     backProjects: "Tous les projets",
@@ -126,7 +127,7 @@ export const dict = {
     next: "Projet suivant",
   },
   en: {
-    nav: ["Home", "Work", "Design", "Services", "Journey", "Contact"],
+    nav: ["Home", "Work", "Civ'Art", "Journey", "Contact"],
     menuLabel: "Main navigation",
     menuOpen: "Open menu",
     menuClose: "Close menu",
@@ -218,7 +219,7 @@ export const dict = {
     designIntro: "Flyers, posters, carousels, roll-up banners, visual identities and print materials made for clinics, NGOs, companies and restaurants.",
     designAll: "All",
     designBest: "Selection",
-    designBestDesc: "A selection of my visuals across all categories.",
+    designBestDesc: "A selection of our visuals across all categories.",
     caseGallery: "The project in pictures",
     impactTitle: "The NGO's work in figures",
     impactNote: "Figures published by ONG AICHA. These results belong to its teams; I support their communication.",
@@ -234,6 +235,7 @@ export const dict = {
     designCta: "See the graphic design gallery",
     designCtaSub: "Flyers, posters, logos and print materials",
     designVisuals: "visuals",
+    designMore: "See the full selection ({n} visuals)",
     designFormats: { portrait: "Vertical formats · posters and flyers", square: "Square formats · social posts", landscape: "Horizontal formats · banners and mockups", tall: "Tall format" },
     designKinds: { flyer: "Poster", banner: "Banner", mockup: "Mockup", menu: "Menu", merch: "Apparel", logo: "Logo", brand: "Brand identity", slide: "Carousel", rollup: "Roll-up", photocall: "Photo wall", cover: "Cover" },
     backProjects: "All projects",

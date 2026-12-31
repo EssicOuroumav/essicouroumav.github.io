@@ -6,7 +6,7 @@ import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { LangSwitch, LiveClock, ThemeToggle } from "./ui";
 
-const links = ["/#top", "/projets/", "/design-graphique/", "/civart/", "/#journey", "/#contact"];
+const links = ["/#top", "/projets/", "/civart/", "/#journey", "/#contact"];
 
 // Barre du haut : une seule pastille (nom, onglets, langue, thème, contact).
 // Menu des petits écrans (sous 900 px) : bouton qui ouvre un panneau avec tous les liens.
@@ -90,7 +90,7 @@ export default function Header() {
           </span>
         </a>
         <nav className="top-nav" aria-label={t.menuLabel}>
-          {links.slice(0, 5).map((href, i) => (
+          {links.slice(0, 4).map((href, i) => (
             <a key={href} className="top-link" href={withBase(i === 0 ? "/" : href)}>
               {t.nav[i]}
             </a>
@@ -102,7 +102,7 @@ export default function Header() {
           </span>
           <LangSwitch />
           <ThemeToggle />
-          <a className="top-cta" href={withBase(links[5])}>
+          <a className="top-cta" href={withBase(links[4])}>
             {t.contactCta}
           </a>
           <MobileMenu />
