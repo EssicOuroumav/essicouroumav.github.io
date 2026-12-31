@@ -51,7 +51,7 @@ const rule = (sheet, sel) => {
 
 const tests = {
   t1() {
-    const pages = ["", "projets", "design-graphique", "projets/gescom"];
+    const pages = ["", "projets", "civart", "projets/gescom"];
     for (const p of pages) {
       const html = page(p);
       if (!html) {
@@ -74,7 +74,7 @@ const tests = {
         fail("t1", `/${p} : panneau #${ctl[1]} absent`);
         continue;
       }
-      for (const href of ['href="/"', 'href="/projets/"', 'href="/design-graphique/"', 'href="/#journey"', 'href="/#contact"', "linktr.ee/civart.ci"]) {
+      for (const href of ['href="/"', 'href="/projets/"', 'href="/civart/"', 'href="/#journey"', 'href="/#contact"', "linktr.ee/civart.ci"]) {
         if (!panel[1].includes(href)) fail("t1", `/${p} : lien ${href} absent du panneau`);
       }
     }
@@ -94,7 +94,7 @@ const tests = {
       // Avant le portrait dans le HTML, donc au-dessus sur mobile.
       if (home.indexOf("nx-quote-mobile") > home.indexOf("nx-portrait")) fail("t2", "le lien du premier écran doit précéder le portrait");
     }
-    for (const p of ["projets", "projets/markodience", "design-graphique", ""]) {
+    for (const p of ["projets", "projets/markodience", "civart", ""]) {
       const html = page(p);
       const fl = html.match(/<a[^>]*class="[^"]*\bwa-float\b[^"]*"[^>]*>/);
       if (!fl) {
@@ -437,6 +437,12 @@ const tests = {
       if (!page("civart").includes(`href="/civart/${s.slug}/"`)) fail("civart", `lien vers ${s.slug} absent`);
     }
     if (!/<meta name="google-site-verification" content="[\w-]{20,}"/.test(page(""))) fail("civart", "balise Search Console absente de l'accueil");
+    // Galerie design dans la page Civ'Art, plus d'onglet « Design » ; l'ancienne adresse redirige.
+    if (!/id="realisations"/.test(page("civart")) || !/class="dg-card"/.test(page("civart"))) fail("civart", "galerie design absente de /civart/");
+    for (const p of ["", "projets", "civart"]) if (/href="\/design-graphique\//.test(page(p))) fail("civart", `/${p} : lien vers l'ancienne page Design`);
+    if (sm.includes("/design-graphique/")) fail("civart", "ancienne page Design encore dans le sitemap");
+    const old = page("design-graphique");
+    if (!/location\.replace\("\/civart\/"/.test(old) || !/url=\/civart\/#realisations/.test(old)) fail("civart", "/design-graphique/ ne redirige pas vers /civart/");
     // Menu et pied de page : la marque « Civ'Art », et non « Services » (choix du propriétaire, 31/12/2026).
     const named = [...page("").matchAll(/<a[^>]*href="\/civart\/"[^>]*>(.*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").trim());
     if (named.filter((x) => x === "Civ'Art").length < 2 || named.some((x) => /^Services/.test(x))) fail("civart", `liens vers /civart/ mal nommés : ${named.join(" | ")}`);

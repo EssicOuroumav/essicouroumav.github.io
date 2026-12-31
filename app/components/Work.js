@@ -43,7 +43,7 @@ export function ProjectsGrid() {
         <h1 className="pp-title">{t.workH}</h1>
         <p className="sec-intro">{t.projectsIntro}</p>
       </div>
-      <a className="dg-cta" href={withBase("/design-graphique/")} data-cursor="view">
+      <a className="dg-cta" href={withBase("/civart/#realisations")} data-cursor="view">
         <span className="dg-cta-pics" aria-hidden="true">
           {designPreview.map((src) => (
             <img key={src} src={withBase(src)} alt="" width="160" height="200" loading="lazy" />

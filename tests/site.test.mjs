@@ -53,7 +53,7 @@ const flatCards = () =>
 const BG = { light: "rgb(255, 255, 255)", dark: "rgb(22, 17, 42)" };
 const colours = async (b, scheme) => {
   await b.media(scheme);
-  for (const p of ["/", "/projets/", "/projets/gescom/", "/design-graphique/", "/mentions-legales/", "/404.html"]) {
+  for (const p of ["/", "/projets/", "/projets/gescom/", "/civart/", "/mentions-legales/", "/404.html"]) {
     await b.open(p, 1440);
     for (const w of [1440, 390]) {
       // Animations réduites : tout est affiché sans défiler (vérifié par a5).
@@ -285,7 +285,7 @@ const tests = {
       // Légendes des images, avec les crédits photo
       for (const g of study?.gallery || []) if (typeof g !== "string" && !plain.includes(`<span>${g.title.fr}</span>`)) fail("a8", `projets/${p.key} : légende absente (${g.title.fr})`);
     }
-    await b.open("/design-graphique/", 390);
+    await b.open("/civart/", 390);
     const g = await b.evaluate(async () => {
       [...document.querySelectorAll(".filters button")].at(-1).click();
       await new Promise((ok) => setTimeout(ok, 200));
@@ -303,7 +303,7 @@ const tests = {
     if (g.n !== 122) fail("a8", `galerie : ${g.n} visuels au lieu de 122`);
     if (g.mtn !== MTN) fail("a8", `affiches MTN avec mention d'exercice : ${g.mtn} au lieu de ${MTN}`);
     // Rien ne dépasse de l'écran, à quatre largeurs
-    for (const p of ["/projets/", "/projets/gescom/", "/projets/obraise/", "/projets/novembre-bleu/", "/design-graphique/", "/mentions-legales/", "/404.html"]) {
+    for (const p of ["/projets/", "/projets/gescom/", "/projets/obraise/", "/projets/novembre-bleu/", "/civart/", "/mentions-legales/", "/404.html"]) {
       await b.open(p, 1440);
       for (const w of [360, 390, 768, 1440]) {
         await b.resize(w);
@@ -434,7 +434,7 @@ const tests = {
     const now = read("docs/PROGRESS.md").split("## Lot « blanc-et-cartes »")[1] || "";
     for (const w of ["#ffffff", "36 px", "Prospects", "données d'exemple", "og.jpg"]) if (!now.includes(w)) fail("a9", `journal : « ${w} » absent de la section blanc-et-cartes`);
     b.logs.length = 0;
-    for (const w of [1440, 390]) for (const p of ["/", "/projets/", "/projets/markodience/", "/design-graphique/"]) {
+    for (const w of [1440, 390]) for (const p of ["/", "/projets/", "/projets/markodience/", "/civart/"]) {
       await b.open(p, w);
       await b.evaluate(revealAll);
     }

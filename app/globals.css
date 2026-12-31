@@ -2142,7 +2142,7 @@ main {
   border-bottom: 1px solid var(--line);
 }
 
-.dg-cat-head h2 {
+.dg-cat-head h3 {
   margin: 0;
   font-size: clamp(26px, 3vw, 38px);
   font-weight: 800;
@@ -3855,7 +3855,8 @@ main {
   margin: 26px 0 0;
 }
 
-.st-block > h2 {
+.st-block > h2,
+.st-block > .pp-head h2 {
   margin: 0 0 28px;
   font-size: clamp(28px, 4vw, 44px);
   line-height: 1.1;

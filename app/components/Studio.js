@@ -1,11 +1,12 @@
 "use client";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { profile, projects } from "../data";
 import { faq, packs, serviceBySlug, services, studio } from "../civart";
 import { useLang } from "../i18n";
 import { withBase } from "../base";
 import { BrandIcon } from "./ui";
 import { GlassCard } from "./ProjectCard";
+import DesignGallery from "./DesignGallery";
 
 function Quote({ subject }) {
   const { t, tr } = useLang();
@@ -80,6 +81,9 @@ export function StudioPage() {
           <p className="sec-intro">{tr(studio.intro)}</p>
           <p className="st-cta">
             <Quote subject={studio.allSubject} />
+            <a className="btn line" href="#realisations">
+              {tr(studio.works)} <ArrowDown size={18} aria-hidden="true" />
+            </a>
           </p>
         </div>
       </section>
@@ -92,6 +96,7 @@ export function StudioPage() {
         <Items rows={packs} />
       </section>
       <Faq list={faq} />
+      <DesignGallery />
     </>
   );
 }

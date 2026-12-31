@@ -1,28 +1,26 @@
-import Header from "../components/Header";
-import DesignGallery from "../components/DesignGallery";
-import { Contact, Footer } from "../components/Sections";
-import { Cursor, Motion, WhatsAppFloat } from "../components/ui";
+import { withBase } from "../base";
 import { SITE_URL } from "../data";
 
+// Ancienne adresse de la galerie, déjà partagée : elle mène à la page Civ'Art (choix du propriétaire, 31/12/2026).
+const target = withBase("/civart/");
+
 export const metadata = {
-  title: "Design graphique · Cisse Vamourou",
-  description: "Flyers, affiches, carrousels, kakémonos, logos et supports imprimés réalisés par Cisse Vamourou, designer graphique à Abidjan.",
-  alternates: { canonical: `${SITE_URL}/design-graphique/` },
+  title: "Design graphique · Civ'Art",
+  description: "La galerie de design graphique se trouve maintenant sur la page Civ'Art.",
+  alternates: { canonical: `${SITE_URL}/civart/` },
 };
 
 export default function Page() {
   return (
-    <>
-      <Motion />
-      <Cursor />
-      <Header />
-      <div className="page-band" aria-hidden="true" />
-      <main>
-        <DesignGallery />
-        <Contact />
-      </main>
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    <main className="sec">
+      {/* L'ancre est gardée : #carrousels ouvre toujours les carrousels. */}
+      <script dangerouslySetInnerHTML={{ __html: `location.replace(${JSON.stringify(target)}+(location.hash||"#realisations"))` }} />
+      <noscript>
+        <meta httpEquiv="refresh" content={`0; url=${target}#realisations`} />
+      </noscript>
+      <p>
+        <a href={`${target}#realisations`}>La galerie est maintenant sur la page Civ&apos;Art</a>
+      </p>
+    </main>
   );
 }

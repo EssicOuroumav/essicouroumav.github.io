@@ -49,7 +49,7 @@ export const offerCards = [
     p: { fr: "Un logo, une charte et vos supports imprimés, pour lancer votre activité ou renouveler votre image.", en: "A logo, guidelines and printed materials, to launch your business or renew your image." },
     img: "/images/projects/skill-design.jpg",
     shown: { fr: "Affiches : ONG AICHA, Congrès JID, P'KOS", en: "Posters: ONG AICHA, JID Congress, P'KOS" },
-    links: [["/design-graphique/", { fr: "Voir les visuels", en: "See the visuals" }], ["/projets/#brand", { fr: "Voir les identités", en: "See the identities" }]],
+    links: [["/civart/#realisations", { fr: "Voir les visuels", en: "See the visuals" }], ["/projets/#brand", { fr: "Voir les identités", en: "See the identities" }]],
   },
   {
     h: { fr: "Le produit", en: "The product" },
@@ -63,7 +63,7 @@ export const offerCards = [
     p: { fr: "Un film, un motion design ou une série de carrousels pour faire passer votre message.", en: "A film, a motion design piece or a carousel series to get your message across." },
     img: "/images/projects/skill-social.jpg",
     shown: { fr: "ONG AICHA : carrousel de sensibilisation", en: "ONG AICHA: awareness carousel" },
-    links: [["/projets/#motion", { fr: "Voir les vidéos", en: "See the videos" }], ["/design-graphique/#carrousels", { fr: "Voir les carrousels", en: "See the carousels" }]],
+    links: [["/projets/#motion", { fr: "Voir les vidéos", en: "See the videos" }], ["/civart/#carrousels", { fr: "Voir les carrousels", en: "See the carousels" }]],
   },
 ];
 

@@ -3,6 +3,7 @@
 import { SITE_URL, profile } from "./data.js";
 
 export const studio = {
+  works: { fr: "Voir les réalisations", en: "See our work" },
   h1: { fr: "Civ'Art, studio de design à Abidjan", en: "Civ'Art, design studio in Abidjan" },
   kicker: { fr: "Le studio", en: "The studio" },
   // Phrase d'identité : la même, mot pour mot, sur la fiche Google et les réseaux.

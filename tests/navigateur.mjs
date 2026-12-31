@@ -32,6 +32,9 @@ const within = (promise, ms, what) => {
   return Promise.race([promise, late]).finally(() => clearTimeout(timer));
 };
 
+// Feuilles de style demandées par la page mais non arrivées.
+export const missingStyles = () => [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => !l.sheet?.cssRules.length).map((l) => l.getAttribute("href"));
+
 export async function withBrowser(run) {
   if (!CHROME) throw new Error("Google Chrome introuvable (variable CHROME_PATH)");
   const server = await serve();
@@ -124,7 +127,7 @@ export async function withBrowser(run) {
         });
         if (!ready) throw new Error(`${path} : page inactive ou langue choisie non affichée`);
         await new Promise((r) => setTimeout(r, 300));
-        return this.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => !l.sheet?.cssRules.length).map((l) => l.getAttribute("href")));
+        return this.evaluate(missingStyles);
       },
       // Même page, autre largeur : sans la recharger.
       async resize(width, height = 900) {

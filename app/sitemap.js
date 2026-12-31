@@ -9,7 +9,6 @@ export default function sitemap() {
     { url: `${SITE_URL}/civart/`, changeFrequency: "monthly", priority: 0.9 },
     ...services.map((s) => ({ url: `${SITE_URL}/civart/${s.slug}/`, changeFrequency: "monthly", priority: 0.9 })),
     { url: `${SITE_URL}/projets/`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/design-graphique/`, changeFrequency: "monthly", priority: 0.8 },
     ...projects.map((p) => ({ url: `${SITE_URL}/projets/${p.key}/`, changeFrequency: "yearly", priority: 0.6 })),
     { url: `${SITE_URL}/mentions-legales/`, changeFrequency: "yearly", priority: 0.2 },
   ];
