@@ -3837,3 +3837,118 @@ main {
     font-size: 28px;
   }
 }
+
+/* Pages du studio Civ'Art : services et questions */
+.st-title {
+  max-width: 18ch;
+}
+
+.st-identity {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.st-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0 0;
+}
+
+.st-block > h2 {
+  margin: 0 0 28px;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.st-services,
+.st-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.st-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
+}
+
+.st-services a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+.st-services a:hover {
+  transform: translateY(-3px);
+}
+
+.st-services h3,
+.st-items h3,
+.st-faq h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.st-services p,
+.st-items p,
+.st-faq p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.st-services span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.st-services svg {
+  flex: none;
+}
+
+.st-items li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 8px 28px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.st-items h3 {
+  margin: 0;
+}
+
+.st-faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 30px 48px;
+}
+
+@media (max-width: 760px) {
+  .st-items li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .st-cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

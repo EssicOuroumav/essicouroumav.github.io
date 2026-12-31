@@ -1,0 +1,137 @@
+"use client";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { profile, projects } from "../data";
+import { faq, packs, serviceBySlug, services, studio } from "../civart";
+import { useLang } from "../i18n";
+import { withBase } from "../base";
+import { BrandIcon } from "./ui";
+import { GlassCard } from "./ProjectCard";
+
+function Quote({ subject }) {
+  const { t, tr } = useLang();
+  return (
+    <a className="btn dark" href={`${profile.whatsapp}?text=${encodeURIComponent(tr(studio.msg).replace("{s}", tr(subject)))}`} target="_blank" rel="noopener noreferrer">
+      <BrandIcon name="whatsapp" size={18} color="currentColor" /> {tr(studio.quote)}
+      <span className="sr-only"> {t.newTab}</span>
+    </a>
+  );
+}
+
+// Une ligne par prestation : nom et contenu.
+function Items({ rows }) {
+  const { tr } = useLang();
+  return (
+    <ul className="st-items">
+      {rows.map(([name, desc]) => (
+        <li key={name.fr}>
+          <h3>{tr(name)}</h3>
+          <p>{tr(desc)}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Faq({ list }) {
+  const { tr } = useLang();
+  return (
+    <section className="sec st-block" aria-labelledby="faq-h">
+      <h2 id="faq-h">{tr(studio.faqH)}</h2>
+      <div className="st-faq">
+        {list.map(([q, a]) => (
+          <div key={q.fr}>
+            <h3>{tr(q)}</h3>
+            <p>{tr(a)}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ServiceLinks({ list }) {
+  const { tr } = useLang();
+  return (
+    <ul className="st-services">
+      {list.map((s) => (
+        <li key={s.slug}>
+          <a href={withBase(`/civart/${s.slug}/`)}>
+            <h3>{tr(s.title)}</h3>
+            <p>{tr(s.ideal)}</p>
+            <span>
+              {tr(studio.see)} <ArrowRight size={18} aria-hidden="true" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function StudioPage() {
+  const { tr } = useLang();
+  return (
+    <>
+      <section className="sec projects-page">
+        <div className="pp-head">
+          <p className="kicker mono">{tr(studio.kicker)}</p>
+          <h1 className="pp-title">{tr(studio.h1)}</h1>
+          <p className="sec-intro st-identity">{tr(studio.identity)}</p>
+          <p className="sec-intro">{tr(studio.intro)}</p>
+          <p className="st-cta">
+            <Quote subject={studio.allSubject} />
+          </p>
+        </div>
+      </section>
+      <section className="sec st-block" aria-labelledby="services-h">
+        <h2 id="services-h">{tr(studio.servicesH)}</h2>
+        <ServiceLinks list={services} />
+      </section>
+      <section className="sec st-block" aria-labelledby="packs-h">
+        <h2 id="packs-h">{tr(studio.packsH)}</h2>
+        <Items rows={packs} />
+      </section>
+      <Faq list={faq} />
+    </>
+  );
+}
+
+export function ServicePage({ slug }) {
+  const { tr } = useLang();
+  const s = serviceBySlug(slug);
+  return (
+    <>
+      <section className="sec projects-page">
+        <div className="pp-head">
+          <p className="kicker mono">Civ&apos;Art</p>
+          <h1 className="pp-title st-title">{tr(s.h1)}</h1>
+          <p className="sec-intro">{tr(s.lead)}</p>
+          <p className="sec-intro">{tr(s.ideal)}</p>
+          <p className="st-cta">
+            <Quote subject={s.title} />
+            <a className="btn line" href={withBase("/civart/")}>
+              <ArrowLeft size={18} aria-hidden="true" /> {tr(studio.back)}
+            </a>
+          </p>
+        </div>
+      </section>
+      <section className="sec st-block" aria-labelledby="items-h">
+        <h2 id="items-h">{tr(studio.itemsH)}</h2>
+        <Items rows={s.items} />
+      </section>
+      <section className="sec st-block" aria-labelledby="ex-h">
+        <h2 id="ex-h">{tr(studio.examplesH)}</h2>
+        <div className="cards-grid">
+          {s.examples.map((k) => (
+            <GlassCard key={k} p={projects.find((p) => p.key === k)} />
+          ))}
+        </div>
+      </section>
+      <Faq list={s.faq} />
+      <section className="sec st-block" aria-labelledby="other-h">
+        <h2 id="other-h">{tr(studio.otherH)}</h2>
+        <ServiceLinks list={services.filter((x) => x !== s)} />
+      </section>
+    </>
+  );
+}
