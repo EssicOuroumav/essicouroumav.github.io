@@ -444,9 +444,12 @@ const tests = {
 
 // Un Chrome par groupe, trois à la fois : chaque groupe garde sa langue et son thème pour lui.
 const queue = Object.entries(tests).filter(([id]) => !only || id.replace("sombre", "") === only);
-await Promise.all([0, 1, 2].map(async () => {
+// Tous vont au bout, même si l'un échoue : sinon leurs Chrome resteraient ouverts et chargeraient l'ordinateur.
+const ends = await Promise.allSettled([0, 1, 2].map(async () => {
   for (let next = queue.shift(); next; next = queue.shift()) await withBrowser(next[1]);
 }));
+const broken = ends.find((e) => e.status === "rejected");
+if (broken) throw broken.reason;
 errors.sort();
 
 if (errors.length) {

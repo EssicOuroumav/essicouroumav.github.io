@@ -64,6 +64,9 @@ export async function withBrowser(run) {
     const pending = new Map();
     const waiting = [];
     const logs = [];
+    // Fichiers dont la connexion a été coupée (une réponse 404 n'en fait pas partie).
+    const urls = new Map();
+    const cuts = [];
     ws.addEventListener("message", (e) => {
       const m = JSON.parse(e.data);
       if (m.id) {
@@ -76,6 +79,8 @@ export async function withBrowser(run) {
       if (m.method === "Runtime.exceptionThrown") logs.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
       if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") logs.push(m.params.args.map((a) => a.value ?? a.description).join(" "));
       if (m.method === "Log.entryAdded" && m.params.entry.level === "error") logs.push(`${m.params.entry.text} ${m.params.entry.url || ""}`);
+      if (m.method === "Network.requestWillBeSent") urls.set(m.params.requestId, m.params.request.url);
+      if (m.method === "Network.loadingFailed" && m.params.type === "Script" && !m.params.canceled) cuts.push(`${urls.get(m.params.requestId)} ${m.params.errorText}`);
       for (let i = waiting.length - 1; i >= 0; i--) if (waiting[i].method === m.method) waiting.splice(i, 1)[0].ok();
     });
     const send = (method, params = {}) => {
@@ -85,7 +90,7 @@ export async function withBrowser(run) {
       });
       return within(Promise.race([answer, crashed]), 60000, method);
     };
-    await Promise.all([send("Page.enable"), send("Runtime.enable"), send("Log.enable")]);
+    await Promise.all([send("Page.enable"), send("Runtime.enable"), send("Log.enable"), send("Network.enable")]);
     // Navigateur toujours en français : le site suit la langue du visiteur, et le Chrome de GitHub est en anglais.
     const { userAgent } = await send("Browser.getVersion");
     await send("Emulation.setUserAgentOverride", { userAgent, acceptLanguage: "fr-FR,fr" });
@@ -97,22 +102,27 @@ export async function withBrowser(run) {
       send,
       media,
       async open(path, width, height = 900) {
-        // Feuille de style non reçue (coupure passagère) : une seule nouvelle tentative, puis échec clair.
-        // Sans cela, la page nue serait mesurée et donnerait des dizaines de faux défauts.
+        // Style ou script non reçu (coupure passagère) : une seule nouvelle tentative, puis échec clair.
+        // Sans cela, la page nue ou inactive serait mesurée et donnerait des dizaines de faux défauts.
+        // Une page inactive alors que tous ses fichiers sont arrivés est un vrai défaut : échec immédiat.
+        const before = logs.length;
         let lost = await this.load(path, width, height);
         if (lost.length) {
-          console.error(`${path} : style non reçu (${lost.join(", ")}), nouvel essai`);
+          console.error(`${path} : fichier non reçu (${lost.join(", ")}), nouvel essai`);
+          logs.length = before; // Erreurs de cette coupure seulement ; un vrai défaut revient au second essai.
           lost = await this.load(path, width, height);
         }
-        if (lost.length) throw new Error(`${path} : feuille de style absente (${lost.join(", ")})`);
+        if (lost.length) throw new Error(`${path} : fichier absent (${lost.join(", ")})`);
       },
-      // Ouvre la page et rend la liste des feuilles de style qui ne sont pas arrivées.
+      // Ouvre la page et rend la liste de ses fichiers (styles, scripts) qui ne sont pas arrivés.
       async load(path, width, height) {
         await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
         const loaded = new Promise((ok) => waiting.push({ method: "Page.loadEventFired", ok }));
         // Passage par une page vide : un simple changement d'ancre ne rechargerait pas la page.
         await send("Page.navigate", { url: "about:blank" });
         await within(loaded, 30000, "Page vide");
+        const first = logs.length;
+        cuts.length = 0;
         const again = new Promise((ok) => waiting.push({ method: "Page.loadEventFired", ok }));
         await send("Page.navigate", { url: base + path });
         await within(again, 30000, `Chargement de ${path}`);
@@ -125,7 +135,8 @@ export async function withBrowser(run) {
           for (let i = 0; i < 200 && !ok(); i++) await new Promise((r) => setTimeout(r, 50));
           return ok();
         });
-        if (!ready) throw new Error(`${path} : page inactive ou langue choisie non affichée`);
+        if (!ready && !cuts.length) throw new Error(`${path} : page inactive ou langue choisie non affichée ${logs.slice(first).join(" | ")}`);
+        if (!ready) return [...cuts];
         await new Promise((r) => setTimeout(r, 300));
         return this.evaluate(missingStyles);
       },

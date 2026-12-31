@@ -439,6 +439,10 @@ const tests = {
     if (!/<meta name="google-site-verification" content="[\w-]{20,}"/.test(page(""))) fail("civart", "balise Search Console absente de l'accueil");
     // Galerie design dans la page Civ'Art, plus d'onglet « Design » ; l'ancienne adresse redirige.
     if (!/id="realisations"/.test(page("civart")) || !/class="dg-card"/.test(page("civart"))) fail("civart", "galerie design absente de /civart/");
+    // Vidéos : les sept films de clients, sans les essais personnels, chacun relié à sa page de projet.
+    const films = page("civart").split('id="videos"')[1]?.split("</section>")[0] || "";
+    if ((films.match(/<video/g) || []).length !== 7 || (films.match(/href="[^"]*\/projets\/[^"]+"/g) || []).length !== 7) fail("civart", "les sept vidéos de clients ne sont pas toutes là");
+    if (/projets\/(odc-portail|mtn-skills-academy|adyen)/.test(films)) fail("civart", "un essai personnel est présenté comme une vidéo de client");
     // Dès le haut de page : le logo et trois créations ; la sélection s'ouvre en version courte, avec un bouton pour la suite.
     const top = page("civart").split('id="services-h"')[0];
     if (!/class="st-logo"/.test(top) || (top.match(/\/images\/design\//g) || []).length < 3) fail("civart", "haut de page sans logo ou sans créations");

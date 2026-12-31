@@ -16,6 +16,7 @@ export const studio = {
     en: "Founded by Cisse Vamourou and based in Port-Bouët, the studio works remotely with shopkeepers, restaurants, small and medium businesses, NGOs and event organisers across Côte d'Ivoire. You deal with one person, from the logo to the website.",
   },
   servicesH: { fr: "Nos services", en: "Our services" },
+  filmsH: { fr: "Vidéo et motion design", en: "Video and motion design" },
   packsH: { fr: "Les packs", en: "Packs" },
   faqH: { fr: "Questions fréquentes", en: "Frequently asked questions" },
   itemsH: { fr: "Ce que nous faisons", en: "What we do" },
@@ -27,6 +28,9 @@ export const studio = {
   msg: { fr: "Bonjour Civ'Art, je souhaite un devis gratuit pour : {s}. Voici mon projet : ", en: "Hello Civ'Art, I would like a free quote for: {s}. Here is my project: " },
   allSubject: { fr: "ma communication", en: "my communication" },
 };
+
+// Vidéos faites pour des clients ; les essais personnels restent dans la page Projets.
+export const films = ["novembre-bleu", "octobre-rose", "nova-dermax-services", "vague-rose", "nova-dermax-nouvel-an", "spot-depigmentation", "ong-aicha-don"];
 
 export const services = [
   {
