@@ -1,7 +1,7 @@
 // Textes de l'interface. Les deux langues doivent avoir exactement les mêmes clés (vérifié par scripts/check.mjs).
 export const dict = {
   fr: {
-    nav: ["Accueil", "Projets", "Design", "Services", "Parcours", "Contact"],
+    nav: ["Accueil", "Projets", "Design", "Civ'Art", "Parcours", "Contact"],
     menuLabel: "Navigation principale",
     menuOpen: "Ouvrir le menu",
     menuClose: "Fermer le menu",
@@ -126,7 +126,7 @@ export const dict = {
     next: "Projet suivant",
   },
   en: {
-    nav: ["Home", "Work", "Design", "Services", "Journey", "Contact"],
+    nav: ["Home", "Work", "Design", "Civ'Art", "Journey", "Contact"],
     menuLabel: "Main navigation",
     menuOpen: "Open menu",
     menuClose: "Close menu",

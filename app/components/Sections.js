@@ -188,7 +188,7 @@ export function Footer() {
           <a href={withBase("/")}>{t.nav[0]}</a>
           <a href={withBase("/projets/")}>{t.nav[1]}</a>
           <a href={withBase("/design-graphique/")}>{t.nav[2]}</a>
-          <a href={withBase("/civart/")}>{t.nav[3]} Civ&apos;Art</a>
+          <a href={withBase("/civart/")}>{t.nav[3]}</a>
           <a href={withBase("/mentions-legales/")}>{t.legal}</a>
         </div>
       </div>

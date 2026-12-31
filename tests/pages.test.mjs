@@ -437,6 +437,9 @@ const tests = {
       if (!page("civart").includes(`href="/civart/${s.slug}/"`)) fail("civart", `lien vers ${s.slug} absent`);
     }
     if (!/<meta name="google-site-verification" content="[\w-]{20,}"/.test(page(""))) fail("civart", "balise Search Console absente de l'accueil");
+    // Menu et pied de page : la marque « Civ'Art », et non « Services » (choix du propriétaire, 31/12/2026).
+    const named = [...page("").matchAll(/<a[^>]*href="\/civart\/"[^>]*>(.*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").trim());
+    if (named.filter((x) => x === "Civ'Art").length < 2 || named.some((x) => /^Services/.test(x))) fail("civart", `liens vers /civart/ mal nommés : ${named.join(" | ")}`);
     if (!page("").includes('href="/civart/"')) fail("civart", "accueil sans lien vers /civart/");
   },
 };
